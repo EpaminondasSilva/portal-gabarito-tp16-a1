@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPSkills 2026 / WorldSkills TP16 - Simulador LTspice Task 1 (Comparação Temporal Entrada vs Saída)</title>
+<style>
+  :root {
+    --bg-dark: #080b12;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --border: #334155;
+    --accent-cyan: #06b6d4;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.45;
+    padding: 14px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .title-group h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    background: var(--accent-cyan);
+    color: #000;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .badge-pts {
+    background: var(--accent-amber);
+    color: #000;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+  .title-group p { color: var(--text-muted); font-size: 0.84rem; margin-top: 3px; }
+
+  .grid-main {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 1150px) { .grid-main { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .panel-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .instant-presets {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .preset-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-family: Consolas, monospace;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--accent-amber);
+    color: #000;
+    border-color: var(--accent-amber);
+    font-weight: 700;
+  }
+
+  .cursor-inspector {
+    background: #090d16;
+    border: 1px solid var(--accent-amber);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+  }
+  .ci-item {
+    border-left: 3px solid var(--accent-cyan);
+    padding-left: 8px;
+  }
+  .ci-item .ci-lbl { font-size: 0.72rem; color: var(--text-muted); }
+  .ci-item .ci-val { font-size: 0.96rem; font-weight: 800; font-family: Consolas, monospace; color: #fff; }
+
+  .canvas-box {
+    background: #05070c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    position: relative;
+  }
+  canvas { width: 100%; display: block; cursor: crosshair; }
+
+  .sensor-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    font-family: Consolas, monospace;
+    margin-bottom: 12px;
+  }
+  .sensor-table th, .sensor-table td {
+    border: 1px solid var(--border);
+    padding: 5px 7px;
+    text-align: center;
+  }
+  .sensor-table th { background: #1e293b; color: var(--accent-cyan); }
+  .sensor-table tr.active-ch {
+    background: rgba(16, 185, 129, 0.2);
+    font-weight: 700;
+  }
+
+  .rc-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+  }
+  .slider-row { margin-bottom: 8px; font-size: 0.8rem; }
+  .slider-row div { display: flex; justify-content: space-between; margin-bottom: 2px; }
+  input[type=range] { width: 100%; accent-color: var(--accent-cyan); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .kpi-card {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+  }
+  .kpi-card .k-lbl { font-size: 0.68rem; color: var(--text-muted); }
+  .kpi-card .k-val { font-size: 0.9rem; font-weight: 800; color: var(--accent-green); font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1>
+      <span class="badge">SPSkills 2026 / TP16</span>
+      Analisador Temporal Sincronizado LTspice — Task 1 (Entrada vs Saída no Mesmo Instante t)
+    </h1>
+    <p>4 Painéis Sincronizados (igual ao Task01.plt): [1] Seleção S2,S1,S0 • [2] Canal Ativo • [3] Entrada D_sel(t) vs MUX_RAW(t) vs MUX_OUT(t) • [4] Entradas D0..D7</p>
+  </div>
+  <div><span class="badge-pts">15,0 Pontos CIS WorldSkills</span></div>
+</header>
+
+<div class="grid-main">
+  <!-- PAINEL ESQUERDO: TABELA DE INSTANTES + CONTROLE DO CURSOR E RC -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. Tabela de Instantes por Canal (t)</span>
+    </div>
+    <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:8px;">
+      Clique em qualquer linha abaixo ou arraste o cursor sobre os gráficos para comparar <b>Entrada vs Saída</b> exatamente no mesmo instante de tempo:
+    </p>
+    <table class="sensor-table" id="ch-instant-table">
+      <thead>
+        <tr>
+          <th>Janela (µs)</th>
+          <th>S2 S1 S0</th>
+          <th>Entrada</th>
+          <th>V(Din)</th>
+          <th>V(OUT)</th>
+        </tr>
+      </thead>
+      <tbody id="instant-tbody"></tbody>
+    </table>
+
+    <div class="panel-title" style="margin-top:12px;">
+      <span>2. Ajuste de Cursor Temporal (t)</span>
+      <span id="lbl-cursor-t" style="font-family:Consolas; color:var(--accent-amber);">106.0 µs</span>
+    </div>
+    <input type="range" id="slider-cursor" min="0" max="800" step="0.2" value="106.0" oninput="setCursorTime(parseFloat(this.value))">
+
+    <div class="rc-box">
+      <div style="font-weight:700; font-size:0.84rem; color:var(--accent-cyan); margin-bottom:6px;">
+        3. Parâmetros do Filtro Passa-Baixas RC
+      </div>
+      <div class="slider-row">
+        <div><span>Resistor Rf (E24):</span><b id="lbl-rf" style="color:var(--accent-amber)">100 Ω</b></div>
+        <input type="range" id="slider-rf" min="20" max="500" step="10" value="100" oninput="updateSim()">
+      </div>
+      <div class="slider-row">
+        <div><span>Capacitor Cf:</span><b id="lbl-cf" style="color:var(--accent-amber)">10.0 nF</b></div>
+        <input type="range" id="slider-cf" min="2" max="50" step="1" value="10" oninput="updateSim()">
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="k-lbl">Constante τ = Rf·Cf</div><div class="k-val" id="k-tau">1.00 µs</div></div>
+        <div class="kpi-card"><div class="k-lbl">Corte fc (-3dB)</div><div class="k-val" id="k-fc">159.15 kHz</div></div>
+        <div class="kpi-card"><div class="k-lbl">Subida tr (10→90%)</div><div class="k-val" id="k-tr">2.20 µs</div></div>
+        <div class="kpi-card"><div class="k-lbl">Atraso NAND2 (5 níveis)</div><div class="k-val">~20 ns</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL DIREITO: 4 PAINEIS SINCRONIZADOS DO LTSPICE + INSPETOR DE INSTANTE -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>Atalhos de Instantes Críticos de Análise (.meas LTspice)</span>
+      <span style="font-size:0.75rem; color:var(--text-muted);">Clique para posicionar o cursor vertical no instante exato</span>
+    </div>
+    <div class="instant-presets">
+      <button class="preset-btn" onclick="setCursorTime(50.0)">t1 = 50.0µs (CH0: D0 Alto 3.3V)</button>
+      <button class="preset-btn active" onclick="setCursorTime(106.0)">t2 = 106.0µs (CH1: Subida 1τ = 2.086V)</button>
+      <button class="preset-btn" onclick="setCursorTime(120.0)">t3 = 120.0µs (CH1: D1 Estável 3.3V)</button>
+      <button class="preset-btn" onclick="setCursorTime(220.0)">t4 = 220.0µs (CH2: D2 Baixo 0.0V)</button>
+      <button class="preset-btn" onclick="setCursorTime(255.0)">t5 = 255.0µs (CH2: Pulso D2 3.3V)</button>
+      <button class="preset-btn" onclick="setCursorTime(315.0)">t6 = 315.0µs (CH3: 33.3 kHz)</button>
+      <button class="preset-btn" onclick="setCursorTime(412.0)">t7 = 412.0µs (CH4: 40 kHz)</button>
+      <button class="preset-btn" onclick="setCursorTime(717.0)">t8 = 717.0µs (CH7: 100 kHz ~ 5τ)</button>
+    </div>
+
+    <!-- Inspetor Instantaneo -->
+    <div class="cursor-inspector">
+      <div class="ci-item" style="border-color:var(--accent-amber);">
+        <div class="ci-lbl">Instante Analisado (t)</div>
+        <div class="ci-val" id="ci-time" style="color:var(--accent-amber);">106.00 µs</div>
+      </div>
+      <div class="ci-item" style="border-color:var(--accent-purple);">
+        <div class="ci-lbl">Seleção (S2 S1 S0) → Canal</div>
+        <div class="ci-val" id="ci-sel">001 → CANAL 1 (D1)</div>
+      </div>
+      <div class="ci-item" style="border-color:#ffffff;">
+        <div class="ci-lbl">Entrada Ativa V(D_sel)</div>
+        <div class="ci-val" id="ci-vin">3.300 V</div>
+      </div>
+      <div class="ci-item" style="border-color:#38bdf8;">
+        <div class="ci-lbl">Saída Lógica V(MUX_RAW)</div>
+        <div class="ci-val" id="ci-vraw" style="color:#38bdf8;">3.300 V</div>
+      </div>
+      <div class="ci-item" style="border-color:#10b981;">
+        <div class="ci-lbl">Saída Filtrada V(MUX_OUT)</div>
+        <div class="ci-val" id="ci-vout" style="color:#10b981;">2.086 V (63.2%)</div>
+      </div>
+      <div class="ci-item" style="border-color:#f43f5e;">
+        <div class="ci-lbl">Diferença ΔV (OUT - IN)</div>
+        <div class="ci-val" id="ci-dv">-1.214 V (Transitório RC)</div>
+      </div>
+    </div>
+
+    <!-- Canvas Multipainel Estilo LTspice (Task01.plt) -->
+    <div class="canvas-box">
+      <canvas id="multiCanvas" width="960" height="540"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  const VCC = 3.3;
+  const N = 4000; // 4000 pontos em 800 us -> passo dt = 0.2 us
+  const T_MAX = 800.0; // us
+  let cursorT = 106.0; // us
+  let Rf = 100;
+  let Cf = 10;
+
+  let tArr = new Float32Array(N + 1);
+  let s0Arr = new Float32Array(N + 1);
+  let s1Arr = new Float32Array(N + 1);
+  let s2Arr = new Float32Array(N + 1);
+  let chArr = new Int8Array(N + 1);
+  let dArr = Array.from({length: 8}, () => new Float32Array(N + 1));
+  let inSelArr = new Float32Array(N + 1);
+  let rawArr = new Float32Array(N + 1);
+  let outArr = new Float32Array(N + 1);
+
+  // Mesmas funcoes PULSE configuradas no Task01.asc / Task01.cir
+  function evalPulse(t_us, td, ton, per) {
+    if (t_us < td) return 0.0;
+    const phase = (t_us - td) % per;
+    return (phase < ton) ? VCC : 0.0;
+  }
+
+  function evalSensor(ch, t_us) {
+    switch(ch) {
+      case 0: return evalPulse(t_us, 20, 60, 100);      // 1 pulso largo 20..80us
+      case 1: return evalPulse(t_us, 5, 25, 50);        // 20 kHz (sobe em 105us e 155us)
+      case 2: return evalPulse(t_us, 40, 20, 100);      // Pulso curto no centro 240..260us
+      case 3: return evalPulse(t_us, 305, 15, 30);      // 33.3 kHz
+      case 4: return evalPulse(t_us, 5, 12.5, 25);      // 40 kHz
+      case 5: return evalPulse(t_us, 5, 10, 20);        // 50 kHz
+      case 6: return evalPulse(t_us, 2.5, 6.25, 12.5);  // 80 kHz
+      case 7: return evalPulse(t_us, 2.5, 5, 10);       // 100 kHz
+    }
+    return 0;
+  }
+
+  function runSimulation() {
+    const dt_us = T_MAX / N;
+    const tau_us = (Rf * Cf) / 1000.0;
+    const alpha = dt_us / (tau_us + dt_us);
+    let vOut = 0.0;
+
+    for (let k = 0; k <= N; k++) {
+      const t = k * dt_us;
+      tArr[k] = t;
+
+      const ch = Math.min(7, Math.floor(t / 100.0));
+      chArr[k] = ch;
+      s0Arr[k] = (ch & 1) ? VCC : 0.0;
+      s1Arr[k] = (ch & 2) ? VCC : 0.0;
+      s2Arr[k] = (ch & 4) ? VCC : 0.0;
+
+      for (let i = 0; i < 8; i++) {
+        dArr[i][k] = evalSensor(i, t);
+      }
+
+      const vIn = dArr[ch][k];
+      inSelArr[k] = vIn;
+      rawArr[k] = vIn; // propagacao logica combinacional
+      vOut = vOut + alpha * (vIn - vOut);
+      outArr[k] = vOut;
+    }
+  }
+
+  function updateSim() {
+    Rf = parseFloat(document.getElementById('slider-rf').value);
+    Cf = parseFloat(document.getElementById('slider-cf').value);
+    document.getElementById('lbl-rf').textContent = `${Rf} Ω`;
+    document.getElementById('lbl-cf').textContent = `${Cf.toFixed(1)} nF`;
+
+    const tau_us = (Rf * Cf) / 1000.0;
+    const fc_khz = 1.0 / (2 * Math.PI * tau_us * 1e-6) / 1000.0;
+    const tr_us = tau_us * Math.log(9);
+
+    document.getElementById('k-tau').textContent = `${tau_us.toFixed(2)} µs`;
+    document.getElementById('k-fc').textContent = `${fc_khz.toFixed(2)} kHz`;
+    document.getElementById('k-tr').textContent = `${tr_us.toFixed(2)} µs`;
+
+    runSimulation();
+    updateInspector();
+    drawMultiPane();
+  }
+
+  function setCursorTime(t_us) {
+    cursorT = Math.max(0, Math.min(T_MAX, t_us));
+    document.getElementById('slider-cursor').value = cursorT;
+    document.getElementById('lbl-cursor-t').textContent = `${cursorT.toFixed(1)} µs`;
+
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.classList.toggle('active', b.textContent.includes(cursorT.toFixed(1)));
+    });
+
+    updateInspector();
+    drawMultiPane();
+  }
+
+  function updateInspector() {
+    const idx = Math.min(N, Math.max(0, Math.round((cursorT / T_MAX) * N)));
+    const t = tArr[idx];
+    const ch = chArr[idx];
+    const b2 = (ch >> 2) & 1, b1 = (ch >> 1) & 1, b0 = ch & 1;
+    const vIn = inSelArr[idx];
+    const vRaw = rawArr[idx];
+    const vOut = outArr[idx];
+    const dv = vOut - vIn;
+    const pct = (vOut / VCC) * 100;
+
+    document.getElementById('ci-time').textContent = `${t.toFixed(2)} µs`;
+    document.getElementById('ci-sel').textContent = `${b2}${b1}${b0} → CANAL ${ch} (D${ch})`;
+    document.getElementById('ci-vin').textContent = `${vIn.toFixed(3)} V`;
+    document.getElementById('ci-vraw').textContent = `${vRaw.toFixed(3)} V`;
+    document.getElementById('ci-vout').textContent = `${vOut.toFixed(3)} V (${pct.toFixed(1)}%)`;
+    document.getElementById('ci-dv').textContent = `${dv >= 0 ? '+' : ''}${dv.toFixed(3)} V (${Math.abs(dv) < 0.05 ? 'Estável ✓' : 'Transitório RC'})`;
+
+    // Atualizar Tabela Lateral nos 8 Canais no instante t
+    const tbody = document.getElementById('instant-tbody');
+    tbody.innerHTML = '';
+    const sampleTimes = [50, 120, 255, 315, 412, 512, 606, 717];
+    for (let i = 0; i < 8; i++) {
+      const b2i = (i >> 2) & 1, b1i = (i >> 1) & 1, b0i = i & 1;
+      const vDiNow = dArr[i][idx];
+      const tr = document.createElement('tr');
+      if (i === ch) tr.className = 'active-ch';
+      tr.style.cursor = 'pointer';
+      tr.onclick = () => setCursorTime(sampleTimes[i]);
+      tr.innerHTML = `
+        <td>${i*100}..${(i+1)*100}</td>
+        <td>${b2i}${b1i}${b0i}</td>
+        <td><b>D${i}</b></td>
+        <td>${vDiNow.toFixed(2)}V</td>
+        <td>${i === ch ? vOut.toFixed(2)+'V' : '—'}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function drawMultiPane() {
+    const canvas = document.getElementById('multiCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const padL = 74, padR = 18;
+    const plotW = W - padL - padR;
+
+    // 4 Paineis Verticais Sincronizados no mesmo eixo de tempo X (0 .. 800 us)
+    const panes = [
+      { top: 22,  h: 72,  title: 'PAINEL 1: Barramento de Seleção S2 (MSB), S1, S0 (LSB)' },
+      { top: 112, h: 46,  title: 'PAINEL 2: Canal Selecionado no Instante t — V(CANAL_ATUAL)' },
+      { top: 178, h: 165, title: 'PAINEL 3 (COMPARAÇÃO DIRETA): Entrada V(D_sel) [Branco] vs Saída Lógica V(MUX_RAW) [Azul] vs Saída RC V(MUX_OUT) [Verde]' },
+      { top: 365, h: 148, title: 'PAINEL 4: Sinais Individuais dos 8 Sensores de Entrada (D0 a D7) no Mesmo Instante t' }
+    ];
+
+    // Grade vertical dos 8 intervalos de 100 us
+    for (let i = 0; i <= 8; i++) {
+      const x = padL + (i / 8) * plotW;
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, panes[0].top);
+      ctx.lineTo(x, panes[3].top + panes[3].h);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${i * 100}µs`, x, panes[3].top + panes[3].h + 16);
+    }
+
+    // Molduras e Titulos dos 4 Paineis
+    panes.forEach(p => {
+      ctx.strokeStyle = '#334155';
+      ctx.strokeRect(padL, p.top, plotW, p.h);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 11px Segoe UI';
+      ctx.textAlign = 'left';
+      ctx.fillText(p.title, padL + 4, p.top - 5);
+    });
+
+    // --- PAINEL 1: S2, S1, S0 ---
+    const sTraces = [
+      { arr: s2Arr, lbl: 'S2', col: '#f59e0b', offset: 0 },
+      { arr: s1Arr, lbl: 'S1', col: '#38bdf8', offset: 1 },
+      { arr: s0Arr, lbl: 'S0', col: '#10b981', offset: 2 }
+    ];
+    sTraces.forEach(st => {
+      const rowH = panes[0].h / 3;
+      const baseY = panes[0].top + (st.offset + 1) * rowH - 4;
+      ctx.fillStyle = st.col;
+      ctx.font = 'bold 11px Consolas';
+      ctx.textAlign = 'right';
+      ctx.fillText(st.lbl, padL - 8, baseY);
+
+      ctx.strokeStyle = st.col;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let k = 0; k <= N; k++) {
+        const x = padL + (k / N) * plotW;
+        const y = baseY - (st.arr[k] / VCC) * (rowH - 8);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // --- PAINEL 2: Blocos dos Canais CH0 .. CH7 ---
+    const chColors = ['#10b981','#06b6d4','#f59e0b','#ec4899','#eab308','#14b8a6','#a855f7','#ef4444'];
+    for (let i = 0; i < 8; i++) {
+      const x0 = padL + (i / 8) * plotW;
+      const wCh = plotW / 8;
+      ctx.fillStyle = chColors[i] + '28';
+      ctx.fillRect(x0 + 1, panes[1].top + 1, wCh - 2, panes[1].h - 2);
+      ctx.fillStyle = chColors[i];
+      ctx.font = 'bold 12px Consolas';
+      ctx.textAlign = 'center';
+      const b2 = (i>>2)&1, b1 = (i>>1)&1, b0 = i&1;
+      ctx.fillText(`CH${i}: D${i} (${b2}${b1}${b0})`, x0 + wCh / 2, panes[1].top + 28);
+    }
+
+    // --- PAINEL 3: SOBREPOSICAO DIRETA ENTRADA vs MUX_RAW vs MUX_OUT ---
+    const p3 = panes[2];
+    [0, 1.65, 2.086, 3.3].forEach(v => {
+      const y = p3.top + p3.h - 10 - (v / 3.5) * (p3.h - 20);
+      ctx.strokeStyle = (v === 2.086) ? 'rgba(245,158,11,0.35)' : '#1e293b';
+      ctx.setLineDash(v === 2.086 || v === 1.65 ? [4, 4] : []);
+      ctx.beginPath();
+      ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = (v === 2.086) ? '#f59e0b' : '#94a3b8';
+      ctx.font = '10px Consolas';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${v.toFixed(2)}V`, padL - 6, y + 3);
+    });
+
+    // Traço 1: V(ENTRADA_SELECIONADA) tracejado branco
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p3.top + p3.h - 10 - (inSelArr[k] / 3.5) * (p3.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Traço 2: V(MUX_RAW) azul ciano
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p3.top + p3.h - 10 - (rawArr[k] / 3.5) * (p3.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Traço 3: V(MUX_OUT) verde brilhante
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p3.top + p3.h - 10 - (outArr[k] / 3.5) * (p3.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // --- PAINEL 4: 8 Entradas D0..D7 Empilhadas (Destaque na Janela Ativa) ---
+    const p4 = panes[3];
+    const rowH4 = p4.h / 8;
+    for (let i = 0; i < 8; i++) {
+      const baseY = p4.top + (i + 1) * rowH4 - 3;
+      ctx.fillStyle = chColors[i];
+      ctx.font = 'bold 10px Consolas';
+      ctx.textAlign = 'right';
+      ctx.fillText(`V(D${i})`, padL - 8, baseY);
+
+      // Fundo iluminado na janela em que Di esta selecionado!
+      const xWin = padL + (i / 8) * plotW;
+      ctx.fillStyle = chColors[i] + '18';
+      ctx.fillRect(xWin, p4.top + i * rowH4, plotW / 8, rowH4);
+
+      ctx.strokeStyle = chColors[i];
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      for (let k = 0; k <= N; k++) {
+        const x = padL + (k / N) * plotW;
+        const y = baseY - (dArr[i][k] / VCC) * (rowH4 - 5);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // --- CURSOR VERTICAL SINCRONIZADO EM TODOS OS 4 PAINEIS ---
+    const xCur = padL + (cursorT / T_MAX) * plotW;
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(xCur, panes[0].top);
+    ctx.lineTo(xCur, panes[3].top + panes[3].h);
+    ctx.stroke();
+
+    // Bolinhas de intersecao no Painel 3 (Entrada vs Saida)
+    const idx = Math.min(N, Math.max(0, Math.round((cursorT / T_MAX) * N)));
+    const yIn  = p3.top + p3.h - 10 - (inSelArr[idx] / 3.5) * (p3.h - 20);
+    const yOut = p3.top + p3.h - 10 - (outArr[idx] / 3.5) * (p3.h - 20);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(xCur, yIn, 4.5, 0, 2*Math.PI); ctx.fill();
+
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath(); ctx.arc(xCur, yOut, 5.5, 0, 2*Math.PI); ctx.fill();
+  }
+
+  // Clique ou arraste no canvas move o cursor de tempo
+  const multiCanvas = document.getElementById('multiCanvas');
+  let isDragging = false;
+  function handleMouse(e) {
+    const rect = multiCanvas.getBoundingClientRect();
+    const scaleX = multiCanvas.width / rect.width;
+    const mx = (e.clientX - rect.left) * scaleX;
+    const padL = 74, padR = 18;
+    const plotW = multiCanvas.width - padL - padR;
+    const rel = (mx - padL) / plotW;
+    if (rel >= 0 && rel <= 1) {
+      setCursorTime(rel * T_MAX);
+    }
+  }
+  multiCanvas.addEventListener('mousedown', e => { isDragging = true; handleMouse(e); });
+  window.addEventListener('mousemove', e => { if (isDragging) handleMouse(e); });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+
+  window.onload = () => {
+    updateSim();
+  };
+</script>
+</body>
+</html>

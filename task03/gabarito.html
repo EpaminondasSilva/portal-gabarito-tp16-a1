@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabarito — Task 3 — Modulador PWM Astável com CI 555 CMOS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: #263248;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #062825;
+    }
+    .btn-primary:hover { filter: brightness(1.08); color: #062825; }
+    .container {
+      max-width: 1020px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .downloads {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .downloads strong { font-size: 13px; color: var(--muted); margin-right: 4px; }
+    .file-pill {
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .file-pill:hover { border-color: var(--accent); }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      overflow-wrap: break-word;
+    }
+    article h1 {
+      font-size: 24px;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    article h2 {
+      font-size: 19px;
+      margin-top: 28px;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(38, 50, 72, 0.7);
+      padding-bottom: 6px;
+    }
+    article h3 { font-size: 16px; margin-top: 20px; color: #f1f5f9; }
+    article a { color: var(--accent); }
+    article hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    article code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #7dd3fc;
+    }
+    article pre {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    article pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+    article blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 0 10px 10px 0;
+    }
+    article blockquote.alert-important { border-left-color: var(--amber); }
+    article blockquote.alert-warning { border-left-color: var(--amber); }
+    article blockquote.alert-tip { border-left-color: var(--teal); }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+    }
+    th {
+      background: var(--surface-2);
+      color: #f8fafc;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+    .math-block {
+      overflow-x: auto;
+      padding: 8px 0;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      article { padding: 18px 16px; }
+      article h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a class="btn" href="../index.html">← Portal</a>
+        <a class="btn" href="aluno.html">Texto do Aluno</a>
+        <a class="btn" href="Gabarito_Task03_SPSkills2026.md" download>Baixar .md</a>
+      </div>
+      <div class="nav-links">
+        <a class="btn btn-primary" href="simulador_task03_pwm555_ltspice.html">Abrir Simulador Interativo →</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="downloads">
+      <strong>Arquivos LTspice:</strong>
+      <a class="file-pill" href="ltspice/Task03.asc" download>Task03.asc</a> <a class="file-pill" href="ltspice/Task03.cir" download>Task03.cir</a> <a class="file-pill" href="ltspice/Task03.plt" download>Task03.plt</a>
+    </div>
+    <article id="content">
+      <h1>Caderno de Prova e Folha de Respostas Esperadas — Task 03 (SPSkills 2026 / WorldSkills TP16)</h1>
+<blockquote class="alert alert-important"><p><strong>Módulo A1 — Hardware Design | Tarefa 3: Modulador PWM Astável com CI 555 CMOS a 3,3V (<span class="math-inline">$1\text{ kHz}$</span>, Duty <span class="math-inline">$10\%$</span> a <span class="math-inline">$90\%$</span>)</strong></p><ul><li><strong>Pontuação Oficial:</strong> 20,0 Pontos (de 75,0 pontos totais do módulo)</li><li><strong>Arquivos Gerados na Pasta SPSkills_2026_TP16_Modulo_A1:</strong></li><li>Esquemático LTspice: <a href="ltspice/Task03.asc">Task03.asc</a> + <a href="ltspice/Task03.plt">Task03.plt</a></li><li>Netlist SPICE completo: <a href="ltspice/Task03.cir">Task03.cir</a></li><li>Simulador Interativo HTML (3 Painéis Sincronizados + Cursor Temporal): <a href="simulador_task03_pwm555_ltspice.html">simulador_task03_pwm555_ltspice.html</a></li></ul></blockquote>
+<hr />
+<h1>PARTE A — Texto Oficial da Task 03 (Instruções para o Aluno / Competidor)</h1>
+<h2>Task 3 — Modulador PWM Astável com CI 555 CMOS a 3,3V (20,0 Pontos)</h2>
+<h3>1. Contextualização e Objetivo</h3>
+<p>Nesta tarefa você deverá projetar, equacionar, dimensionar e simular no software <strong>LTspice®</strong> um <strong>Modulador por Largura de Pulso (PWM) astável</strong> baseado no temporizador <strong>555 em tecnologia CMOS de baixa tensão</strong> (<code>LMC555</code> / <code>TLC555</code>, representado no LTspice pelo bloco <code>NE555</code>), operando no Domínio Digital de Controle (<span class="math-inline">$V_{CC\_DIG} = +3,30\text{ V}$</span>, <span class="math-inline">$\text{GND\_DIG} = 0\text{ V}$</span>).</p>
+<p>Para desacoplar o caminho de carga do caminho de descarga do capacitor de temporização <span class="math-inline">$C_1 = 100\text{ nF}$</span> e permitir ajuste contínuo de razão cíclica (<em>Duty Cycle</em>) entre aproximadamente <span class="math-inline">$10\%$</span> e <span class="math-inline">$90\%$</span> mantendo a frequência nominal constante em <span class="math-inline">$f_{\text{osc}} \approx 1,0\text{ kHz}$</span> (<span class="math-inline">$\pm 10\%$</span>), devem ser utilizados dois diodos de chaveamento rápido <strong><code>1N4148</code></strong> (<span class="math-inline">$D_1$</span> para carga e <span class="math-inline">$D_2$</span> para descarga) associados aos dois segmentos do potenciômetro linear <span class="math-inline">$R_{\text{pot}}$</span> (<span class="math-inline">$\alpha \cdot R_{\text{pot}}$</span> e <span class="math-inline">$(1-\alpha) \cdot R_{\text{pot}}$</span>).</p>
+<hr />
+<h3>2. Especificações Técnicas e Parâmetros de Simulação no LTspice</h3>
+<ol><li><strong>Alimentação Digital CMOS:</strong> <span class="math-inline">$V_{CC\_DIG} = +3,30\text{ V}$</span> (Pinos 8 <code>VCC</code> e 4 <code>RST</code> conectados a <span class="math-inline">$+3,30\text{ V}$</span>; Pino 1 <code>GND</code> em <span class="math-inline">$0\text{ V}$</span>).</li><li><strong>Limiares Internos dos Comparadores (Divisor <span class="math-inline">$5\text{ k}\Omega / 5\text{ k}\Omega / 5\text{ k}\Omega$</span>):</strong></li></ol>
+<ul><li>Limiar Superior (<em>Threshold</em> — Pino 6): <span class="math-inline">$V_{\text{THRES}} = \frac{2}{3} V_{CC\_DIG} = \mathbf{2,20\text{ V}}$</span></li><li>Limiar Inferior (<em>Trigger</em> — Pino 2): <span class="math-inline">$V_{\text{TRIG}} = \frac{1}{3} V_{CC\_DIG} = \mathbf{1,10\text{ V}}$</span></li></ul>
+<ol><li><strong>Componentes Fixos de Temporização e Filtragem:</strong></li></ol>
+<ul><li>Resistor limitador de descarga (entre <span class="math-inline">$V_{CC\_DIG}$</span> e Pino 7 <code>DISCH</code>): <span class="math-inline">$R_1 = 1,0\text{ k}\Omega$</span></li><li>Capacitor principal de temporização (entre Pinos 2/6 <code>V_CAP</code> e <code>GND</code>): <span class="math-inline">$C_1 = 100\text{ nF}$</span> (Condição inicial <code>IC=1.1</code>)</li><li>Capacitor de desacoplamento do Pino 5 (<code>CONT</code>): <span class="math-inline">$C_{\text{ctrl}} = 10\text{ nF}$</span></li><li>Diodos de roteamento de carga/descarga: <span class="math-inline">$D_1 = D_2 = \text{1N4148}$</span> (<span class="math-inline">$V_F \approx 0,60\text{ V}$</span> em condução)</li></ul>
+<ol><li><strong>Modelagem do Potenciômetro Linear <span class="math-inline">$R_{\text{pot}}$</span> no LTspice:</strong></li></ol>
+<ul><li>Dividido em dois resistores parametrizados pelo fator de posição do cursor <span class="math-inline">$\alpha \in [0, 1]$</span>:</li><li>Ramo de Carga (em série com <span class="math-inline">$D_1$</span>): <code>Rpot_A = {ALPHA * RPOT}</code></li><li>Ramo de Descarga (em série com <span class="math-inline">$D_2$</span>): <code>Rpot_B = {(1 - ALPHA) * RPOT}</code></li><li><strong>Ponto de Calibração Obrigatório para Simulação no LTspice:</strong> <span class="math-inline">$\alpha = 0,60$</span> (<code>Rpot_A = 6.0k</code>, <code>Rpot_B = 4.0k</code> para <span class="math-inline">$R_{\text{pot}} = 10\text{ k}\Omega$</span>).</li></ul>
+<ol><li><strong>Diretiva de Simulação Transiente:</strong> <code>.tran 0 5m 0 1u uic</code> (5 ciclos completos em <span class="math-inline">$5\text{ ms}$</span>).</li></ol>
+<hr />
+<h3>3. O Que o Aluno Deve Entregar (Checklist de Avaliação)</h3>
+<ol><li><strong>[Entrega 1 — Memorial de Cálculo e Folha de Respostas]:</strong></li></ol>
+<ul><li><strong>Item 3.1:</strong> Dedução das equações analíticas do tempo de carga (<span class="math-inline">$t_{\text{high}}$</span>), tempo de descarga (<span class="math-inline">$t_{\text{low}}$</span>), período (<span class="math-inline">$T$</span>), frequência (<span class="math-inline">$f_{\text{osc}}$</span>) e razão cíclica (<span class="math-inline">$D\%$</span>) — apresentando tanto a formulação clássica (<span class="math-inline">$\ln(2) \approx 0,693$</span>) quanto a formulação física exata em baixa tensão considerando a queda direta <span class="math-inline">$V_F \approx 0,60\text{ V}$</span> dos diodos <code>1N4148</code>.</li><li><strong>Item 3.2:</strong> Dimensionamento do valor comercial do potenciômetro <span class="math-inline">$R_{\text{pot}}$</span> (da <em>Part List</em>) para obter <span class="math-inline">$f_{\text{osc}} \approx 1,0\text{ kHz}$</span> na posição central (<span class="math-inline">$\alpha = 0,50$</span>).</li><li><strong>Item 3.3:</strong> Cálculo analítico de <span class="math-inline">$t_{\text{high}}$</span>, <span class="math-inline">$t_{\text{low}}$</span>, <span class="math-inline">$T$</span>, <span class="math-inline">$f_{\text{osc}}$</span> e <span class="math-inline">$D(\%)$</span> para as três posições exigidas: <strong>Posição A (<span class="math-inline">$\alpha = 0,20$</span>)</strong>, <strong>Posição B (<span class="math-inline">$\alpha = 0,50$</span>)</strong> e <strong>Posição C (<span class="math-inline">$\alpha = 0,80$</span>)</strong>, além do ponto de calibração <strong><span class="math-inline">$\alpha = 0,60$</span></strong>.</li></ul>
+<ol><li><strong>[Entrega 2 — Arquivos de Projeto e Simulação no LTspice]:</strong></li></ol>
+<ul><li>Esquemático <code>Task03.asc</code> calibrado em <span class="math-inline">$\alpha = 0,60$</span> com nós rotulados (<code>VCC_DIG</code>, <code>DISCH</code>, <code>V_CAP</code>, <code>CONT</code>, <code>PWM_OUT</code>).</li><li>Janela gráfica configurada (<code>Task03.plt</code>) comparando no mesmo instante de tempo a onda quadrada de saída <code>V(PWM_OUT)</code> (<span class="math-inline">$0\text{ a }3,3\text{ V}$</span>) e a onda dente-de-serra exponencial <code>V(V_CAP)</code> (<span class="math-inline">$1,10\text{ V}\text{ a }2,20\text{ V}$</span>).</li><li>Diretivas <code>.meas</code> no <em>SPICE Error Log</em> medindo <code>T_HIGH_MEAS</code>, <code>T_LOW_MEAS</code>, <code>PERIOD_MEAS</code>, <code>FREQ_MEAS</code>, <code>DUTY_MEAS</code> e os limites rail-to-rail <code>V_PWM_MAX</code> / <code>V_PWM_MIN</code>.</li></ul>
+<hr />
+<hr />
+<h1>PARTE B — Gabarito Oficial e Resposta Esperada do Aluno</h1>
+<blockquote class="alert alert-note"><p><strong>Critério da Banca Avaliadora (Dupla Aceitação Analítica):</strong></p><p>Em <span class="math-inline">$V_{CC} = 3,30\text{ V}$</span>, a queda direta <span class="math-inline">$V_F \approx 0,50\text{ V a }0,60\text{ V}$</span> do diodo <code>1N4148</code> representa cerca de <span class="math-inline">$18\%$</span> da tensão de alimentação, alterando a constante logarítmica de <span class="math-inline">$\ln(2) = 0,6931$</span> para <span class="math-inline">$\ln\left(\frac{V_{CC}-V_F-1,1}{V_{CC}-V_F-2,2}\right) \approx 0,99\text{ a }1,16$</span>. Por isso, <strong>a rubrica oficial aceita tanto o cálculo pela equação clássica (<span class="math-inline">$\ln 2 = 0,693$</span>) quanto pela equação real com queda <span class="math-inline">$V_F$</span></strong>, desde que o potenciômetro comercial escolhido da <em>Part List</em> seja <strong><span class="math-inline">$R_{\text{pot}} = 10\text{ k}\Omega$</span></strong> (Item 38 da <em>Part List</em>, ou associação com <span class="math-inline">$8,2\text{ k}\Omega$</span>).</p></blockquote>
+<h2>1. Resposta Esperada — Item 3.1: Dedução das Equações Analíticas (5,0 Pontos)</h2>
+<h3>1.1. Resistências Efetivas de Carga e Descarga</h3>
+<ul><li><strong>Durante a Carga de <span class="math-inline">$C_1$</span> (Saída <code>PWM_OUT</code> em nível ALTO <span class="math-inline">$= 3,30\text{ V}$</span>, Pino 7 <code>DISCH</code> aberto):</strong></li></ul>
+<p>A corrente flui de <span class="math-inline">$V_{CC\_DIG}$</span> através de <span class="math-inline">$R_1$</span>, polariza diretamente o diodo <span class="math-inline">$D_1$</span> e passa pela fração superior do potenciômetro (<span class="math-inline">$\alpha \cdot R_{\text{pot}}$</span>):</p>
+<div class="math-block">$$R_{\text{carga}} = R_1 + \alpha \cdot R_{\text{pot}}$$</div>
+<ul><li><strong>Durante a Descarga de <span class="math-inline">$C_1$</span> (Saída <code>PWM_OUT</code> em nível BAIXO <span class="math-inline">$= 0\text{ V}$</span>, Pino 7 <code>DISCH</code> aterrado):</strong></li></ul>
+<p>A corrente sai de <span class="math-inline">$C_1$</span> pela fração inferior do potenciômetro (<span class="math-inline">$(1 - \alpha) \cdot R_{\text{pot}}$</span>) e polariza diretamente o diodo <span class="math-inline">$D_2$</span> rumo ao Pino 7 (<code>DISCH</code> <span class="math-inline">$\approx 0\text{ V}$</span>):</p>
+<div class="math-block">$$R_{\text{desc}} = (1 - \alpha) \cdot R_{\text{pot}}$$</div>
+<h3>1.2. Formulação A — Equação Clássica do 555 (Desprezando <span class="math-inline">$V_F$</span>, Fator <span class="math-inline">$\ln(2) \approx 0,69315$</span>)</h3>
+<div class="math-block">$$\begin{aligned}
+t_{\text{high}} &amp;= \ln(2) \cdot (R_1 + \alpha \cdot R_{\text{pot}}) \cdot C_1 \approx 0,69315 \cdot (R_1 + \alpha \cdot R_{\text{pot}}) \cdot C_1 \\
+t_{\text{low}}  &amp;= \ln(2) \cdot (1 - \alpha) \cdot R_{\text{pot}} \cdot C_1 \approx 0,69315 \cdot (1 - \alpha) \cdot R_{\text{pot}} \cdot C_1 \\
+T &amp;= t_{\text{high}} + t_{\text{low}} = \ln(2) \cdot (R_1 + R_{\text{pot}}) \cdot C_1 \\
+f_{\text{osc}} &amp;= \frac{1}{T} = \frac{1,4427}{(R_1 + R_{\text{pot}}) \cdot C_1} \\
+D(\%) &amp;= \frac{t_{\text{high}}}{T} \times 100\% = \frac{R_1 + \alpha \cdot R_{\text{pot}}}{R_1 + R_{\text{pot}}} \times 100\%
+\end{aligned}$$</div>
+<h3>1.3. Formulação B — Equação Física Real em 3,3V (Considerando <span class="math-inline">$V_F \approx 0,60\text{ V}$</span> do Diodo <code>1N4148</code>)</h3>
+<ul><li><strong>Na Carga (<span class="math-inline">$V_C$</span> sobe de <span class="math-inline">$V_{\text{TRIG}} = 1,10\text{ V}$</span> até <span class="math-inline">$V_{\text{THRES}} = 2,20\text{ V}$</span> tendendo a <span class="math-inline">$V_{\infty,\text{carga}} = V_{CC} - V_F = 3,30 - 0,60 = 2,70\text{ V}$</span>):</strong></li></ul>
+<div class="math-block">$$t_{\text{high}} = (R_1 + \alpha \cdot R_{\text{pot}}) \cdot C_1 \cdot \ln\left(\frac{V_{CC} - V_F - V_{\text{TRIG}}}{V_{CC} - V_F - V_{\text{THRES}}}\right) = R_{\text{carga}} \cdot C_1 \cdot \ln\left(\frac{2,70 - 1,10}{2,70 - 2,20}\right) = \ln(3,20) \cdot R_{\text{carga}} \cdot C_1 \approx \mathbf{1,16315 \cdot (R_1 + \alpha \cdot R_{\text{pot}}) \cdot C_1}$$</div>
+<ul><li><strong>Na Descarga (<span class="math-inline">$V_C$</span> desce de <span class="math-inline">$V_{\text{THRES}} = 2,20\text{ V}$</span> até <span class="math-inline">$V_{\text{TRIG}} = 1,10\text{ V}$</span> tendendo a <span class="math-inline">$V_{\infty,\text{desc}} = V_F = 0,60\text{ V}$</span>):</strong></li></ul>
+<div class="math-block">$$t_{\text{low}} = (1 - \alpha) \cdot R_{\text{pot}} \cdot C_1 \cdot \ln\left(\frac{V_{\text{THRES}} - V_F}{V_{\text{TRIG}} - V_F}\right) = R_{\text{desc}} \cdot C_1 \cdot \ln\left(\frac{2,20 - 0,60}{1,10 - 0,60}\right) = \ln(3,20) \cdot R_{\text{desc}} \cdot C_1 \approx \mathbf{1,16315 \cdot (1 - \alpha) \cdot R_{\text{pot}} \cdot C_1}$$</div>
+<ul><li><strong>Período Total (<span class="math-inline">$T$</span>) e Razão Cíclica (<span class="math-inline">$D\%$</span>):</strong></li></ul>
+<div class="math-block">$$T = 1,16315 \cdot (R_1 + R_{\text{pot}}) \cdot C_1, \qquad D(\%) = \frac{R_1 + \alpha \cdot R_{\text{pot}}}{R_1 + R_{\text{pot}}} \times 100\%$$</div>
+<p><em>(Note que a equação da Razão Cíclica <span class="math-inline">$D(\%)$</span> é <strong>idêntica</strong> em ambas as formulações, pois o fator logarítmico se cancela no numerador e denominador!)</em></p>
+<hr />
+<h2>2. Resposta Esperada — Item 3.2: Dimensionamento Comercial de <span class="math-inline">$R_{\text{pot}}$</span> para <span class="math-inline">$f_{\text{osc}} \approx 1,0\text{ kHz}$</span> (4,0 Pontos)</h2>
+<ol><li><strong>Pela Formulação Real com Diodos <code>1N4148</code> (<span class="math-inline">$k_{\ln} \approx 0,91\text{ a }1,16$</span> para <span class="math-inline">$V_F \in [0,43\text{ V}, 0,60\text{ V}]$</span>):</strong></li></ol>
+<div class="math-block">$$R_1 + R_{\text{pot}} = \frac{1}{k_{\ln} \cdot f_{\text{osc}} \cdot C_1} \approx \frac{1}{0,91 \times 1000\text{ Hz} \times 100 \times 10^{-9}\text{ F}} \approx 10,98\text{ k}\Omega \implies R_{\text{pot}} = 10,98\text{ k}\Omega - 1,0\text{ k}\Omega = \mathbf{9,98\text{ k}\Omega}$$</div>
+<ol><li>**Escolha na <em>Part List</em> Oficial (Item 38):**</li></ol>
+<p>Adota-se o <strong>Trimpot / Potenciômetro Linear Comercial de <span class="math-inline">$R_{\text{pot}} = 10\text{ k}\Omega$</span></strong> (único potenciômetro dessa faixa disponível na <em>Part List</em>, que contém apenas <span class="math-inline">$10\text{ k}\Omega$</span> e <span class="math-inline">$100\text{ k}\Omega$</span>).</p>
+<hr />
+<h2>3. Resposta Esperada — Item 3.3: Cálculos para <span class="math-inline">$\alpha = 0,20$</span> (A), <span class="math-inline">$\alpha = 0,50$</span> (B), <span class="math-inline">$\alpha = 0,80$</span> (C) e <span class="math-inline">$\alpha = 0,60$</span> (5,0 Pontos)</h2>
+<p>Com <span class="math-inline">$R_1 = 1,0\text{ k}\Omega$</span>, <span class="math-inline">$R_{\text{pot}} = 10,0\text{ k}\Omega$</span>, <span class="math-inline">$R_{\text{total}} = R_1 + R_{\text{pot}} = 11,0\text{ k}\Omega$</span> e <span class="math-inline">$C_1 = 100\text{ nF}$</span>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Posição do Potenciômetro</th><th style="text-align:center"><span class="math-inline">$\alpha$</span></th><th style="text-align:center"><span class="math-inline">$R_{\text{carga}} = R_1 + \alpha R_{\text{pot}}$</span></th><th style="text-align:center"><span class="math-inline">$R_{\text{desc}} = (1-\alpha)R_{\text{pot}}$</span></th><th style="text-align:center">Razão Cíclica Analítica <span class="math-inline">$D = \frac{R_{\text{carga}}}{11\text{ k}\Omega}$</span></th><th style="text-align:center"><span class="math-inline">$t_{\text{high}}$</span> (Clássico / Real SPICE)</th><th style="text-align:center"><span class="math-inline">$t_{\text{low}}$</span> (Clássico / Real SPICE)</th><th style="text-align:center">Frequência <span class="math-inline">$f_{\text{osc}}$</span> (Real SPICE)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Limite Mínimo (<span class="math-inline">$\alpha \to 0,05$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,05$</span></td><td style="text-align:center"><span class="math-inline">$1,50\text{ k}\Omega$</span></td><td style="text-align:center"><span class="math-inline">$9,50\text{ k}\Omega$</span></td><td style="text-align:center"><strong><span class="math-inline">$13,64\%$</span></strong></td><td style="text-align:center"><span class="math-inline">$104,0\text{ }\mu\text{s}$</span> / <span class="math-inline">$148,5\text{ }\mu\text{s}$</span></td><td style="text-align:center"><span class="math-inline">$658,5\text{ }\mu\text{s}$</span> / <span class="math-inline">$865,0\text{ }\mu\text{s}$</span></td><td style="text-align:center"><span class="math-inline">$0,987\text{ kHz}$</span></td></tr><tr><td style="text-align:left"><strong>Posição A (<span class="math-inline">$\alpha = 0,20$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,20$</span></td><td style="text-align:center"><strong><span class="math-inline">$3,00\text{ k}\Omega$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$8,00\text{ k}\Omega$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$27,27\%$</span></strong></td><td style="text-align:center"><span class="math-inline">$207,9\text{ }\mu\text{s}$</span> / <strong><span class="math-inline">$285,4\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$554,5\text{ }\mu\text{s}$</span> / <strong><span class="math-inline">$718,2\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$0,996\text{ kHz}$</span></strong></td></tr><tr><td style="text-align:left"><strong>Posição B (<span class="math-inline">$\alpha = 0,50$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,50$</span></td><td style="text-align:center"><strong><span class="math-inline">$6,00\text{ k}\Omega$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$5,00\text{ k}\Omega$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$54,55\%$</span></strong></td><td style="text-align:center"><span class="math-inline">$415,9\text{ }\mu\text{s}$</span> / <strong><span class="math-inline">$539,1\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$346,6\text{ }\mu\text{s}$</span> / <strong><span class="math-inline">$451,8\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1,009\text{ kHz}$</span></strong></td></tr><tr><td style="text-align:left"><strong>Calibração LTspice (<span class="math-inline">$\alpha = 0,60$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,60$</span></td><td style="text-align:center"><strong><span class="math-inline">$7,00\text{ k}\Omega$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$4,00\text{ k}\Omega$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$63,64\%$</span></strong></td><td style="text-align:center"><span class="math-inline">$485,2\text{ }\mu\text{s}$</span> / <strong><span class="math-inline">$624,5\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$277,3\text{ }\mu\text{s}$</span> / <strong><span class="math-inline">$363,2\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1,012\text{ kHz}$</span></strong></td></tr><tr><td style="text-align:left"><strong>Posição C (<span class="math-inline">$\alpha = 0,80$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,80$</span></td><td style="text-align:center"><strong><span class="math-inline">$9,00\text{ k}\Omega$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$2,00\text{ k}\Omega$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$81,82\%$</span></strong></td><td style="text-align:center"><span class="math-inline">$623,8\text{ }\mu\text{s}$</span> / <strong><span class="math-inline">$796,2\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$138,6\text{ }\mu\text{s}$</span> / <strong><span class="math-inline">$186,4\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><strong><span class="math-inline">$1,018\text{ kHz}$</span></strong></td></tr><tr><td style="text-align:left"><strong>Limite Máximo (<span class="math-inline">$\alpha \to 0,95$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,95$</span></td><td style="text-align:center"><span class="math-inline">$10,50\text{ k}\Omega$</span></td><td style="text-align:center"><span class="math-inline">$0,50\text{ k}\Omega$</span></td><td style="text-align:center"><strong><span class="math-inline">$95,45\%$</span></strong></td><td style="text-align:center"><span class="math-inline">$727,8\text{ }\mu\text{s}$</span> / <span class="math-inline">$922,0\text{ }\mu\text{s}$</span></td><td style="text-align:center"><span class="math-inline">$34,7\text{ }\mu\text{s}$</span> / <span class="math-inline">$52,0\text{ }\mu\text{s}$</span></td><td style="text-align:center"><span class="math-inline">$1,027\text{ kHz}$</span></td></tr></tbody></table></div>
+<hr />
+<h2>4. Resposta Esperada — Item 3.4: Quadro Comparativo Teórico vs. Simulação LTspice em <span class="math-inline">$\alpha = 0,60$</span> (6,0 Pontos)</h2>
+<p>Valores obtidos pelas diretivas <code>.meas</code> do arquivo <a href="ltspice/Task03.asc">Task03.asc</a> no <strong>LTspice 26</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Grandeza Avaliada (<span class="math-inline">$\alpha = 0,60$</span>)</th><th style="text-align:left">Diretiva <code>.meas</code> no LTspice</th><th style="text-align:center">Valor Analítico Esperado</th><th style="text-align:center">Valor Medido no LTspice 26</th><th style="text-align:center">Faixa Aceita (<span class="math-inline">$\pm 10\%$</span>)</th><th style="text-align:center">Status</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Tempo de Nível Alto (<span class="math-inline">$t_{\text{high}}$</span>)</strong></td><td style="text-align:left"><code>T_HIGH_MEAS</code></td><td style="text-align:center"><span class="math-inline">$624,5\text{ }\mu\text{s}$</span></td><td style="text-align:center"><strong><span class="math-inline">$624,1\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$562\text{ a }687\text{ }\mu\text{s}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Tempo de Nível Baixo (<span class="math-inline">$t_{\text{low}}$</span>)</strong></td><td style="text-align:left"><code>T_LOW_MEAS</code></td><td style="text-align:center"><span class="math-inline">$363,2\text{ }\mu\text{s}$</span></td><td style="text-align:center"><strong><span class="math-inline">$363,5\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$327\text{ a }400\text{ }\mu\text{s}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Período de Oscilação (<span class="math-inline">$T$</span>)</strong></td><td style="text-align:left"><code>PERIOD_MEAS</code></td><td style="text-align:center"><span class="math-inline">$987,7\text{ }\mu\text{s}$</span> (<span class="math-inline">$\approx 1,00\text{ ms}$</span>)</td><td style="text-align:center"><strong><span class="math-inline">$987,6\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$900\text{ a }1100\text{ }\mu\text{s}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Frequência de Oscilação (<span class="math-inline">$f_{\text{osc}}$</span>)</strong></td><td style="text-align:left"><code>FREQ_MEAS</code></td><td style="text-align:center"><span class="math-inline">$1,000\text{ kHz}$</span> (<span class="math-inline">$1,012\text{ kHz}$</span>)</td><td style="text-align:center"><strong><span class="math-inline">$1,0125\text{ kHz}$</span></strong></td><td style="text-align:center"><span class="math-inline">$0,900\text{ a }1,100\text{ kHz}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Razão Cíclica (<span class="math-inline">$D\%$</span> em <span class="math-inline">$\alpha=0,60$</span>)</strong></td><td style="text-align:left"><code>DUTY_MEAS</code></td><td style="text-align:center"><span class="math-inline">$63,64\%$</span></td><td style="text-align:center"><strong><span class="math-inline">$63,19\%$</span></strong></td><td style="text-align:center"><span class="math-inline">$57,3\text{ a }70,0\%$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Tensão Máxima de Saída (<code>PWM_OUT</code>)</strong></td><td style="text-align:left"><code>V_PWM_MAX</code></td><td style="text-align:center"><span class="math-inline">$3,300\text{ V}$</span></td><td style="text-align:center"><strong><span class="math-inline">$3,3000\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$2,97\text{ a }3,63\text{ V}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Tensão Mínima de Saída (<code>PWM_OUT</code>)</strong></td><td style="text-align:left"><code>V_PWM_MIN</code></td><td style="text-align:center"><span class="math-inline">$0,000\text{ V}$</span></td><td style="text-align:center"><strong><span class="math-inline">$0,0000\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$0,00\text{ a }0,33\text{ V}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Limiar Superior do Capacitor (<span class="math-inline">$V_{\text{THRES}}$</span>)</strong></td><td style="text-align:left"><code>V_CAP_MAX</code></td><td style="text-align:center"><span class="math-inline">$2,200\text{ V}$</span> (<span class="math-inline">$2/3\,V_{CC}$</span>)</td><td style="text-align:center"><strong><span class="math-inline">$2,2005\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$1,98\text{ a }2,42\text{ V}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Limiar Inferior do Capacitor (<span class="math-inline">$V_{\text{TRIG}}$</span>)</strong></td><td style="text-align:left"><code>V_CAP_MIN</code></td><td style="text-align:center"><span class="math-inline">$1,100\text{ V}$</span> (<span class="math-inline">$1/3\,V_{CC}$</span>)</td><td style="text-align:center"><strong><span class="math-inline">$1,0995\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$0,99\text{ a }1,21\text{ V}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr></tbody></table></div>
+    </article>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.getElementById('content'), {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+</body>
+</html>

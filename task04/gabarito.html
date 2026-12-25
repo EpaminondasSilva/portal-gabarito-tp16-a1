@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabarito — Task 4 — Isolação Óptica e Driver Darlington TIP122</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: #263248;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #062825;
+    }
+    .btn-primary:hover { filter: brightness(1.08); color: #062825; }
+    .container {
+      max-width: 1020px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .downloads {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .downloads strong { font-size: 13px; color: var(--muted); margin-right: 4px; }
+    .file-pill {
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .file-pill:hover { border-color: var(--accent); }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      overflow-wrap: break-word;
+    }
+    article h1 {
+      font-size: 24px;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    article h2 {
+      font-size: 19px;
+      margin-top: 28px;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(38, 50, 72, 0.7);
+      padding-bottom: 6px;
+    }
+    article h3 { font-size: 16px; margin-top: 20px; color: #f1f5f9; }
+    article a { color: var(--accent); }
+    article hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    article code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #7dd3fc;
+    }
+    article pre {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    article pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+    article blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 0 10px 10px 0;
+    }
+    article blockquote.alert-important { border-left-color: var(--amber); }
+    article blockquote.alert-warning { border-left-color: var(--amber); }
+    article blockquote.alert-tip { border-left-color: var(--teal); }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+    }
+    th {
+      background: var(--surface-2);
+      color: #f8fafc;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+    .math-block {
+      overflow-x: auto;
+      padding: 8px 0;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      article { padding: 18px 16px; }
+      article h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a class="btn" href="../index.html">← Portal</a>
+        <a class="btn" href="aluno.html">Texto do Aluno</a>
+        <a class="btn" href="Gabarito_Task04_SPSkills2026.md" download>Baixar .md</a>
+      </div>
+      <div class="nav-links">
+        <a class="btn btn-primary" href="simulador_task04_driver_darlington_ltspice.html">Abrir Simulador Interativo →</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="downloads">
+      <strong>Arquivos LTspice:</strong>
+      <a class="file-pill" href="ltspice/TIP122.lib" download>TIP122.lib</a> <a class="file-pill" href="ltspice/Task04.asc" download>Task04.asc</a> <a class="file-pill" href="ltspice/Task04.cir" download>Task04.cir</a> <a class="file-pill" href="ltspice/Task04.plt" download>Task04.plt</a> <a class="file-pill" href="ltspice/Task04_TIP122.asc" download>Task04_TIP122.asc</a>
+    </div>
+    <article id="content">
+      <h1>Caderno de Prova e Folha de Respostas Esperadas — Task 04 (SPSkills 2026 / WorldSkills TP16)</h1>
+<blockquote class="alert alert-important"><p><strong>Módulo A1 — Hardware Design | Tarefa 4: Interface de Isolação Óptica e Driver Darlington TIP122 (<span class="math-inline">$3,3\text{ V} / 24,0\text{ V}, 1\text{ A}$</span>)</strong></p><ul><li><strong>Pontuação Oficial:</strong> 25,0 Pontos (de 75,0 pontos totais do módulo)</li><li><strong>Arquivos Gerados na Pasta SPSkills_2026_TP16_Modulo_A1:</strong></li><li>Biblioteca SPICE do Darlington <code>TIP122</code> e diodo <code>1N4007</code>: <a href="ltspice/TIP122.lib">TIP122.lib</a></li><li>Esquemático LTspice: <a href="ltspice/Task04.asc">Task04.asc</a> + <a href="ltspice/Task04.plt">Task04.plt</a></li><li>Netlist SPICE completo: <a href="ltspice/Task04.cir">Task04.cir</a></li><li>Simulador Interativo HTML (4 Painéis Sincronizados + Cursor Temporal): <a href="simulador_task04_driver_darlington_ltspice.html">simulador_task04_driver_darlington_ltspice.html</a></li></ul></blockquote>
+<hr />
+<h1>PARTE A — Texto Oficial da Task 04 (Instruções para o Aluno / Competidor)</h1>
+<h2>Task 4 — Interface de Isolação Óptica e Driver Darlington de Potência TIP122 (25,0 Pontos)</h2>
+<h3>1. Contextualização e Objetivo</h3>
+<p>Nesta tarefa você deverá projetar, dimensionar e simular no software <strong>LTspice®</strong> o estágio final de acionamento industrial composto por uma <strong>Interface de Isolação Galvânica Óptica</strong> acoplada a um <strong>Driver de Potência com Transistor Darlington NPN <code>TIP122</code></strong> (encapsulamento TO-220).</p>
+<p>O circuito converte os pulsos lógicos provenientes do Domínio Digital de Controle (<span class="math-inline">$V_{CC\_DIG} = +3,30\text{ V}$</span>, <span class="math-inline">$\text{GND\_DIG} = 0\text{ V}$</span>) em chaveamento de alta corrente no Domínio de Potência Industrial (<span class="math-inline">$V_{CC\_PWR} = +24,0\text{ V}$</span>, <span class="math-inline">$\text{GND\_PWR}$</span>). Ambos os domínios são galvanicamente isolados pelo optoacoplador (<code>PC817A</code> / <code>4N25</code> no LTspice, correspondente ao <code>TLP280-4</code> físico), mantendo uma barreira de isolação <span class="math-inline">$R_{\text{ISO}} \ge 100\text{ M}\Omega$</span> entre <code>GND_DIG</code> e <code>GND_PWR</code>. O transistor <code>TIP122</code> comuta uma carga resistiva de calibração <span class="math-inline">$R_L = 24\text{ }\Omega$</span> (<span class="math-inline">$25\text{ W}$</span>) sob corrente nominal de aproximadamente <span class="math-inline">$1,0\text{ A}$</span>, protegida por um diodo <em>flyback</em> <code>1N4007</code> em antiparalelo.</p>
+<hr />
+<h3>2. Especificações Técnicas e Parâmetros de Simulação no LTspice</h3>
+<ol><li><strong>Domínio Digital de Entrada (+3,3V, <code>GND_DIG = 0V</code>):</strong></li></ol>
+<ul><li>Sinal de comando <code>V_PWM</code> (nó <code>PWM_IN</code>, <span class="math-inline">$1,0\text{ kHz}$</span>, Duty Cycle de <span class="math-inline">$60\%$</span>): <code>PULSE(0 3.3 100u 1u 1u 600u 1000u)</code></li><li>Optoacoplador (<code>Optos\PC817A</code> ou <code>4N25</code>): Queda direta nominal do LED infravermelho <span class="math-inline">$V_F = 1,20\text{ V}$</span>, corrente de projeto <span class="math-inline">$I_F \approx 10\text{ mA}$</span> e Taxa de Transferência de Corrente <span class="math-inline">$\text{CTR} \ge 100\%$</span>.</li></ul>
+<ol><li><strong>Barreira de Isolação Galvânica:</strong></li></ol>
+<ul><li>Para que o solucionador matricial SPICE possua referência numérica entre os dois terras isolados sem violar o requisito normativo (<span class="math-inline">$R_{\text{ISO}} \ge 100\text{ M}\Omega$</span>), conecte um resistor de isolação <code>R_ISO = 1000Meg</code> (<span class="math-inline">$1\text{ G}\Omega$</span>) entre o terra digital (<code>0</code>) e o nó <code>GND_PWR</code>.</li></ul>
+<ol><li><strong>Domínio de Potência Industrial (+24,0V, <code>GND_PWR</code>):</strong></li></ol>
+<ul><li>Fonte de barramento <code>V_PWR = 24.0V</code> (entre <code>VCC_PWR</code> e <code>GND_PWR</code>).</li><li>Transistor Darlington NPN <code>TIP122</code> (modelo oficial <code>TIP122.lib</code>): Ganho de corrente estático <span class="math-inline">$h_{FE(\text{min})} \ge 1000$</span>, tensão de saturação coletor-emissor <span class="math-inline">$V_{CE(\text{sat})} \approx 1,10\text{ V}$</span> a <span class="math-inline">$1\text{ A}$</span> (<span class="math-inline">$\le 1,50\text{ V}$</span>), tensão de saturação base-emissor <span class="math-inline">$V_{BE(\text{sat})} \approx 1,50\text{ V}$</span>.</li><li>Resistor de <em>pull-down</em> base-emissor fixo: <span class="math-inline">$R_{\text{pd}} = 4,7\text{ k}\Omega$</span> (entre <code>DARL_BASE</code> e <code>GND_PWR</code>).</li><li>Fator de saturação forçada de base exigido: <span class="math-inline">$k_{\text{sat}} = \frac{I_{B(\text{real})}}{I_{B(\text{min})}} \ge 3,0$</span>.</li><li>Carga resistiva de calibração: <span class="math-inline">$R_L = 24\text{ }\Omega$</span> (entre <code>VCC_PWR</code> e <code>DARL_COL</code>), em paralelo com o diodo <em>flyback</em> <code>1N4007</code> (catodo em <code>VCC_PWR</code>, anodo em <code>DARL_COL</code>).</li></ul>
+<ol><li><strong>Diretiva de Simulação Transiente:</strong> <code>.tran 0 3m 0 1u</code> (<span class="math-inline">$3\text{ ms} \to 3$</span> ciclos completos de <span class="math-inline">$1\text{ kHz}$</span>).</li></ol>
+<hr />
+<h3>3. O Que o Aluno Deve Entregar (Checklist de Avaliação)</h3>
+<ol><li><strong>[Entrega 1 — Memorial de Cálculo e Folha de Respostas]:</strong></li></ol>
+<ul><li><strong>Item 4.1:</strong> Cálculo analítico do resistor limitador de entrada do optoacoplador (<span class="math-inline">$R_{\text{in}}$</span>) para <span class="math-inline">$I_F \approx 10\text{ mA}$</span> sob <span class="math-inline">$3,3\text{ V}$</span>, adoção do valor comercial da série E24 (<em>Part List</em>) e recálculo da corrente real <span class="math-inline">$I_{F(\text{real})}$</span> e potência dissipada <span class="math-inline">$P_{R_{\text{in}}}$</span>.</li><li><strong>Item 4.2:</strong> Cálculo da corrente de coletor em saturação <span class="math-inline">$I_{C(\text{sat})}$</span>, corrente de base mínima crítica <span class="math-inline">$I_{B(\text{min})}$</span>, corrente drenada pelo resistor <span class="math-inline">$R_{\text{pd}} = 4,7\text{ k}\Omega$</span> e dimensionamento comercial de <span class="math-inline">$R_{\text{bias}}$</span> (puxado a <span class="math-inline">$+24\text{ V}$</span>) garantindo fator de saturação forçada <span class="math-inline">$k_{\text{sat}} \ge 3,0$</span>.</li><li><strong>Item 4.3:</strong> Cálculo da potência total dissipada em regime contínuo (<span class="math-inline">$P_D$</span>) no transistor <code>TIP122</code>.</li><li><strong>Item 4.4:</strong> Cálculo da elevação de temperatura na junção (<span class="math-inline">$\Delta T_J$</span>) e temperatura final (<span class="math-inline">$T_J$</span> para <span class="math-inline">$T_{\text{amb}} = 25^\circ\text{C}$</span>) sem dissipador (<span class="math-inline">$R_{\theta JA} = 62,5\text{ }^\circ\text{C/W}$</span>), justificando tecnicamente a obrigatoriedade do dissipador térmico TO-220 (Item 45 da <em>Part List</em>).</li></ul>
+<ol><li><strong>[Entrega 2 — Arquivos de Projeto e Simulação no LTspice]:</strong></li></ol>
+<ul><li>Esquemático <code>Task04.asc</code> com separação clara entre <code>GND_DIG (0)</code> e <code>GND_PWR</code> via <code>R_ISO = 1000Meg</code> e nós rotulados (<code>PWM_IN</code>, <code>OPTO_ANODE</code>, <code>OPTO_COL</code>, <code>DARL_BASE</code>, <code>DARL_COL</code>, <code>VCC_PWR</code>, <code>GND_PWR</code>).</li><li>Janela gráfica configurada (<code>Task04.plt</code>) comparando no mesmo instante de tempo o pulso digital de entrada <code>V(PWM_IN)</code> (<span class="math-inline">$3,3\text{ V}$</span>), a corrente do LED <code>I(Rin)</code>, a tensão de coletor <code>V(DARL_COL, GND_PWR)</code> (<span class="math-inline">$24,0\text{ V} \leftrightarrow 1,1\text{ V}$</span>) e a corrente na carga <code>I(RL)</code> (<span class="math-inline">$0\text{ A} \leftrightarrow 0,954\text{ A}$</span>).</li><li>Diretivas <code>.meas</code> no <em>SPICE Error Log</em> avaliando o Estado ON (<span class="math-inline">$t = 400\text{ }\mu\text{s}$</span>) e o Estado OFF (<span class="math-inline">$t = 850\text{ }\mu\text{s}$</span>).</li></ul>
+<hr />
+<hr />
+<h1>PARTE B — Gabarito Oficial e Resposta Esperada do Aluno</h1>
+<h2>1. Resposta Esperada — Item 4.1: Dimensionamento do Resistor Limitador <span class="math-inline">$R_{\text{in}}$</span> do Optoacoplador (5,0 Pontos)</h2>
+<ol><li><strong>Cálculo Teórico para <span class="math-inline">$I_{F(\text{alvo})} = 10,0\text{ mA}$</span>:</strong></li></ol>
+<div class="math-block">$$R_{\text{in(teórico)}} = \frac{V_{CC\_DIG} - V_F}{I_{F(\text{alvo})}} = \frac{3,30\text{ V} - 1,20\text{ V}}{10,0 \times 10^{-3}\text{ A}} = \frac{2,10\text{ V}}{0,010\text{ A}} = \mathbf{210,0\text{ }\Omega}$$</div>
+<ol><li>**Adoção do Valor Comercial Normalizado (Série E24 / Item 13 da <em>Part List</em>):**</li></ol>
+<p>Adota-se <strong><span class="math-inline">$R_{\text{in}} = 220\text{ }\Omega$</span></strong> (<span class="math-inline">$1/4\text{ W}, \pm 5\%$</span>). <em>(Nota: O valor <span class="math-inline">$200\text{ }\Omega$</span> do Item 12 da Part List também é aceito caso o aluno opte por <span class="math-inline">$I_F = 10,5\text{ mA}$</span>, mas <span class="math-inline">$220\text{ }\Omega$</span> é o valor de referência especificado no diagrama em blocos oficial da prova).</em></p>
+<ol><li><strong>Corrente Real de Condução no LED (<span class="math-inline">$I_{F(\text{real})}$</span>) e Potência em <span class="math-inline">$R_{\text{in}}$</span>:</strong></li></ol>
+<div class="math-block">$$I_{F(\text{real})} = \frac{3,30\text{ V} - 1,20\text{ V}}{220\text{ }\Omega} = \mathbf{9,545\text{ mA} \approx 9,55\text{ mA}} \quad (\text{Desvio de } -4,5\%\text{ frente a } 10\text{ mA, dentro de } \pm 10\%)$$</div>
+<div class="math-block">$$P_{R_{\text{in}}} = R_{\text{in}} \cdot I_{F(\text{real})}^2 = 220\text{ }\Omega \times (9,545 \times 10^{-3}\text{ A})^2 = \mathbf{20,05\text{ mW}} \ll 250\text{ mW} \quad (\text{Resistor de } 1/4\text{ W opera com folga}&gt;12\times)$$</div>
+<hr />
+<h2>2. Resposta Esperada — Item 4.2: Dimensionamento de <span class="math-inline">$R_{\text{bias}}$</span> e Fator de Saturação Forçada (<span class="math-inline">$k_{\text{sat}} \ge 3$</span>) (6,0 Pontos)</h2>
+<ol><li><strong>Corrente de Carga / Coletor em Saturação (<span class="math-inline">$I_{C(\text{sat})}$</span>):</strong></li></ol>
+<div class="math-block">$$I_{C(\text{sat})} = \frac{V_{CC\_PWR} - V_{CE(\text{sat})}}{R_L} = \frac{24,0\text{ V} - 1,10\text{ V}}{24,0\text{ }\Omega} = \frac{22,90\text{ V}}{24,0\text{ }\Omega} = \mathbf{0,9542\text{ A}} \quad (\mathbf{954,2\text{ mA}})$$</div>
+<ol><li><strong>Corrente de Base Mínima no Limiar de Saturação (<span class="math-inline">$I_{B(\text{min})}$</span> para <span class="math-inline">$h_{FE(\text{min})} = 1000$</span>):</strong></li></ol>
+<div class="math-block">$$I_{B(\text{min})} = \frac{I_{C(\text{sat})}}{h_{FE(\text{min})}} = \frac{954,2\text{ mA}}{1000} = \mathbf{0,9542\text{ mA}}$$</div>
+<ol><li><strong>Corrente de Base Mínima Exigida para Saturação Forçada (<span class="math-inline">$k_{\text{sat}} \ge 3,0$</span>):</strong></li></ol>
+<div class="math-block">$$I_{B(\text{sat\_min})} = k_{\text{sat(min)}} \cdot I_{B(\text{min})} = 3,0 \times 0,9542\text{ mA} = \mathbf{2,863\text{ mA}}$$</div>
+<ol><li><strong>Corrente Drenada pelo Resistor de Pull-Down Base-Emissor (<span class="math-inline">$R_{\text{pd}} = 4,7\text{ k}\Omega$</span>):</strong></li></ol>
+<p>Quando o <code>TIP122</code> conduz, a base encontra-se em <span class="math-inline">$V_{BE(\text{sat})} \approx 1,50\text{ V}$</span> em relação a <code>GND_PWR</code>:</p>
+<div class="math-block">$$I_{R_{\text{pd}}} = \frac{V_{BE(\text{sat})}}{R_{\text{pd}}} = \frac{1,50\text{ V}}{4,7 \times 10^3\text{ }\Omega} = \mathbf{0,3191\text{ mA}}$$</div>
+<ol><li><strong>Corrente Total Necessária pelo Ramo do Fototransistor (<span class="math-inline">$I_{R_{\text{bias}}}$</span>) e Limite Máximo de <span class="math-inline">$R_{\text{bias}}$</span>:</strong></li></ol>
+<div class="math-block">$$I_{R_{\text{bias}}(\text{min})} = I_{B(\text{sat\_min})} + I_{R_{\text{pd}}} = 2,863\text{ mA} + 0,3191\text{ mA} = \mathbf{3,182\text{ mA}}$$</div>
+<p>Considerando a queda de saturação do fototransistor do optoacoplador <span class="math-inline">$V_{CE(\text{opto\_sat})} \approx 0,10\text{ V a }0,20\text{ V}$</span>:</p>
+<div class="math-block">$$R_{\text{bias(máx)}} = \frac{V_{CC\_PWR} - V_{BE(\text{sat})} - V_{CE(\text{opto\_sat})}}{I_{R_{\text{bias}}(\text{min})}} = \frac{24,0\text{ V} - 1,50\text{ V} - 0,10\text{ V}}{3,182\text{ mA}} = \frac{22,40\text{ V}}{3,182\text{ mA}} = \mathbf{7,04\text{ k}\Omega}$$</div>
+<ol><li>**Escolha do Valor Comercial Normalizado (<span class="math-inline">$R_{\text{bias}} = 3,3\text{ k}\Omega$</span> — Item 24 da <em>Part List</em>):**</li></ol>
+<p>Adotando <strong><span class="math-inline">$R_{\text{bias}} = 3,3\text{ k}\Omega$</span></strong> (garantindo que <span class="math-inline">$I_{R_{\text{bias}}} &lt; I_{C(\text{opto\_máx})} = \text{CTR} \cdot I_F \approx 9,55\text{ mA}$</span>):</p>
+<div class="math-block">$$I_{R_{\text{bias}}} = \frac{24,0\text{ V} - 1,50\text{ V} - 0,10\text{ V}}{3,3\text{ k}\Omega} = \frac{22,40\text{ V}}{3,3\text{ k}\Omega} = \mathbf{6,788\text{ mA}} \quad (\text{ou } 6,818\text{ mA desprezando } V_{CE(\text{opto})})$$</div>
+<div class="math-block">$$I_{B(\text{real})} = I_{R_{\text{bias}}} - I_{R_{\text{pd}}} = 6,788\text{ mA} - 0,319\text{ mA} = \mathbf{6,469\text{ mA} \approx 6,44\text{ mA}}$$</div>
+<div class="math-block">$$k_{\text{sat(real)}} = \frac{I_{B(\text{real})}}{I_{B(\text{min})}} = \frac{6,44\text{ mA}}{0,9542\text{ mA}} = \mathbf{6,75} \ge 3,0 \quad (\mathbf{\text{Saturação Profunda Comprovada!}})$$</div>
+<hr />
+<h2>3. Resposta Esperada — Item 4.3: Potência Dissipada Contínua (<span class="math-inline">$P_D$</span>) no Transistor <code>TIP122</code> (4,0 Pontos)</h2>
+<ol><li><strong>Parcela de Coletor (<span class="math-inline">$P_C$</span>) + Parcela de Base (<span class="math-inline">$P_B$</span>) em Condução Contínua (<span class="math-inline">$100\%$</span> ON):</strong></li></ol>
+<div class="math-block">$$P_D = \left(V_{CE(\text{sat})} \cdot I_{C(\text{sat})}\right) + \left(V_{BE(\text{sat})} \cdot I_{B(\text{real})}\right)$$</div>
+<div class="math-block">$$P_D = (1,10\text{ V} \times 0,9542\text{ A}) + (1,50\text{ V} \times 0,00644\text{ A}) = 1,0496\text{ W} + 0,0097\text{ W} = \mathbf{1,0593\text{ W} \approx 1,06\text{ W}}$$</div>
+<p><em>(Se calculado apenas pela aproximação dominante <span class="math-inline">$P_D \approx V_{CE(\text{sat})} \cdot I_{C(\text{sat})} = \mathbf{1,05\text{ W}}$</span>, também está 100% dentro da tolerância).</em></p>
+<ol><li><strong>Potência Média sob Modulação PWM com Razão Cíclica <span class="math-inline">$D = 60\%$</span>:</strong></li></ol>
+<div class="math-block">$$P_{D(\text{PWM }60\%)} = D \cdot P_D = 0,60 \times 1,059\text{ W} = \mathbf{0,636\text{ W}}$$</div>
+<hr />
+<h2>4. Resposta Esperada — Item 4.4: Elevação Térmica (<span class="math-inline">$\Delta T_J$</span>) e Justificativa do Dissipador TO-220 (4,0 Pontos)</h2>
+<ol><li><strong>Elevação de Temperatura na Junção sem Dissipador (<span class="math-inline">$R_{\theta JA} = 62,5\text{ }^\circ\text{C/W}$</span>):</strong></li></ol>
+<div class="math-block">$$\Delta T_J = P_D \cdot R_{\theta JA} = 1,0593\text{ W} \times 62,5\text{ }^\circ\text{C/W} = \mathbf{+66,21\text{ }^\circ\text{C}} \quad (\text{ou } +65,6\text{ }^\circ\text{C para } P_D = 1,05\text{ W})$$</div>
+<ol><li><strong>Temperatura Absoluta da Junção (<span class="math-inline">$T_J$</span>) sem Dissipador:</strong></li></ol>
+<ul><li>Em ambiente de laboratório (<span class="math-inline">$T_{\text{amb}} = 25,0\text{ }^\circ\text{C}$</span>):</li></ul>
+<div class="math-block">$$T_J = T_{\text{amb}} + \Delta T_J = 25,0\text{ }^\circ\text{C} + 66,21\text{ }^\circ\text{C} = \mathbf{91,21\text{ }^\circ\text{C}}$$</div>
+<ul><li>No interior de um painel industrial fechado (<span class="math-inline">$T_{\text{amb}} = 50,0\text{ }^\circ\text{C}$</span>, norma IEC 61131-2):</li></ul>
+<div class="math-block">$$T_{J(\text{painel})} = 50,0\text{ }^\circ\text{C} + 66,21\text{ }^\circ\text{C} = \mathbf{116,21\text{ }^\circ\text{C}}$$</div>
+<ol><li>**Justificativa Técnica Obrigatória para Uso do Dissipador Térmico TO-220 (Item 45 da <em>Part List</em>):**</li></ol>
+<ul><li>Operar um encapsulamento TO-220 sem dissipador dissipando <span class="math-inline">$&gt; 1,0\text{ W}$</span> eleva sua temperatura em mais de <span class="math-inline">$+66\text{ }^\circ\text{C}$</span> acima do ambiente (ultrapassando <span class="math-inline">$91\text{ }^\circ\text{C}$</span> a <span class="math-inline">$25\text{ }^\circ\text{C}$</span> e <span class="math-inline">$116\text{ }^\circ\text{C}$</span> em painel industrial), o que provoca <strong>derating térmico acelerado, redução exponencial do MTBF (Lei de Arrhenius), deriva de <span class="math-inline">$V_{CE(\text{sat})}$</span> e risco de queimadura física por contato (<span class="math-inline">$&gt; 70\text{ }^\circ\text{C}$</span>)</strong>.</li><li>Ao instalar o <strong>Dissipador Térmico de Alumínio TO-220</strong> (<span class="math-inline">$R_{\theta JC} \approx 1,92\text{ }^\circ\text{C/W} + R_{\theta CS} \approx 1,0\text{ }^\circ\text{C/W} + R_{\theta SA} \approx 12,0\text{ }^\circ\text{C/W} \implies R_{\theta JA(\text{c/ dissipador})} \approx 15\text{ }^\circ\text{C/W}$</span>), a elevação térmica cai de <span class="math-inline">$+66,2\text{ }^\circ\text{C}$</span> para apenas <strong><span class="math-inline">$\Delta T_J \approx +15,9\text{ }^\circ\text{C}$</span></strong> (<span class="math-inline">$T_J \approx 40,9\text{ }^\circ\text{C}$</span>), garantindo máxima confiabilidade industrial.</li></ul>
+<hr />
+<h2>5. Resposta Esperada — Item 4.5: Quadro Comparativo Teórico vs. Simulação LTspice (<code>.meas</code>) (6,0 Pontos)</h2>
+<p>Valores obtidos pelas diretivas <code>.meas</code> do arquivo <a href="ltspice/Task04.asc">Task04.asc</a> no <strong>LTspice 26</strong> comparando o <strong>Estado ON (<span class="math-inline">$t = 400\text{ }\mu\text{s}$</span>)</strong> e o <strong>Estado OFF (<span class="math-inline">$t = 850\text{ }\mu\text{s}$</span>)</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Grandeza / Estado Avaliado</th><th style="text-align:left">Diretiva <code>.meas</code> no LTspice</th><th style="text-align:center">Valor Analítico Calculado</th><th style="text-align:center">Valor Medido no LTspice 26</th><th style="text-align:center">Faixa Aceita (<span class="math-inline">$\pm 10\%$</span>)</th><th style="text-align:center">Status</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Pulso Digital de Entrada ON (<span class="math-inline">$t = 400\text{ }\mu\text{s}$</span>)</strong></td><td style="text-align:left"><code>V_PWM_ON</code></td><td style="text-align:center"><span class="math-inline">$3,300\text{ V}$</span></td><td style="text-align:center"><strong><span class="math-inline">$3,3000\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$2,97\text{ a }3,63\text{ V}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Corrente no LED do Opto ON (<span class="math-inline">$I_F$</span>)</strong></td><td style="text-align:left"><code>I_LED_ON</code></td><td style="text-align:center"><span class="math-inline">$9,545\text{ mA}$</span></td><td style="text-align:center"><strong><span class="math-inline">$9,512\text{ mA}$</span></strong></td><td style="text-align:center"><span class="math-inline">$8,59\text{ a }10,50\text{ mA}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Tensão Base-Emissor Darlington ON (<span class="math-inline">$V_{BE(\text{sat})}$</span>)</strong></td><td style="text-align:left"><code>V_BE_SAT_ON</code></td><td style="text-align:center"><span class="math-inline">$1,500\text{ V}$</span></td><td style="text-align:center"><strong><span class="math-inline">$1,518\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$1,35\text{ a }1,65\text{ V}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Corrente no Resistor <span class="math-inline">$R_{\text{bias}}$</span> ON (<span class="math-inline">$I_{R_{\text{bias}}}$</span>)</strong></td><td style="text-align:left"><code>I_RBIAS_ON</code></td><td style="text-align:center"><span class="math-inline">$6,788\text{ mA}$</span></td><td style="text-align:center"><strong><span class="math-inline">$6,776\text{ mA}$</span></strong></td><td style="text-align:center"><span class="math-inline">$6,11\text{ a }7,47\text{ mA}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Corrente no Resistor <span class="math-inline">$R_{\text{pd}}$</span> ON (<span class="math-inline">$I_{R_{\text{pd}}}$</span>)</strong></td><td style="text-align:left"><code>I_RPD_ON</code></td><td style="text-align:center"><span class="math-inline">$0,319\text{ mA}$</span></td><td style="text-align:center"><strong><span class="math-inline">$0,323\text{ mA}$</span></strong></td><td style="text-align:center"><span class="math-inline">$0,287\text{ a }0,351\text{ mA}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Corrente Efetiva de Base ON (<span class="math-inline">$I_{B(\text{real})}$</span>)</strong></td><td style="text-align:left"><code>I_BASE_ON</code></td><td style="text-align:center"><span class="math-inline">$6,469\text{ mA}$</span></td><td style="text-align:center"><strong><span class="math-inline">$6,453\text{ mA}$</span></strong></td><td style="text-align:center"><span class="math-inline">$5,82\text{ a }7,12\text{ mA}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Tensão de Saturação Coletor-Emissor (<span class="math-inline">$V_{CE(\text{sat})}$</span>)</strong></td><td style="text-align:left"><code>V_CE_SAT_ON</code></td><td style="text-align:center"><span class="math-inline">$1,100\text{ V}$</span> (<span class="math-inline">$\le 1,5\text{ V}$</span>)</td><td style="text-align:center"><strong><span class="math-inline">$1,084\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$0,99\text{ a }1,21\text{ V}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Corrente na Carga Industrial de <span class="math-inline">$24\text{ }\Omega$</span> ON (<span class="math-inline">$I_L$</span>)</strong></td><td style="text-align:left"><code>I_LOAD_ON</code></td><td style="text-align:center"><span class="math-inline">$0,9542\text{ A}$</span></td><td style="text-align:center"><strong><span class="math-inline">$0,9548\text{ A}$</span></strong></td><td style="text-align:center"><span class="math-inline">$0,859\text{ a }1,050\text{ A}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Potência Instantânea Dissipada ON (<span class="math-inline">$P_D$</span>)</strong></td><td style="text-align:left"><code>P_DISS_ON</code></td><td style="text-align:center"><span class="math-inline">$1,059\text{ W}$</span></td><td style="text-align:center"><strong><span class="math-inline">$1,045\text{ W}$</span></strong></td><td style="text-align:center"><span class="math-inline">$0,953\text{ a }1,165\text{ W}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Tensão Coletor-Emissor em Corte OFF (<span class="math-inline">$t = 850\text{ }\mu\text{s}$</span>)</strong></td><td style="text-align:left"><code>V_CE_OFF</code></td><td style="text-align:center"><span class="math-inline">$24,00\text{ V}$</span></td><td style="text-align:center"><strong><span class="math-inline">$24,000\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$21,6\text{ a }26,4\text{ V}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr><tr><td style="text-align:left"><strong>Corrente na Carga em Corte OFF (<span class="math-inline">$t = 850\text{ }\mu\text{s}$</span>)</strong></td><td style="text-align:left"><code>I_LOAD_OFF</code></td><td style="text-align:center"><span class="math-inline">$0,000\text{ A}$</span></td><td style="text-align:center"><strong><span class="math-inline">$0,0000\text{ A}$</span></strong></td><td style="text-align:center"><span class="math-inline">$&lt; 1,0\text{ mA}$</span></td><td style="text-align:center"><strong>APROVADO</strong></td></tr></tbody></table></div>
+    </article>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.getElementById('content'), {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+</body>
+</html>

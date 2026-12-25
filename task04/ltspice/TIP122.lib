@@ -1,0 +1,22 @@
+* ============================================================================
+* SPSkills 2026 / WorldSkills TP16 - Modulo A1: Hardware Design
+* Biblioteca Oficial: TIP122.lib
+* Descricao: Subcircuito SPICE do Transistor Darlington NPN de Potencia TIP122
+*            (100V, 5A, TO-220, hFE >= 1000, VCE(sat) ~ 1.1V a IC = 1.0A,
+*             VBE(sat) ~ 1.50V) - Otimizado para convergencia estavel no LTspice
+* ============================================================================
+
+.subckt TIP122 C B E
+* Estagio Driver NPN (Q1) + Estagio de Saida NPN de Potencia (Q2)
+Q1 C B N_E1 Q_DRV
+Q2 C N_E1 E Q_OUT
+* Resistores Internos de Polarizacao Base-Emissor do Darlington (R1 = 8k, R2 = 120R)
+R_B1 B N_E1 8k
+R_B2 N_E1 E 120
+* Diodo Damper Interno Coletor-Emissor
+D_CE E C D_DAMP
+
+.model Q_DRV NPN(Is=1e-13 Bf=45 Br=1 Vaf=100 Ikf=0.5 Rc=0.2 Rb=5 Re=0.1 Cjc=20p Cje=40p Tf=5n Tr=50n)
+.model Q_OUT NPN(Is=5e-12 Bf=45 Br=1 Vaf=100 Ikf=3.0 Rc=0.18 Rb=1 Re=0.08 Cjc=80p Cje=200p Tf=10n Tr=100n)
+.model D_DAMP D(Is=1e-12 Rs=0.1 N=1.2 Cjo=50p tt=50n Bv=100 Ibv=100u)
+.ends TIP122

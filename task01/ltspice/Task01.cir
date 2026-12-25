@@ -1,0 +1,214 @@
+* ============================================================================
+* SPSkills 2026 / WorldSkills TP16 - Modulo A1: Hardware Design
+* Task 01 - Multiplexador Digital 8:1 com Portas NAND2 (AND+NOT) e Filtro RC
+* Dominio Digital: VCC_DIG = 3.3V, GND_DIG = 0V
+* ============================================================================
+
+.param VCC_DIG = 3.3
+
+* ----------------------------------------------------------------------------
+* 1. Subcircuito da Porta Universal NAND de 2 Entradas (AND + NOT nativos)
+* ----------------------------------------------------------------------------
+* Conforme especificado: construida com os blocos nativos AND e NOT (INV) do LTspice
+.subckt NAND2 A B Y
+A_AND A B 0 0 0 0 N_AND 0 AND Vhigh={VCC_DIG} Vlow=0 Ref={VCC_DIG/2} Td=2n Trise=1n Tfall=1n
+A_NOT N_AND 0 0 0 0 Y 0 0 BUF Vhigh={VCC_DIG} Vlow=0 Ref={VCC_DIG/2} Td=2n Trise=1n Tfall=1n
+.ends NAND2
+
+* ----------------------------------------------------------------------------
+* 2. Fontes de Selecao (Barramento de 3 bits: S2 MSB, S1, S0 LSB)
+* Varredura sequencial sincronizada: 100 us por canal (0 a 800 us)
+*   0..100us: CH0 (000) | 100..200us: CH1 (001) | 200..300us: CH2 (010) | 300..400us: CH3 (011)
+* 400..500us: CH4 (100) | 500..600us: CH5 (101) | 600..700us: CH6 (110) | 700..800us: CH7 (111)
+* ----------------------------------------------------------------------------
+V_S0 S0 0 PULSE(0 {VCC_DIG} 100u 10n 10n 100u 200u)
+V_S1 S1 0 PULSE(0 {VCC_DIG} 200u 10n 10n 200u 400u)
+V_S2 S2 0 PULSE(0 {VCC_DIG} 400u 10n 10n 400u 800u)
+
+* ----------------------------------------------------------------------------
+* 3. Fontes de Dados dos 8 Sensores Industriais (D0 a D7, 0 a 3.3V)
+* Reorganizadas com pulsos sincronizados dentro de cada janela de 100 us
+* para comparacao direta Entrada (D0..D7) vs Saida (MUX_RAW e MUX_OUT) no mesmo instante!
+* ----------------------------------------------------------------------------
+* D0 (Ativo em   0..100us): 1 pulso largo de 60 us (sobe em 20us, desce em 80us) -> Nivel Estavel 3.3V
+V_D0 D0 0 PULSE(0 {VCC_DIG} 20u 10n 10n 60u 100u)
+* D1 (Ativo em 100..200us): 2 pulsos de 20 kHz (T=50us, Ton=25us) -> Medicao exata de tau e trise em t=105us
+V_D1 D1 0 PULSE(0 {VCC_DIG} 5u 10n 10n 25u 50u)
+* D2 (Ativo em 200..300us): Nivel Logico BAIXO (0V) com pulso curto de 20us no centro (240us..260us)
+V_D2 D2 0 PULSE(0 {VCC_DIG} 40u 10n 10n 20u 100u)
+* D3 (Ativo em 300..400us): 3 pulsos de 33.3 kHz (T=30us, Ton=15us)
+V_D3 D3 0 PULSE(0 {VCC_DIG} 305u 10n 10n 15u 30u)
+* D4 (Ativo em 400..500us): 4 pulsos de 40 kHz (T=25us, Ton=12.5us)
+V_D4 D4 0 PULSE(0 {VCC_DIG} 5u 10n 10n 12.5u 25u)
+* D5 (Ativo em 500..600us): 5 pulsos de 50 kHz (T=20us, Ton=10us)
+V_D5 D5 0 PULSE(0 {VCC_DIG} 5u 10n 10n 10u 20u)
+* D6 (Ativo em 600..700us): 8 pulsos de 80 kHz (T=12.5us, Ton=6.25us)
+V_D6 D6 0 PULSE(0 {VCC_DIG} 2.5u 10n 10n 6.25u 12.5u)
+* D7 (Ativo em 700..800us): 10 pulsos de 100 kHz (T=10us, Ton=5us) -> Comparacao perto de fc (159.2 kHz)
+V_D7 D7 0 PULSE(0 {VCC_DIG} 2.5u 10n 10n 5u 10u)
+
+* Marcador Analitico do Canal Selecionado (0V a 7V -> 1V por Canal para leitura visual imediata)
+B_CANAL CANAL_ATUAL 0 V=(V(S2)>1.65?4:0)+(V(S1)>1.65?2:0)+(V(S0)>1.65?1:0)
+* Sinal Ideal de Referencia da Entrada Selecionada no Instante t (para sobrepor com V(MUX_RAW) e V(MUX_OUT))
+B_DIN_SEL ENTRADA_SELECIONADA 0 V=if(V(CANAL_ATUAL)<0.5,V(D0),if(V(CANAL_ATUAL)<1.5,V(D1),if(V(CANAL_ATUAL)<2.5,V(D2),if(V(CANAL_ATUAL)<3.5,V(D3),if(V(CANAL_ATUAL)<4.5,V(D4),if(V(CANAL_ATUAL)<5.5,V(D5),if(V(CANAL_ATUAL)<6.5,V(D6),V(D7))))))))
+
+* ----------------------------------------------------------------------------
+* 4. Inversores de Selecao com Portas NAND2 (S2_N, S1_N, S0_N)
+* ----------------------------------------------------------------------------
+X_INV_S2 S2 S2 S2_N NAND2
+X_INV_S1 S1 S1 S1_N NAND2
+X_INV_S0 S0 S0 S0_N NAND2
+
+* ----------------------------------------------------------------------------
+* 5. Decodificacao dos 8 Mintermos e Gating com Dados (Exclusivo NAND2)
+* Cada produto de 4 variaveis (S2*, S1*, S0*, Di) usa 5 portas NAND2:
+*   - NAND(S2*, S1*) -> inv -> A_ij
+*   - NAND(S0*, Di)  -> inv -> B_ij
+*   - NAND(A_ij, B_ij) -> T_i = NAND(S2*, S1*, S0*, Di)
+* (Podemos compartilhar as combinacoes de S2* e S1* para otimizar ou fazer individual)
+* Abaixo, implementacao modular completa com 5 NAND2 por ramo (ou compartilhada):
+* ----------------------------------------------------------------------------
+
+* --- Canal 0 (S2=0, S1=0, S0=0, D0) ---
+X_C0_1 S2_N S1_N C0_N1 NAND2
+X_C0_2 C0_N1 C0_N1 C0_A NAND2
+X_C0_3 S0_N D0 C0_N2 NAND2
+X_C0_4 C0_N2 C0_N2 C0_B NAND2
+X_C0_5 C0_A C0_B T0_N NAND2
+
+* --- Canal 1 (S2=0, S1=0, S0=1, D1) ---
+X_C1_1 S2_N S1_N C1_N1 NAND2
+X_C1_2 C1_N1 C1_N1 C1_A NAND2
+X_C1_3 S0 D1 C1_N2 NAND2
+X_C1_4 C1_N2 C1_N2 C1_B NAND2
+X_C1_5 C1_A C1_B T1_N NAND2
+
+* --- Canal 2 (S2=0, S1=1, S0=0, D2) ---
+X_C2_1 S2_N S1 C2_N1 NAND2
+X_C2_2 C2_N1 C2_N1 C2_A NAND2
+X_C2_3 S0_N D2 C2_N2 NAND2
+X_C2_4 C2_N2 C2_N2 C2_B NAND2
+X_C2_5 C2_A C2_B T2_N NAND2
+
+* --- Canal 3 (S2=0, S1=1, S0=1, D3) ---
+X_C3_1 S2_N S1 C3_N1 NAND2
+X_C3_2 C3_N1 C3_N1 C3_A NAND2
+X_C3_3 S0 D3 C3_N2 NAND2
+X_C3_4 C3_N2 C3_N2 C3_B NAND2
+X_C3_5 C3_A C3_B T3_N NAND2
+
+* --- Canal 4 (S2=1, S1=0, S0=0, D4) ---
+X_C4_1 S2 S1_N C4_N1 NAND2
+X_C4_2 C4_N1 C4_N1 C4_A NAND2
+X_C4_3 S0_N D4 C4_N2 NAND2
+X_C4_4 C4_N2 C4_N2 C4_B NAND2
+X_C4_5 C4_A C4_B T4_N NAND2
+
+* --- Canal 5 (S2=1, S1=0, S0=1, D5) ---
+X_C5_1 S2 S1_N C5_N1 NAND2
+X_C5_2 C5_N1 C5_N1 C5_A NAND2
+X_C5_3 S0 D5 C5_N2 NAND2
+X_C5_4 C5_N2 C5_N2 C5_B NAND2
+X_C5_5 C5_A C5_B T5_N NAND2
+
+* --- Canal 6 (S2=1, S1=1, S0=0, D6) ---
+X_C6_1 S2 S1 C6_N1 NAND2
+X_C6_2 C6_N1 C6_N1 C6_A NAND2
+X_C6_3 S0_N D6 C6_N2 NAND2
+X_C6_4 C6_N2 C6_N2 C6_B NAND2
+X_C6_5 C6_A C6_B T6_N NAND2
+
+* --- Canal 7 (S2=1, S1=1, S0=1, D7) ---
+X_C7_1 S2 S1 C7_N1 NAND2
+X_C7_2 C7_N1 C7_N1 C7_A NAND2
+X_C7_3 S0 D7 C7_N2 NAND2
+X_C7_4 C7_N2 C7_N2 C7_B NAND2
+X_C7_5 C7_A C7_B T7_N NAND2
+
+* ----------------------------------------------------------------------------
+* 6. Arvore de Soma Logica SOP com Portas NAND2 (De Morgan: NAND de 8 entradas)
+* Como T0_N .. T7_N sao ativos em nivel baixo (saidas NAND de cada produto):
+*   Nivel 1: OR de pares = NAND2(Ti_N, Tj_N) -> produz (Ti + Tj)
+*   Nivel 2: Inversao com NAND2 para voltar a ativo-baixo: !(Ti + Tj)
+*   Nivel 3: OR de quartetos = NAND2(!(T0+T1), !(T2+T3)) -> produz (T0+T1+T2+T3)
+*   Nivel 4: Inversao com NAND2 para voltar a ativo-baixo
+*   Nivel 5: OR final de 8 termos = NAND2(!(T0..T3), !(T4..T7)) -> MUX_RAW
+* ----------------------------------------------------------------------------
+
+* Nivel 1: Soma dos pares (T0+T1), (T2+T3), (T4+T5), (T6+T7)
+X_SUM_01 T0_N T1_N S_01 NAND2
+X_SUM_23 T2_N T3_N S_23 NAND2
+X_SUM_45 T4_N T5_N S_45 NAND2
+X_SUM_67 T6_N T7_N S_67 NAND2
+
+* Nivel 2: Inversao dos pares
+X_INV_01 S_01 S_01 S_01_N NAND2
+X_INV_23 S_23 S_23 S_23_N NAND2
+X_INV_45 S_45 S_45 S_45_N NAND2
+X_INV_67 S_67 S_67 S_67_N NAND2
+
+* Nivel 3: Soma dos quartetos (T0+T1+T2+T3) e (T4+T5+T6+T7)
+X_SUM_0123 S_01_N S_23_N S_0123 NAND2
+X_SUM_4567 S_45_N S_67_N S_4567 NAND2
+
+* Nivel 4: Inversao dos quartetos
+X_INV_0123 S_0123 S_0123 S_0123_N NAND2
+X_INV_4567 S_4567 S_4567 S_4567_N NAND2
+
+* Nivel 5: Saida Bruta do Multiplexador (MUX_RAW)
+X_MUX_OUT S_0123_N S_4567_N MUX_RAW NAND2
+
+* ----------------------------------------------------------------------------
+* 7. Filtro Passa-Baixas RC de Saida (Rf = 100 Ohms, Cf = 10 nF)
+* tau = 1.0 us | fc = 159.15 kHz
+* ----------------------------------------------------------------------------
+Rf MUX_RAW MUX_OUT 100
+Cf MUX_OUT 0 10n
+
+* ----------------------------------------------------------------------------
+* 8. Diretivas de Simulacao Transiente (.tran) e Medicoes (.meas)
+* ----------------------------------------------------------------------------
+.tran 0 800u 0 50n
+
+* ============================================================================
+* COMPARACAO INSTANTE A INSTANTE: ENTRADA (D0..D7) vs SAIDA (MUX_RAW e MUX_OUT)
+* ============================================================================
+* Instante t1 = 50 us (Janela CH0: S2=0, S1=0, S0=0 -> Canal D0 selecionado)
+.meas TRAN V_IN_D0_50US FIND V(D0) AT 50u
+.meas TRAN V_RAW_50US   FIND V(MUX_RAW) AT 50u
+.meas TRAN V_OUT_50US   FIND V(MUX_OUT) AT 50u
+
+* Instante t2 = 120 us (Janela CH1: S2=0, S1=0, S0=1 -> Canal D1 em nivel ALTO)
+.meas TRAN V_IN_D1_120US FIND V(D1) AT 120u
+.meas TRAN V_RAW_120US   FIND V(MUX_RAW) AT 120u
+.meas TRAN V_OUT_120US   FIND V(MUX_OUT) AT 120u
+
+* Instante t3 = 220 us (Janela CH2: S2=0, S1=1, S0=0 -> Canal D2 em nivel BAIXO 0V)
+.meas TRAN V_IN_D2_220US FIND V(D2) AT 220u
+.meas TRAN V_RAW_220US   FIND V(MUX_RAW) AT 220u
+.meas TRAN V_OUT_220US   FIND V(MUX_OUT) AT 220u
+
+* Instante t4 = 255 us (Janela CH2: S2=0, S1=1, S0=0 -> Canal D2 durante pulso ALTO)
+.meas TRAN V_IN_D2_255US FIND V(D2) AT 255u
+.meas TRAN V_RAW_255US   FIND V(MUX_RAW) AT 255u
+.meas TRAN V_OUT_255US   FIND V(MUX_OUT) AT 255u
+
+* Medicao Exata do Atraso de Propagacao Logica (td entre D1 e MUX_RAW na borda de t=105us)
+.meas TRAN T_IN_D1_RISE  WHEN V(D1)=1.65 RISE=1 TD=100u
+.meas TRAN T_RAW_D1_RISE WHEN V(MUX_RAW)=1.65 RISE=1 TD=100u
+.meas TRAN TD_LOGICO_NS  PARAM (T_RAW_D1_RISE - T_IN_D1_RISE)*1e9
+
+* Medicao Exata do Filtro RC na borda de subida do Canal 1 (t = 105 us): tau, trise e fc
+.meas TRAN T_10  WHEN V(MUX_OUT)=0.33 RISE=1 TD=100u
+.meas TRAN T_632 WHEN V(MUX_OUT)=2.0856 RISE=1 TD=100u
+.meas TRAN T_90  WHEN V(MUX_OUT)=2.97 RISE=1 TD=100u
+.meas TRAN TAU_RC_DIRETO PARAM (T_632 - T_RAW_D1_RISE)
+.meas TRAN TRISE_10_90   PARAM (T_90 - T_10)
+.meas TRAN TAU_MEAS      PARAM (TRISE_10_90 / 2.1972246)
+.meas TRAN FC_MEAS       PARAM 1/(2*pi*TAU_MEAS)
+
+* Excursao Pico-a-Pico Comparada (20 kHz no CH1 vs 100 kHz no CH7)
+.meas TRAN VPP_CH1_20KHZ  PP V(MUX_OUT) FROM 110u TO 190u
+.meas TRAN VPP_CH7_100KHZ PP V(MUX_OUT) FROM 710u TO 790u
+
+.end

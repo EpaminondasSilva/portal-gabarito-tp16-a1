@@ -1,0 +1,146 @@
+* ============================================================================
+* SPSkills 2026 / WorldSkills TP16 - Modulo A1: Hardware Design
+* Task 02 - Demultiplexador Digital 1:8 com Portas NAND2 (AND+NOT) a 3.3V
+* Dominio Digital: VCC_DIG = 3.3V, GND_DIG = 0V | Entrada: DIN (100 kHz, 3.3Vpp)
+* ============================================================================
+
+.lib NAND2.lib
+.param VCC_DIG = 3.3
+
+* ----------------------------------------------------------------------------
+* 1. Fonte de Entrada de Dados Mestre: DIN (Onda quadrada 100 kHz, 0 a 3.3V)
+*    Periodo T = 10 us, Ton = 5 us (5 pulses por janela de 50 us)
+* ----------------------------------------------------------------------------
+V_DIN DIN 0 PULSE(0 {VCC_DIG} 0 10n 10n 5u 10u)
+
+* ----------------------------------------------------------------------------
+* 2. Barramento de Selecao (S2 MSB, S1, S0 LSB)
+*    Varredura sequencial dos 8 canais de saida (50 us por canal -> 400 us total):
+*      0..50us  : 000 -> Y0 (CH0_PWM) ativo (5 pulsos de 100 kHz)
+*     50..100us : 001 -> Y1 ativo (Comutacao dinamica Y0 -> Y1 em t = 50 us!)
+*    100..150us : 010 -> Y2 ativo
+*    150..200us : 011 -> Y3 ativo
+*    200..250us : 100 -> Y4 ativo
+*    250..300us : 101 -> Y5 ativo
+*    300..350us : 110 -> Y6 ativo
+*    350..400us : 111 -> Y7 ativo
+* ----------------------------------------------------------------------------
+V_S0 S0 0 PULSE(0 {VCC_DIG} 50u  10n 10n 50u  100u)
+V_S1 S1 0 PULSE(0 {VCC_DIG} 100u 10n 10n 100u 200u)
+V_S2 S2 0 PULSE(0 {VCC_DIG} 200u 10n 10n 200u 400u)
+
+* ----------------------------------------------------------------------------
+* 3. Estagio 1: Inversores de Selecao com Portas NAND2 (S2_N, S1_N, S0_N)
+* ----------------------------------------------------------------------------
+X_INV_S2 S2 S2 S2_N NAND2
+X_INV_S1 S1 S1 S1_N NAND2
+X_INV_S0 S0 S0 S0_N NAND2
+
+* ----------------------------------------------------------------------------
+* 4. Estagio 2: Decodificador Superior (S2, S1) via Portas NAND2 (8 portas)
+*    SEL_00 = S2'·S1' | SEL_01 = S2'·S1 | SEL_10 = S2·S1' | SEL_11 = S2·S1
+* ----------------------------------------------------------------------------
+X_DEC00_A S2_N S1_N N_DEC00 NAND2
+X_DEC00_B N_DEC00 N_DEC00 SEL_00 NAND2
+
+X_DEC01_A S2_N S1 N_DEC01 NAND2
+X_DEC01_B N_DEC01 N_DEC01 SEL_01 NAND2
+
+X_DEC10_A S2 S1_N N_DEC10 NAND2
+X_DEC10_B N_DEC10 N_DEC10 SEL_10 NAND2
+
+X_DEC11_A S2 S1 N_DEC11 NAND2
+X_DEC11_B N_DEC11 N_DEC11 SEL_11 NAND2
+
+* ----------------------------------------------------------------------------
+* 5. Estagio 3: Gating da Entrada DIN com S0 e S0_N via Portas NAND2 (4 portas)
+*    DIN_S0N = S0' · DIN (habilita canais pares: Y0, Y2, Y4, Y6)
+*    DIN_S0  = S0  · DIN (habilita canais impares: Y1, Y3, Y5, Y7)
+* ----------------------------------------------------------------------------
+X_G_EVEN_A S0_N DIN N_DIN_S0N NAND2
+X_G_EVEN_B N_DIN_S0N N_DIN_S0N DIN_S0N NAND2
+
+X_G_ODD_A  S0 DIN N_DIN_S0 NAND2
+X_G_ODD_B  N_DIN_S0 N_DIN_S0 DIN_S0 NAND2
+
+* ----------------------------------------------------------------------------
+* 6. Estagio 4: Sintese das 8 Saidas Independentes (Y0 a Y7) com Portas NAND2
+*    Yi = SEL_xx · DIN_S0* = NAND2( NAND2(SEL_xx, DIN_S0*), NAND2(SEL_xx, DIN_S0*) )
+*    Total: 16 portas NAND2 neste estagio (31 portas NAND2 no DEMUX completo)
+* ----------------------------------------------------------------------------
+* Canal 0 (Y0 / CH0_PWM): S2=0, S1=0, S0=0
+X_Y0_A SEL_00 DIN_S0N N_Y0 NAND2
+X_Y0_B N_Y0   N_Y0    Y0   NAND2
+* Alias de conexao direta com CH0_PWM conforme especificacao:
+R_CH0_PWM Y0 CH0_PWM 1m
+
+* Canal 1 (Y1): S2=0, S1=0, S0=1
+X_Y1_A SEL_00 DIN_S0  N_Y1 NAND2
+X_Y1_B N_Y1   N_Y1    Y1   NAND2
+
+* Canal 2 (Y2): S2=0, S1=1, S0=0
+X_Y2_A SEL_01 DIN_S0N N_Y2 NAND2
+X_Y2_B N_Y2   N_Y2    Y2   NAND2
+
+* Canal 3 (Y3): S2=0, S1=1, S0=1
+X_Y3_A SEL_01 DIN_S0  N_Y3 NAND2
+X_Y3_B N_Y3   N_Y3    Y3   NAND2
+
+* Canal 4 (Y4): S2=1, S1=0, S0=0
+X_Y4_A SEL_10 DIN_S0N N_Y4 NAND2
+X_Y4_B N_Y4   N_Y4    Y4   NAND2
+
+* Canal 5 (Y5): S2=1, S1=0, S0=1
+X_Y5_A SEL_10 DIN_S0  N_Y5 NAND2
+X_Y5_B N_Y5   N_Y5    Y5   NAND2
+
+* Canal 6 (Y6): S2=1, S1=1, S0=0
+X_Y6_A SEL_11 DIN_S0N N_Y6 NAND2
+X_Y6_B N_Y6   N_Y6    Y6   NAND2
+
+* Canal 7 (Y7): S2=1, S1=1, S0=1
+X_Y7_A SEL_11 DIN_S0  N_Y7 NAND2
+X_Y7_B N_Y7   N_Y7    Y7   NAND2
+
+* ----------------------------------------------------------------------------
+* 7. Fontes Comportamentais para Comparacao Temporal Instantanea (Igual ao Simulador)
+* ----------------------------------------------------------------------------
+B_CANAL CANAL_ATUAL 0 V=(V(S2)>1.65?4:0)+(V(S1)>1.65?2:0)+(V(S0)>1.65?1:0)
+B_Y_SEL SAIDA_SELECIONADA 0 V=if(V(CANAL_ATUAL)<0.5,V(Y0),if(V(CANAL_ATUAL)<1.5,V(Y1),if(V(CANAL_ATUAL)<2.5,V(Y2),if(V(CANAL_ATUAL)<3.5,V(Y3),if(V(CANAL_ATUAL)<4.5,V(Y4),if(V(CANAL_ATUAL)<5.5,V(Y5),if(V(CANAL_ATUAL)<6.5,V(Y6),V(Y7))))))))
+
+* ----------------------------------------------------------------------------
+* 8. Analise Transiente (.tran) e Diretivas de Medicao (.meas)
+* ----------------------------------------------------------------------------
+.tran 0 400u 0 20n
+
+* Comprovacao da Comutacao Dinamica do Canal Y0 (0..50us) para Y1 (50..100us)
+* Instante t1 = 22.5 us (Durante pulso ALTO de DIN na janela do Canal 0: S2=0,S1=0,S0=0)
+.meas TRAN V_DIN_22_5US FIND V(DIN) AT 22.5u
+.meas TRAN V_Y0_22_5US  FIND V(Y0)  AT 22.5u
+.meas TRAN V_Y1_22_5US  FIND V(Y1)  AT 22.5u
+
+* Instante t2 = 72.5 us (Durante pulso ALTO de DIN na janela do Canal 1: S2=0,S1=0,S0=1)
+.meas TRAN V_DIN_72_5US FIND V(DIN) AT 72.5u
+.meas TRAN V_Y0_72_5US  FIND V(Y0)  AT 72.5u
+.meas TRAN V_Y1_72_5US  FIND V(Y1)  AT 72.5u
+
+* Excursao Pico-a-Pico e Nivel Inativo (0V) durante a comutacao Y0 -> Y1
+.meas TRAN VPP_Y0_ATIVO   PP  V(Y0) FROM 5u  TO 45u
+.meas TRAN VAVG_Y0_INATIV AVG V(Y0) FROM 55u TO 95u
+.meas TRAN VAVG_Y1_INATIV AVG V(Y1) FROM 5u  TO 45u
+.meas TRAN VPP_Y1_ATIVO   PP  V(Y1) FROM 55u TO 95u
+
+* Frequencia, Periodo, Duty Cycle e Atraso Logico no Canal Y0 (CH0_PWM = 100 kHz)
+.meas TRAN T_Y0_R1 WHEN V(Y0)=1.65 RISE=2 TD=5u
+.meas TRAN T_Y0_F1 WHEN V(Y0)=1.65 FALL=2 TD=5u
+.meas TRAN T_Y0_R2 WHEN V(Y0)=1.65 RISE=3 TD=5u
+.meas TRAN TON_Y0  PARAM (T_Y0_F1 - T_Y0_R1)
+.meas TRAN PER_Y0  PARAM (T_Y0_R2 - T_Y0_R1)
+.meas TRAN FREQ_Y0 PARAM 1/PER_Y0
+.meas TRAN DUTY_Y0 PARAM (TON_Y0/PER_Y0)*100
+
+* Atraso de Propagacao (td) entre DIN e Y0 (4 niveis de portas NAND2 = 8 blocos AND/NOT -> ~16 ns)
+.meas TRAN T_DIN_R1 WHEN V(DIN)=1.65 RISE=2 TD=5u
+.meas TRAN TD_DEMUX_NS PARAM (T_Y0_R1 - T_DIN_R1)*1e9
+
+.end

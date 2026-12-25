@@ -1,0 +1,75 @@
+* ============================================================================
+* SPSkills 2026 / WorldSkills TP16 - Modulo A1: Hardware Design
+* Task 04 - Interface de Isolacao Optica (PC817/4N25) e Driver Darlington TIP122
+* Dominio Digital: +3.3V (GND_DIG) | Dominio de Potencia: +24.0V (GND_PWR)
+* Barreira Galvanica: R_ISO = 1000 MOhms (>= 100 MOhms)
+* ============================================================================
+
+.lib TIP122.lib
+.lib PC817.sub
+.param VCC_DIG = 3.3
+.param VCC_PWR = 24.0
+
+* ----------------------------------------------------------------------------
+* 1. Dominio Digital de Controle (+3.3V, GND_DIG = 0V)
+*    Sinal PWM_IN (1.0 kHz, 0 a 3.3V, Duty Cycle = 60% vindo da Task 3/Task 2)
+* ----------------------------------------------------------------------------
+V_PWM PWM_IN 0 PULSE(0 {VCC_DIG} 100u 1u 1u 600u 1000u)
+
+* Resistor Limitador de Entrada do LED do Optoacoplador (Rin = 220 Ohms - E24)
+* IF = (3.3V - 1.2V) / 220 = 9.55 mA
+Rin PWM_IN OPTO_ANODE 220
+
+* ----------------------------------------------------------------------------
+* 2. Barreira de Isolacao Galvanica Optica (PC817A / 4N25 - CTR >= 100%)
+*    Separacao entre GND_DIG (0) e GND_PWR com R_ISO = 1000 MOhms (> 100 MOhms)
+* ----------------------------------------------------------------------------
+X_OPTO OPTO_ANODE 0 OPTO_COL DARL_BASE PC817 Igain=1m
+R_ISO 0 GND_PWR 1000Meg
+
+* ----------------------------------------------------------------------------
+* 3. Dominio de Potencia Industrial (+24.0V, GND_PWR)
+* ----------------------------------------------------------------------------
+V_PWR VCC_PWR GND_PWR {VCC_PWR}
+
+* Resistor de Polarizacao do Optoacoplador / Base do Darlington (Rbias = 3.3 kOhms)
+Rbias VCC_PWR OPTO_COL 3.3k
+
+* Resistor de Pull-Down Base-Emissor para Corte Rapido (Rpd = 4.7 kOhms)
+Rpd DARL_BASE GND_PWR 4.7k
+
+* Transistor Darlington NPN de Potencia TIP122 (Coletor=DARL_COL, Base=DARL_BASE, Emissor=GND_PWR)
+X_TIP122 DARL_COL DARL_BASE GND_PWR TIP122
+
+* Carga Industrial Resistiva de Calibracao (RL = 24 Ohms / 25W -> IL ~ 0.954A)
+RL VCC_PWR DARL_COL 24
+
+* Diodo Flyback de Protecao Antiparela com a Carga (D_FLY = 1N4007)
+D_FLY DARL_COL VCC_PWR 1N4007
+
+* ----------------------------------------------------------------------------
+* 4. Analise Transiente (.tran): 3 ms (3 ciclos completos de 1 kHz)
+* ----------------------------------------------------------------------------
+.tran 0 3m 0 1u
+
+* ============================================================================
+* 5. Diretivas de Medicao Automatica (.meas) — Comparacao ON (t=400us) vs OFF (t=850us)
+* ============================================================================
+* Estado ON (Conducao / Saturacao Forcada em t = 400 us):
+.meas TRAN V_PWM_ON      FIND V(PWM_IN)              AT 400u
+.meas TRAN I_LED_ON      FIND I(Rin)                 AT 400u
+.meas TRAN V_BE_SAT_ON   FIND V(DARL_BASE,GND_PWR)   AT 400u
+.meas TRAN I_RBIAS_ON    FIND I(Rbias)               AT 400u
+.meas TRAN I_RPD_ON      FIND I(Rpd)                 AT 400u
+.meas TRAN I_BASE_ON     PARAM (I_RBIAS_ON - I_RPD_ON)
+.meas TRAN V_CE_SAT_ON   FIND V(DARL_COL,GND_PWR)    AT 400u
+.meas TRAN I_LOAD_ON     FIND I(RL)                  AT 400u
+.meas TRAN P_DISS_ON     PARAM (V_CE_SAT_ON * I_LOAD_ON + V_BE_SAT_ON * I_BASE_ON)
+
+* Estado OFF (Corte Completo em t = 850 us):
+.meas TRAN V_PWM_OFF     FIND V(PWM_IN)              AT 850u
+.meas TRAN I_LED_OFF     FIND I(Rin)                 AT 850u
+.meas TRAN V_CE_OFF      FIND V(DARL_COL,GND_PWR)    AT 850u
+.meas TRAN I_LOAD_OFF    FIND I(RL)                  AT 850u
+
+.end

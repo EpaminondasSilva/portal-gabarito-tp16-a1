@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabarito — Task 2 — Demultiplexador Digital 1:8 (NAND2 3,3 V)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: #263248;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #062825;
+    }
+    .btn-primary:hover { filter: brightness(1.08); color: #062825; }
+    .container {
+      max-width: 1020px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .downloads {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .downloads strong { font-size: 13px; color: var(--muted); margin-right: 4px; }
+    .file-pill {
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .file-pill:hover { border-color: var(--accent); }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      overflow-wrap: break-word;
+    }
+    article h1 {
+      font-size: 24px;
+      margin-top: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    article h2 {
+      font-size: 19px;
+      margin-top: 28px;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(38, 50, 72, 0.7);
+      padding-bottom: 6px;
+    }
+    article h3 { font-size: 16px; margin-top: 20px; color: #f1f5f9; }
+    article a { color: var(--accent); }
+    article hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    article code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #7dd3fc;
+    }
+    article pre {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    article pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+    article blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 0 10px 10px 0;
+    }
+    article blockquote.alert-important { border-left-color: var(--amber); }
+    article blockquote.alert-warning { border-left-color: var(--amber); }
+    article blockquote.alert-tip { border-left-color: var(--teal); }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+    }
+    th {
+      background: var(--surface-2);
+      color: #f8fafc;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+    .math-block {
+      overflow-x: auto;
+      padding: 8px 0;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      article { padding: 18px 16px; }
+      article h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a class="btn" href="../index.html">← Portal</a>
+        <a class="btn" href="aluno.html">Texto do Aluno</a>
+        <a class="btn" href="Gabarito_Task02_SPSkills2026.md" download>Baixar .md</a>
+      </div>
+      <div class="nav-links">
+        <a class="btn btn-primary" href="simulador_task02_demux1x8_ltspice.html">Abrir Simulador Interativo →</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="downloads">
+      <strong>Arquivos LTspice:</strong>
+      <a class="file-pill" href="ltspice/NAND2.asy" download>NAND2.asy</a> <a class="file-pill" href="ltspice/NAND2.lib" download>NAND2.lib</a> <a class="file-pill" href="ltspice/NAND2_Interno_AND_NOT.asc" download>NAND2_Interno_AND_NOT.asc</a> <a class="file-pill" href="ltspice/Task02.asc" download>Task02.asc</a> <a class="file-pill" href="ltspice/Task02.cir" download>Task02.cir</a> <a class="file-pill" href="ltspice/Task02.cir.plt" download>Task02.cir.plt</a> <a class="file-pill" href="ltspice/Task02.plt" download>Task02.plt</a> <a class="file-pill" href="ltspice/Task02_Portas_Basicas_AND_NOT.asc" download>Task02_Portas_Basicas_AND_NOT.asc</a> <a class="file-pill" href="ltspice/Task02_Portas_Basicas_AND_NOT.plt" download>Task02_Portas_Basicas_AND_NOT.plt</a>
+    </div>
+    <article id="content">
+      <h1>Gabarito Oficial e Memorial de Cálculo — Task 2 (SPSkills 2026 / WorldSkills TP16)</h1>
+<blockquote class="alert alert-important"><p><strong>Módulo A1 — Hardware Design | Tarefa 2: Demultiplexador Digital 1:8 com Portas NAND2 (AND+NOT nativos) a 3.3V</strong></p><ul><li><strong>Pontuação Oficial:</strong> 15,0 Pontos (de 75,0 pontos totais do módulo)</li><li><strong>Tolerância Técnica:</strong> <span class="math-inline">$\pm 10\%$</span> entre valores calculados teoricamente e medidos em simulação.</li><li><strong>Arquivos Gerados na Pasta SPSkills_2026_TP16_Modulo_A1:</strong></li><li>Esquemático LTspice com símbolos <code>NAND2.asy</code> (<code>NAND2.lib</code>): <a href="ltspice/Task02.asc">Task02.asc</a> + <a href="ltspice/Task02.plt">Task02.plt</a></li><li>Esquemático LTspice explodido com portas básicas nativas (<code>Digital\and</code> + <code>Digital\inv</code>): <a href="ltspice/Task02_Portas_Basicas_AND_NOT.asc">Task02_Portas_Basicas_AND_NOT.asc</a> + <a href="ltspice/Task02_Portas_Basicas_AND_NOT.plt">Task02_Portas_Basicas_AND_NOT.plt</a></li><li>Netlist SPICE completo: <a href="ltspice/Task02.cir">Task02.cir</a></li><li>Simulador Interativo HTML (4 Painéis Sincronizados + Cursor Temporal): <a href="simulador_task02_demux1x8_ltspice.html">simulador_task02_demux1x8_ltspice.html</a></li></ul></blockquote>
+<hr />
+<h2>1. Avaliação da Task 2 e Critérios de Correção (15,0 Pontos — CIS WorldSkills)</h2>
+<p>A <strong>Task 2</strong> avalia o projeto de um <strong>Demultiplexador Digital 1:8</strong> responsável por distribuir o sinal periódico mestre de temporização <code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>, <span class="math-inline">$0\text{ a }3,3\text{ V}$</span>, <span class="math-inline">$T = 10,0\text{ }\mu\text{s}$</span>, <span class="math-inline">$D = 50\%$</span>) para um de 8 canais independentes de atuadores (<span class="math-inline">$Y_0$</span> a <span class="math-inline">$Y_7$</span>), mantendo todas as 7 saídas não selecionadas rigorosamente em nível inativo baixo (<span class="math-inline">$0,0\text{ V}$</span>).</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Item</th><th style="text-align:left">Critério de Avaliação Técnica (Rubrica Oficial sugerida)</th><th style="text-align:left">Requisitos Obrigatórios para Nota Máxima</th><th style="text-align:center">Pontos</th></tr></thead><tbody><tr><td style="text-align:left"><strong>2.1</strong></td><td style="text-align:left"><strong>Tabela de Roteamento Lógico Completa (3.3V)</strong></td><td style="text-align:left">Explicitar as 8 combinações de seleção (<span class="math-inline">$S_2, S_1, S_0$</span>), indicando qual saída (<span class="math-inline">$Y_0 \dots Y_7$</span>) recebe o trem de pulsos <code>DIN</code> (<span class="math-inline">$0\text{ a }3,3\text{ V}$</span>) e que todas as demais permanecem em <span class="math-inline">$0\text{ V}$</span>.</td><td style="text-align:center"><strong>3,5 pts</strong></td></tr><tr><td style="text-align:left"><strong>2.2</strong></td><td style="text-align:left"><strong>Equações Booleanas Individuais (<span class="math-inline">$Y_0 \dots Y_7$</span>) e Conversão NAND2</strong></td><td style="text-align:left">Deduzir as 8 equações produto de 4 variáveis (<span class="math-inline">$Y_i = m_i \cdot \text{DIN}$</span>) e convertê-las em árvore lógica binária empregando exclusivamente portas <strong>NAND de 2 entradas (NAND2)</strong>.</td><td style="text-align:center"><strong>4,5 pts</strong></td></tr><tr><td style="text-align:left"><strong>2.3</strong></td><td style="text-align:left"><strong>Topologia Esquemática no LTspice (<code>NAND2.lib</code> / <code>AND</code>+<code>NOT</code>)</strong></td><td style="text-align:left">Desenhar o esquemático com alimentação/níveis de <span class="math-inline">$+3,3\text{ V}$</span>, entrada <code>DIN</code> configurada a <span class="math-inline">$100\text{ kHz}$</span> e nó <code>Y0</code> identificado também como <code>CH0_PWM</code>.</td><td style="text-align:center"><strong>3,5 pts</strong></td></tr><tr><td style="text-align:left"><strong>2.4</strong></td><td style="text-align:left"><strong>Simulação Transiente (<code>.tran</code>) e Comutação Dinâmica <span class="math-inline">$Y_0 \to Y_1$</span> (<code>.meas</code>)</strong></td><td style="text-align:left">Demonstrar visualmente e via diretivas <code>.meas</code> a reprodução fiel de <code>DIN</code> a <span class="math-inline">$100\text{ kHz}$</span> em <span class="math-inline">$Y_0$</span>, a transferência sem glitches para <span class="math-inline">$Y_1$</span> na borda de seleção e o isolamento em <span class="math-inline">$0\text{ V}$</span> dos canais inativos.</td><td style="text-align:center"><strong>3,5 pts</strong></td></tr><tr><td style="text-align:left"><strong>Total</strong></td><td style="text-align:left"><strong>Pontuação Máxima da Task 2</strong></td><td style="text-align:left"></td><td style="text-align:center"><strong>15,0 pts</strong></td></tr></tbody></table></div>
+<hr />
+<h2>2. Gabarito Analítico e Memorial de Cálculo Completo</h2>
+<h3>Item 1 — Tabela de Roteamento Lógico Completa do Demultiplexador 1:8 (<span class="math-inline">$V_{CC\_DIG} = 3,3\text{ V}$</span>)</h3>
+<ul><li><strong>Entrada de Dados Mestre (<code>DIN</code>):</strong> Onda quadrada periódica de <span class="math-inline">$f = 100\text{ kHz}$</span> (<span class="math-inline">$T = 10,0\text{ }\mu\text{s}$</span>, <span class="math-inline">$t_{\text{high}} = 5,0\text{ }\mu\text{s}$</span>, <span class="math-inline">$t_{\text{low}} = 5,0\text{ }\mu\text{s}$</span>), excursão de <span class="math-inline">$0,0\text{ V}$</span> a <span class="math-inline">$+3,3\text{ V}$</span>.</li><li><strong>Barramento de Seleção:</strong> 3 bits (<span class="math-inline">$S_2$</span> MSB, <span class="math-inline">$S_1$</span>, <span class="math-inline">$S_0$</span> LSB).</li><li><strong>Saída Canal 0 (<span class="math-inline">$Y_0$</span>):</strong> Conectada como sinal de acionamento <code>CH0_PWM</code> para a interface óptica de potência.</li></ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Seleção Decimal (<span class="math-inline">$i$</span>)</th><th style="text-align:center"><span class="math-inline">$S_2$</span> (MSB)</th><th style="text-align:center"><span class="math-inline">$S_1$</span></th><th style="text-align:center"><span class="math-inline">$S_0$</span> (LSB)</th><th style="text-align:center"><span class="math-inline">$Y_0$</span> (<code>CH0_PWM</code>)</th><th style="text-align:center"><span class="math-inline">$Y_1$</span></th><th style="text-align:center"><span class="math-inline">$Y_2$</span></th><th style="text-align:center"><span class="math-inline">$Y_3$</span></th><th style="text-align:center"><span class="math-inline">$Y_4$</span></th><th style="text-align:center"><span class="math-inline">$Y_5$</span></th><th style="text-align:center"><span class="math-inline">$Y_6$</span></th><th style="text-align:center"><span class="math-inline">$Y_7$</span></th></tr></thead><tbody><tr><td style="text-align:center"><strong>Canal 0</strong></td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><strong><code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td></tr><tr><td style="text-align:center"><strong>Canal 1</strong></td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><strong><code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td></tr><tr><td style="text-align:center"><strong>Canal 2</strong></td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><strong><code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td></tr><tr><td style="text-align:center"><strong>Canal 3</strong></td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><strong><code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td></tr><tr><td style="text-align:center"><strong>Canal 4</strong></td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><strong><code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td></tr><tr><td style="text-align:center"><strong>Canal 5</strong></td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><strong><code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td></tr><tr><td style="text-align:center"><strong>Canal 6</strong></td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><code>0</code> (<span class="math-inline">$0\text{V}$</span>)</td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><strong><code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>)</strong></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td></tr><tr><td style="text-align:center"><strong>Canal 7</strong></td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><code>1</code> (<span class="math-inline">$3,3\text{V}$</span>)</td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><span class="math-inline">$0,0\text{ V}$</span></td><td style="text-align:center"><strong><code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>)</strong></td></tr></tbody></table></div>
+<hr />
+<h3>Item 2 — Dedução das Equações Booleanas Individuais (<span class="math-inline">$Y_0$</span> a <span class="math-inline">$Y_7$</span>) e Conversão para Portas NAND2</h3>
+<h4>2.1. Equações Booleanas Canônicas de cada Saída</h4>
+<p>Cada saída <span class="math-inline">$Y_i$</span> é o produto lógico (<code>AND</code>) entre o mintermo de seleção <span class="math-inline">$m_i$</span> de 3 bits e o sinal de entrada <code>DIN</code>:</p>
+<div class="math-block">$$\begin{aligned}
+Y_0 &amp;= \overline{S_2} \cdot \overline{S_1} \cdot \overline{S_0} \cdot \text{DIN} \quad (\text{Canal 0 / }\text{CH0\_PWM}) \\
+Y_1 &amp;= \overline{S_2} \cdot \overline{S_1} \cdot S_0 \cdot \text{DIN} \\
+Y_2 &amp;= \overline{S_2} \cdot S_1 \cdot \overline{S_0} \cdot \text{DIN} \\
+Y_3 &amp;= \overline{S_2} \cdot S_1 \cdot S_0 \cdot \text{DIN} \\
+Y_4 &amp;= S_2 \cdot \overline{S_1} \cdot \overline{S_0} \cdot \text{DIN} \\
+Y_5 &amp;= S_2 \cdot \overline{S_1} \cdot S_0 \cdot \text{DIN} \\
+Y_6 &amp;= S_2 \cdot S_1 \cdot \overline{S_0} \cdot \text{DIN} \\
+Y_7 &amp;= S_2 \cdot S_1 \cdot S_0 \cdot \text{DIN}
+\end{aligned}$$</div>
+<h4>2.2. Conversão para Árvore Lógica Binária Exclusiva com Portas NAND de 2 Entradas (<span class="math-inline">$\text{NAND2}$</span>)</h4>
+<p>Usando a identidade universal de dupla negação <span class="math-inline">$A \cdot B = \overline{\overline{A \cdot B}} = \text{NAND2}\big(\text{NAND2}(A,B),\, \text{NAND2}(A,B)\big)$</span>, agrupamos os 4 fatores de cada equação em dois pares binários <span class="math-inline">$(S_2^* \cdot S_1^*)$</span> e <span class="math-inline">$(S_0^* \cdot \text{DIN})$</span>:</p>
+<ol><li><strong>Estágio 1 — Inversores das Linhas de Seleção (<span class="math-inline">$\mathbf{3\text{ portas NAND2}}$</span>):</strong></li></ol>
+<div class="math-block">$$\overline{S_2} = \overline{S_2 \cdot S_2} = \text{NAND2}(S_2, S_2), \quad \overline{S_1} = \overline{S_1 \cdot S_1} = \text{NAND2}(S_1, S_1), \quad \overline{S_0} = \overline{S_0 \cdot S_0} = \text{NAND2}(S_0, S_0)$$</div>
+<ol><li><strong>Estágio 2 — Pré-Decodificação Superior de <span class="math-inline">$(S_2, S_1)$</span> (<span class="math-inline">$\mathbf{8\text{ portas NAND2}}$</span>):</strong></li></ol>
+<div class="math-block">$$\begin{aligned}
+   \text{SEL}_{00} &amp;= \overline{S_2} \cdot \overline{S_1} = \overline{\overline{\overline{S_2} \cdot \overline{S_1}}} = \text{NAND2}\big(\text{NAND2}(\overline{S_2}, \overline{S_1}),\, \text{NAND2}(\overline{S_2}, \overline{S_1})\big) \\
+   \text{SEL}_{01} &amp;= \overline{S_2} \cdot S_1 = \overline{\overline{\overline{S_2} \cdot S_1}} = \text{NAND2}\big(\text{NAND2}(\overline{S_2}, S_1),\, \text{NAND2}(\overline{S_2}, S_1)\big) \\
+   \text{SEL}_{10} &amp;= S_2 \cdot \overline{S_1} = \overline{\overline{S_2 \cdot \overline{S_1}}} = \text{NAND2}\big(\text{NAND2}(S_2, \overline{S_1}),\, \text{NAND2}(S_2, \overline{S_1})\big) \\
+   \text{SEL}_{11} &amp;= S_2 \cdot S_1 = \overline{\overline{S_2 \cdot S_1}} = \text{NAND2}\big(\text{NAND2}(S_2, S_1),\, \text{NAND2}(S_2, S_1)\big)
+   \end{aligned}$$</div>
+<ol><li><strong>Estágio 3 — Modulação Par/Ímpar do Sinal Mestre <code>DIN</code> com <span class="math-inline">$\overline{S_0}$</span> e <span class="math-inline">$S_0$</span> (<span class="math-inline">$\mathbf{4\text{ portas NAND2}}$</span>):</strong></li></ol>
+<div class="math-block">$$\begin{aligned}
+   \text{DIN\_S0N} &amp;= \overline{S_0} \cdot \text{DIN} = \overline{\overline{\overline{S_0} \cdot \text{DIN}}} = \text{NAND2}\big(\text{NAND2}(\overline{S_0}, \text{DIN}),\, \text{NAND2}(\overline{S_0}, \text{DIN})\big) \quad (\text{Canais Pares: } Y_0, Y_2, Y_4, Y_6) \\
+   \text{DIN\_S0}  &amp;= S_0 \cdot \text{DIN} = \overline{\overline{S_0 \cdot \text{DIN}}} = \text{NAND2}\big(\text{NAND2}(S_0, \text{DIN}),\, \text{NAND2}(S_0, \text{DIN})\big) \quad (\text{Canais Ímpares: } Y_1, Y_3, Y_5, Y_7)
+   \end{aligned}$$</div>
+<ol><li><strong>Estágio 4 — Síntese Final das 8 Saídas Independentes <span class="math-inline">$Y_0$</span> a <span class="math-inline">$Y_7$</span> (<span class="math-inline">$2\text{ portas por canal} \implies \mathbf{16\text{ portas NAND2}}$</span>):</strong></li></ol>
+<div class="math-block">$$\begin{aligned}
+   Y_0 = \text{CH0\_PWM} &amp;= \overline{\overline{\text{SEL}_{00} \cdot \text{DIN\_S0N}}} = \text{NAND2}\big(\text{NAND2}(\text{SEL}_{00}, \text{DIN\_S0N}),\, \text{NAND2}(\text{SEL}_{00}, \text{DIN\_S0N})\big) \\
+   Y_1 &amp;= \overline{\overline{\text{SEL}_{00} \cdot \text{DIN\_S0}}}  = \text{NAND2}\big(\text{NAND2}(\text{SEL}_{00}, \text{DIN\_S0}),\, \text{NAND2}(\text{SEL}_{00}, \text{DIN\_S0})\big) \\
+   Y_2 &amp;= \overline{\overline{\text{SEL}_{01} \cdot \text{DIN\_S0N}}} = \text{NAND2}\big(\text{NAND2}(\text{SEL}_{01}, \text{DIN\_S0N}),\, \text{NAND2}(\text{SEL}_{01}, \text{DIN\_S0N})\big) \\
+   Y_3 &amp;= \overline{\overline{\text{SEL}_{01} \cdot \text{DIN\_S0}}}  = \text{NAND2}\big(\text{NAND2}(\text{SEL}_{01}, \text{DIN\_S0}),\, \text{NAND2}(\text{SEL}_{01}, \text{DIN\_S0})\big) \\
+   Y_4 &amp;= \overline{\overline{\text{SEL}_{10} \cdot \text{DIN\_S0N}}} = \text{NAND2}\big(\text{NAND2}(\text{SEL}_{10}, \text{DIN\_S0N}),\, \text{NAND2}(\text{SEL}_{10}, \text{DIN\_S0N})\big) \\
+   Y_5 &amp;= \overline{\overline{\text{SEL}_{10} \cdot \text{DIN\_S0}}}  = \text{NAND2}\big(\text{NAND2}(\text{SEL}_{10}, \text{DIN\_S0}),\, \text{NAND2}(\text{SEL}_{10}, \text{DIN\_S0})\big) \\
+   Y_6 &amp;= \overline{\overline{\text{SEL}_{11} \cdot \text{DIN\_S0N}}} = \text{NAND2}\big(\text{NAND2}(\text{SEL}_{11}, \text{DIN\_S0N}),\, \text{NAND2}(\text{SEL}_{11}, \text{DIN\_S0N})\big) \\
+   Y_7 &amp;= \overline{\overline{\text{SEL}_{11} \cdot \text{DIN\_S0}}}  = \text{NAND2}\big(\text{NAND2}(\text{SEL}_{11}, \text{DIN\_S0}),\, \text{NAND2}(\text{SEL}_{11}, \text{DIN\_S0})\big)
+   \end{aligned}$$</div>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph ST1[&quot;1. Inversores (3 NAND2)&quot;]
+        S2[&quot;S2 (MSB)&quot;] --&gt; INV2[&quot;S2&#x27; = NAND2(S2,S2)&quot;]
+        S1[&quot;S1&quot;] --&gt; INV1[&quot;S1&#x27; = NAND2(S1,S1)&quot;]
+        S0[&quot;S0 (LSB)&quot;] --&gt; INV0[&quot;S0&#x27; = NAND2(S0,S0)&quot;]
+    end
+    subgraph ST2[&quot;2. Pré-Decodificação (12 NAND2)&quot;]
+        INV2 &amp; INV1 --&gt; SEL00[&quot;SEL_00 = S2&#x27;·S1&#x27; (2 NAND2)&quot;]
+        INV2 &amp; S1 --&gt; SEL01[&quot;SEL_01 = S2&#x27;·S1 (2 NAND2)&quot;]
+        S2 &amp; INV1 --&gt; SEL10[&quot;SEL_10 = S2·S1&#x27; (2 NAND2)&quot;]
+        S2 &amp; S1 --&gt; SEL11[&quot;SEL_11 = S2·S1 (2 NAND2)&quot;]
+        INV0 &amp; DIN[&quot;DIN (100 kHz)&quot;] --&gt; DINS0N[&quot;DIN_S0N = S0&#x27;·DIN (2 NAND2)&quot;]
+        S0 &amp; DIN --&gt; DINS0[&quot;DIN_S0 = S0·DIN (2 NAND2)&quot;]
+    end
+    subgraph ST3[&quot;3. Saídas Y0..Y7 (16 NAND2)&quot;]
+        SEL00 &amp; DINS0N --&gt; Y0[&quot;Y0 / CH0_PWM (2 NAND2)&quot;]
+        SEL00 &amp; DINS0 --&gt; Y1[&quot;Y1 (2 NAND2)&quot;]
+        SEL01 &amp; DINS0N --&gt; Y2[&quot;Y2 (2 NAND2)&quot;]
+        SEL01 &amp; DINS0 --&gt; Y3[&quot;Y3 (2 NAND2)&quot;]
+        SEL10 &amp; DINS0N --&gt; Y4[&quot;Y4 (2 NAND2)&quot;]
+        SEL10 &amp; DINS0 --&gt; Y5[&quot;Y5 (2 NAND2)&quot;]
+        SEL11 &amp; DINS0N --&gt; Y6[&quot;Y6 (2 NAND2)&quot;]
+        SEL11 &amp; DINS0 --&gt; Y7[&quot;Y7 (2 NAND2)&quot;]
+    end
+</code></pre>
+<blockquote class="alert alert-tip"><p><strong>Contagem de Portas e Atraso de Propagação (<span class="math-inline">$t_d$</span>):</strong></p><ul><li><strong>Árvore compartilhada:</strong> <span class="math-inline">$3 + 8 + 4 + 16 = \mathbf{31\text{ portas NAND2}}$</span> (<span class="math-inline">$62$</span> blocos nativos <code>AND</code>+<code>NOT</code>).</li><li><strong>Ramos independentes sem compartilhamento:</strong> <span class="math-inline">$3 + (8 \times 6) = \mathbf{51\text{ portas NAND2}}$</span>.</li><li><strong>Atraso de Propagação de <code>DIN</code> até <span class="math-inline">$Y_i$</span>:</strong> O sinal <code>DIN</code> atravessa exatamente <span class="math-inline">$4\text{ portas NAND2}$</span> (<span class="math-inline">$8$</span> blocos elementares <code>AND</code>/<code>NOT</code> com <span class="math-inline">$t_d = 2\text{ ns}$</span> cada), resultando em um atraso de propagação teórica de <span class="math-inline">$\mathbf{16,0\text{ ns}}$</span> (<span class="math-inline">$\ll 5\,000\text{ ns}$</span> de largura de pulso a <span class="math-inline">$100\text{ kHz}$</span>).</li></ul></blockquote>
+<hr />
+<h3>Item 3 — Análise Transiente (<code>.tran</code>) e Comutação Dinâmica <span class="math-inline">$Y_0 \to Y_1$</span> no LTspice</h3>
+<p>Para comprovar visualmente a distribuição de <code>DIN</code> (<span class="math-inline">$100\text{ kHz}$</span>, <span class="math-inline">$T = 10\text{ }\mu\text{s}$</span>) e a comutação dinâmica de <span class="math-inline">$Y_0$</span> para <span class="math-inline">$Y_1$</span> (e demais canais até <span class="math-inline">$Y_7$</span>):</p>
+<ul><li><strong>Diretiva Transiente:</strong> <code>.tran 0 400u 0 20n</code> (<span class="math-inline">$50\text{ }\mu\text{s}$</span> por canal <span class="math-inline">$\implies 5$</span> ciclos completos de <span class="math-inline">$100\text{ kHz}$</span> exibidos em cada canal!).</li><li><strong>Janela <span class="math-inline">$0\text{ a }50\text{ }\mu\text{s}$</span> (<code>000</code> <span class="math-inline">$\to$</span> Canal 0):</strong> <span class="math-inline">$Y_0$</span> (<code>CH0_PWM</code>) reproduz os 5 pulsos de <span class="math-inline">$100\text{ kHz}$</span> (<span class="math-inline">$3,30\text{ V}_{pp}$</span>), enquanto <span class="math-inline">$Y_1 \dots Y_7 = 0,00\text{ V}$</span>.</li><li><strong>Instante <span class="math-inline">$t = 50,0\text{ }\mu\text{s}$</span> (Comutação Dinâmica <span class="math-inline">$Y_0 \to Y_1$</span>):</strong> <span class="math-inline">$S_0$</span> sobe de <span class="math-inline">$0\text{ V}$</span> para <span class="math-inline">$3,3\text{ V}$</span> (<code>000</code> <span class="math-inline">$\to$</span> <code>001</code>). Imediatamente <span class="math-inline">$Y_0$</span> estaciona em nível baixo inativo (<span class="math-inline">$0,00\text{ V}$</span>) e <span class="math-inline">$Y_1$</span> passa a reproduzir os 5 pulsos seguintes de <code>DIN</code> (<span class="math-inline">$50\text{ a }100\text{ }\mu\text{s}$</span>).</li></ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Parâmetro Medido via <code>.meas</code> no LTspice</th><th style="text-align:center">Símbolo / Diretiva</th><th style="text-align:center">Valor Nominal Calculado</th><th style="text-align:center">Tolerância Aceita (<span class="math-inline">$\pm 10\%$</span>)</th></tr></thead><tbody><tr><td style="text-align:left">Frequência reproduzida no canal ativo (<span class="math-inline">$Y_0$</span>)</td><td style="text-align:center"><code>FREQ_Y0</code></td><td style="text-align:center"><strong><span class="math-inline">$100,00\text{ kHz}$</span></strong></td><td style="text-align:center"><span class="math-inline">$90,0\text{ a }110,0\text{ kHz}$</span></td></tr><tr><td style="text-align:left">Período reproduzido no canal ativo (<span class="math-inline">$Y_0$</span>)</td><td style="text-align:center"><code>PER_Y0</code></td><td style="text-align:center"><strong><span class="math-inline">$10,00\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$9,00\text{ a }11,00\text{ }\mu\text{s}$</span></td></tr><tr><td style="text-align:left">Largura de pulso ativo (<span class="math-inline">$t_{\text{high}}$</span> em <span class="math-inline">$Y_0$</span>)</td><td style="text-align:center"><code>TON_Y0</code></td><td style="text-align:center"><strong><span class="math-inline">$5,00\text{ }\mu\text{s}$</span></strong></td><td style="text-align:center"><span class="math-inline">$4,50\text{ a }5,50\text{ }\mu\text{s}$</span></td></tr><tr><td style="text-align:left">Excursão de tensão no canal selecionado</td><td style="text-align:center"><code>VPP_Y0_ATIVO</code> / <code>VPP_Y1_ATIVO</code></td><td style="text-align:center"><strong><span class="math-inline">$3,30\text{ V}_{pp}$</span></strong></td><td style="text-align:center"><span class="math-inline">$2,97\text{ a }3,63\text{ V}_{pp}$</span></td></tr><tr><td style="text-align:left">Tensão nos 7 canais não selecionados</td><td style="text-align:center"><code>VAVG_Y0_INATIV</code> / <code>VAVG_Y1_INATIV</code></td><td style="text-align:center"><strong><span class="math-inline">$0,00\text{ V}$</span></strong></td><td style="text-align:center"><span class="math-inline">$0,00\text{ a }0,33\text{ V}$</span></td></tr><tr><td style="text-align:left">Atraso de propagação lógico (<span class="math-inline">$\text{DIN} \to Y_0$</span>)</td><td style="text-align:center"><code>TD_DEMUX_NS</code></td><td style="text-align:center"><strong><span class="math-inline">$16,0\text{ ns}$</span></strong></td><td style="text-align:center"><span class="math-inline">$&lt; 50\text{ ns}$</span></td></tr></tbody></table></div>
+    </article>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.getElementById('content'), {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+</body>
+</html>

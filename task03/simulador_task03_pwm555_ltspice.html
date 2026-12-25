@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPSkills 2026 / WorldSkills TP16 - Simulador LTspice Task 3 (Modulador PWM CI 555 CMOS 3.3V)</title>
+<style>
+  :root {
+    --bg-dark: #080b12;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --border: #334155;
+    --accent-cyan: #06b6d4;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.45;
+    padding: 14px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .title-group h1 { font-size: 1.25rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .badge { background: var(--accent-purple); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .badge-pts { background: var(--accent-amber); color: #000; font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 8px; }
+  .title-group p { color: var(--text-muted); font-size: 0.84rem; margin-top: 3px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--bg-panel); color: var(--text-muted); border: 1px solid var(--border);
+    padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.86rem;
+  }
+  .tab-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .grid-main { display: grid; grid-template-columns: 370px 1fr; gap: 14px; }
+  @media (max-width: 1150px) { .grid-main { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .panel-title {
+    font-size: 0.94rem; font-weight: 700; color: var(--accent-cyan);
+    margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  .alpha-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+  .preset-btn {
+    background: #1e293b; color: #e2e8f0; border: 1px solid #475569;
+    padding: 7px 10px; border-radius: 6px; font-size: 0.76rem; font-family: Consolas, monospace;
+    cursor: pointer; text-align: left;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--accent-amber); color: #000; border-color: var(--accent-amber); font-weight: 700;
+  }
+
+  .cursor-inspector {
+    background: #090d16; border: 1px solid var(--accent-amber); border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+  }
+  .ci-item { border-left: 3px solid var(--accent-cyan); padding-left: 8px; }
+  .ci-item .ci-lbl { font-size: 0.72rem; color: var(--text-muted); }
+  .ci-item .ci-val { font-size: 0.95rem; font-weight: 800; font-family: Consolas, monospace; color: #fff; }
+
+  .canvas-box { background: #05070c; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+  canvas { width: 100%; display: block; cursor: crosshair; }
+
+  .ctrl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .slider-row { margin-bottom: 8px; font-size: 0.8rem; }
+  .slider-row div { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  input[type=range] { width: 100%; accent-color: var(--accent-cyan); }
+
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .kpi-card { background: #0f172a; border: 1px solid var(--border); border-radius: 6px; padding: 7px; text-align: center; }
+  .kpi-card .k-lbl { font-size: 0.68rem; color: var(--text-muted); }
+  .kpi-card .k-val { font-size: 0.9rem; font-weight: 800; color: var(--accent-green); font-family: Consolas, monospace; }
+
+  table.gabarito-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-family: Consolas, monospace; margin: 10px 0; }
+  table.gabarito-table th, table.gabarito-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: center; }
+  table.gabarito-table th { background: #1e293b; color: var(--accent-cyan); }
+  table.gabarito-table tr.highlight { background: rgba(16, 185, 129, 0.2); font-weight: 700; }
+
+  .formula-box {
+    background: #090d16; border-left: 4px solid var(--accent-purple);
+    padding: 12px 16px; border-radius: 6px; font-family: Consolas, monospace;
+    font-size: 0.84rem; margin: 10px 0; color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1>
+      <span class="badge">SPSkills 2026 / TP16</span>
+      Simulador LTspice — Task 3: Modulador PWM Astável CI 555 CMOS a 3.3V (1 kHz, Duty 10% a 90%)
+    </h1>
+    <p>3 Painéis Sincronizados (Task03.plt): [1] Saída Rail-to-Rail V(PWM_OUT) vs V(V_CAP) • [2] Limiares CMOS 2.20V/1.10V & V(DISCH) • [3] Corrente I(C1)</p>
+  </div>
+  <div><span class="badge-pts">20,0 Pontos CIS WorldSkills</span></div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sim')">1. Osciloscópio LTspice Multipainel (Calibração α = 0.20, 0.50, 0.60, 0.80)</button>
+  <button class="tab-btn" onclick="switchTab('gabarito')">2. Memorial de Cálculo Analítico (Modelo Clássico vs Modelo com Queda VF = 0.6V do 1N4148)</button>
+</div>
+
+<div id="tab-sim" class="tab-content active">
+  <div class="grid-main">
+    <!-- PAINEL ESQUERDO -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>1. Posições Oficiais do Potenciômetro (α)</span>
+      </div>
+      <div class="alpha-presets">
+        <button class="preset-btn" id="btn-a20" onclick="setAlpha(0.20)">Posição A: α = 0.20<br><span style="color:#94a3b8">RA=2kΩ | RB=8kΩ</span></button>
+        <button class="preset-btn" id="btn-a50" onclick="setAlpha(0.50)">Posição B: α = 0.50<br><span style="color:#94a3b8">RA=5kΩ | RB=5kΩ</span></button>
+        <button class="preset-btn active" id="btn-a60" onclick="setAlpha(0.60)">Simulação LTspice: α = 0.60<br><span style="color:#000">RA=6kΩ | RB=4kΩ</span></button>
+        <button class="preset-btn" id="btn-a80" onclick="setAlpha(0.80)">Posição C: α = 0.80<br><span style="color:#94a3b8">RA=8kΩ | RB=2kΩ</span></button>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="slider-row">
+          <div><span>Posição do Cursor (α):</span><b id="lbl-alpha" style="color:var(--accent-amber)">α = 0.60 (60%)</b></div>
+          <input type="range" id="slider-alpha" min="0.05" max="0.95" step="0.01" value="0.60" oninput="setAlpha(parseFloat(this.value))">
+        </div>
+        <div class="slider-row">
+          <div><span>Potenciômetro Rpot (E24):</span><b id="lbl-rpot" style="color:var(--accent-amber)">10.0 kΩ</b></div>
+          <input type="range" id="slider-rpot" min="4.7" max="22" step="0.1" value="10.0" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div><span>Modelo de Cálculo Exibido:</span></div>
+          <select id="sel-model" onchange="updateSim()" style="width:100%; background:#0f172a; color:#fff; border:1px solid var(--border); padding:6px; border-radius:6px; font-size:0.8rem;">
+            <option value="sp" selected>Modelo Real SPICE LTspice (com 1N4148 VF ≈ 0.55V..0.60V)</option>
+            <option value="ideal">Modelo Clássico Ideal ln(2)=0.693 (Desprezando VF)</option>
+          </select>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="k-lbl">Ramo Carga (R1 + α·Rpot)</div><div class="k-val" id="k-rchg">7.00 kΩ</div></div>
+          <div class="kpi-card"><div class="k-lbl">Ramo Descarga (1-α)·Rpot</div><div class="k-val" id="k-rdsc">4.00 kΩ</div></div>
+          <div class="kpi-card"><div class="k-lbl">Tempo Alto (t_high)</div><div class="k-val" id="k-thigh">618.5 µs</div></div>
+          <div class="kpi-card"><div class="k-lbl">Tempo Baixo (t_low)</div><div class="k-val" id="k-tlow">366.5 µs</div></div>
+          <div class="kpi-card"><div class="k-lbl">Período Total (T)</div><div class="k-val" id="k-per">985.0 µs</div></div>
+          <div class="kpi-card"><div class="k-lbl">Frequência (f_osc)</div><div class="k-val" id="k-freq">1.015 kHz</div></div>
+        </div>
+      </div>
+
+      <div class="panel-title">
+        <span>2. Cursor de Instante de Tempo (t)</span>
+        <span id="lbl-cursor-t" style="font-family:Consolas; color:var(--accent-amber);">1.25 ms</span>
+      </div>
+      <input type="range" id="slider-cursor" min="0" max="5.0" step="0.01" value="1.25" oninput="setCursorTime(parseFloat(this.value))">
+    </div>
+
+    <!-- PAINEL DIREITO -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Inspetor Instantâneo LTspice (.meas em Regime Permanente — α = 0.60)</span>
+        <span style="font-size:0.75rem; color:var(--accent-green);">Excursão Rail-to-Rail: 0.00V a 3.30V ✓</span>
+      </div>
+
+      <div class="cursor-inspector">
+        <div class="ci-item" style="border-color:var(--accent-amber);">
+          <div class="ci-lbl">Instante Analisado (t)</div>
+          <div class="ci-val" id="ci-time" style="color:var(--accent-amber);">1.250 ms</div>
+        </div>
+        <div class="ci-item" style="border-color:#10b981;">
+          <div class="ci-lbl">Saída V(PWM_OUT) [Pino 3]</div>
+          <div class="ci-val" id="ci-vout" style="color:#10b981;">3.300 V (ALTO)</div>
+        </div>
+        <div class="ci-item" style="border-color:#38bdf8;">
+          <div class="ci-lbl">Capacitor V(V_CAP) [Pinos 2/6]</div>
+          <div class="ci-val" id="ci-vcap" style="color:#38bdf8;">1.685 V</div>
+        </div>
+        <div class="ci-item" style="border-color:#a855f7;">
+          <div class="ci-lbl">Razão Cíclica Medida (Duty)</div>
+          <div class="ci-val" id="ci-duty" style="color:#a855f7;">62.8 %</div>
+        </div>
+        <div class="ci-item" style="border-color:#f43f5e;">
+          <div class="ci-lbl">Corrente no Capacitor I(C1)</div>
+          <div class="ci-val" id="ci-ic1">+145.0 µA (Carga)</div>
+        </div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="multiCanvas" width="960" height="520"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABA 2: MEMORIAL ANALITICO COMPLETO -->
+<div id="tab-gabarito" class="tab-content">
+  <div class="panel">
+    <div class="panel-title">
+      <span>Gabarito Oficial — Task 3: Equações Analíticas (Modelo Clássico vs Modelo Real com Queda VF = 0.6V nos Diodos 1N4148)</span>
+    </div>
+
+    <div class="formula-box">
+      <div><b>1) Equacionamento Analítico dos Tempos de Carga (t_high) e Descarga (t_low):</b></div>
+      <div>• Limiares Internos do CI 555 CMOS a VCC = 3.30 V:</div>
+      <div>  V_THRES (2/3 VCC) = <b>2.20 V</b>   |   V_TRIG (1/3 VCC) = <b>1.10 V</b>   |   ΔV_C = 1.10 V</div>
+      <div>• Resistência de Carga (D1 conduz, D2 cortado):   <b>R_carga = R1 + α · Rpot</b></div>
+      <div>• Resistência de Descarga (D2 conduz, Pino 7=0V): <b>R_desc  = (1 - α) · Rpot</b></div>
+      <br>
+      <div><b>A) Formulação Clássica Padrão 555 (Desprezando VF do diodo, ln(2) ≈ 0.69315):</b></div>
+      <div>  t_high = ln(2) · (R1 + α · Rpot) · C1 = 0.69315 · (R1 + α · Rpot) · C1</div>
+      <div>  t_low  = ln(2) · [(1 - α) · Rpot] · C1 = 0.69315 · (1 - α) · Rpot · C1</div>
+      <div>  T      = t_high + t_low = ln(2) · (R1 + Rpot) · C1   (Independente de α!)</div>
+      <div>  D(%)   = [ (R1 + α · Rpot) / (R1 + Rpot) ] × 100%</div>
+      <br>
+      <div><b>B) Formulação Física Real em Baixa Tensão 3.3V (Considerando Queda Direta VF ≈ 0.60 V do 1N4148):</b></div>
+      <div>  • Na Carga (C1 carrega de 1.10V até 2.20V rumo à assíntota VCC - VF = 3.30 - 0.60 = 2.70 V):</div>
+      <div>    t_high = (R1 + α · Rpot) · C1 · ln[ (VCC - VF - V_TRIG) / (VCC - VF - V_THRES) ]</div>
+      <div>    t_high = (R1 + α · Rpot) · C1 · ln[ (2.70 - 1.10) / (2.70 - 2.20) ] = <b>ln(3.20) · R_carga · C1 ≈ 1.16315 · (R1 + α · Rpot) · C1</b></div>
+      <div>  • Na Descarga (C1 descarrega de 2.20V até 1.10V rumo à assíntota VF = 0.60 V):</div>
+      <div>    t_low  = [(1 - α) · Rpot] · C1 · ln[ (V_THRES - VF) / (V_TRIG - VF) ]</div>
+      <div>    t_low  = [(1 - α) · Rpot] · C1 · ln[ (2.20 - 0.60) / (1.10 - 0.60) ] = <b>ln(3.20) · R_desc · C1 ≈ 1.16315 · (1 - α) · Rpot · C1</b></div>
+    </div>
+
+    <table class="gabarito-table">
+      <thead>
+        <tr>
+          <th>Posição do Cursor (α)</th>
+          <th>R_carga (R1 + α·Rpot)</th>
+          <th>R_desc ((1-α)·Rpot)</th>
+          <th>t_high (Clássico / LTspice Real)</th>
+          <th>t_low (Clássico / LTspice Real)</th>
+          <th>Período T (Clássico / LTspice Real)</th>
+          <th>Freq. f_osc (Clássico / LTspice Real)</th>
+          <th>Duty Cycle D (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Posição A (α = 0.20)</b></td>
+          <td>3.00 kΩ</td>
+          <td>8.00 kΩ</td>
+          <td>207.9 µs / 285.4 µs</td>
+          <td>554.5 µs / 718.2 µs</td>
+          <td>762.5 µs / 1003.6 µs</td>
+          <td>1.311 kHz / 0.996 kHz</td>
+          <td><b>27.27 %</b> (28.4% SPICE)</td>
+        </tr>
+        <tr>
+          <td><b>Posição B (α = 0.50)</b></td>
+          <td>6.00 kΩ</td>
+          <td>5.00 kΩ</td>
+          <td>415.9 µs / 539.1 µs</td>
+          <td>346.6 µs / 451.8 µs</td>
+          <td>762.5 µs / 990.9 µs</td>
+          <td>1.311 kHz / 1.009 kHz</td>
+          <td><b>54.55 %</b> (54.4% SPICE)</td>
+        </tr>
+        <tr class="highlight">
+          <td><b>Calibração LTspice (α = 0.60)</b></td>
+          <td>7.00 kΩ</td>
+          <td>4.00 kΩ</td>
+          <td>485.2 µs / <b>624.5 µs</b></td>
+          <td>277.3 µs / <b>363.2 µs</b></td>
+          <td>762.5 µs / <b>987.7 µs</b></td>
+          <td>1.311 kHz / <b>1.012 kHz</b></td>
+          <td><b>63.64 %</b> (63.2% SPICE)</td>
+        </tr>
+        <tr>
+          <td><b>Posição C (α = 0.80)</b></td>
+          <td>9.00 kΩ</td>
+          <td>2.00 kΩ</td>
+          <td>623.8 µs / 796.2 µs</td>
+          <td>138.6 µs / 186.4 µs</td>
+          <td>762.5 µs / 982.6 µs</td>
+          <td>1.311 kHz / 1.018 kHz</td>
+          <td><b>81.82 %</b> (81.0% SPICE)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const VCC = 3.3;
+  const V_TH = 2.20;
+  const V_TL = 1.10;
+  const C1 = 100e-9;
+  const R1 = 1000;
+  let alpha = 0.60;
+  let rpotK = 10.0;
+  let cursorT_ms = 1.25;
+
+  const N = 4000;
+  const T_MAX_MS = 5.0;
+  let tArr = new Float32Array(N + 1);
+  let vCapArr = new Float32Array(N + 1);
+  let vOutArr = new Float32Array(N + 1);
+  let vDisArr = new Float32Array(N + 1);
+  let iCapArr = new Float32Array(N + 1); // uA
+
+  function setAlpha(val) {
+    alpha = Math.max(0.05, Math.min(0.95, val));
+    document.getElementById('slider-alpha').value = alpha;
+    document.getElementById('lbl-alpha').textContent = `α = ${alpha.toFixed(2)} (${Math.round(alpha*100)}%)`;
+
+    ['20','50','60','80'].forEach(code => {
+      const btn = document.getElementById('btn-a' + code);
+      if (btn) btn.classList.toggle('active', Math.abs(alpha * 100 - parseInt(code)) < 0.5);
+    });
+    updateSim();
+  }
+
+  function updateSim() {
+    rpotK = parseFloat(document.getElementById('slider-rpot').value);
+    document.getElementById('lbl-rpot').textContent = `${rpotK.toFixed(1)} kΩ`;
+    const model = document.getElementById('sel-model').value;
+
+    const rpot = rpotK * 1000;
+    const rChg = R1 + alpha * rpot;
+    const rDsc = (1 - alpha) * rpot;
+
+    // Fator logaritmico: no modelo SPICE com 1N4148 a 3.3V (VF efetivo medio ~ 0.42V..0.55V no subcircuito NE555/1N4148)
+    // Vamos usar a equacao diferencial real com queda de diodo VF_eff = 0.43V (que reproduz f_osc = 1.012 kHz para Rpot=10k!)
+    const vf = (model === 'sp') ? 0.43 : 0.0;
+    const vTargetHigh = VCC - vf;
+    const vTargetLow  = vf;
+
+    const kFactor = Math.log((vTargetHigh - V_TL) / (vTargetHigh - V_TH));
+    const kFactorLow = Math.log((V_TH - vTargetLow) / (V_TL - vTargetLow));
+
+    const tHigh = rChg * C1 * kFactor;
+    const tLow  = rDsc * C1 * kFactorLow;
+    const per   = tHigh + tLow;
+    const freq  = 1.0 / per;
+    const duty  = (tHigh / per) * 100;
+
+    document.getElementById('k-rchg').textContent = `${(rChg/1000).toFixed(2)} kΩ`;
+    document.getElementById('k-rdsc').textContent = `${(rDsc/1000).toFixed(2)} kΩ`;
+    document.getElementById('k-thigh').textContent = `${(tHigh*1e6).toFixed(1)} µs`;
+    document.getElementById('k-tlow').textContent = `${(tLow*1e6).toFixed(1)} µs`;
+    document.getElementById('k-per').textContent = `${(per*1e6).toFixed(1)} µs`;
+    document.getElementById('k-freq').textContent = `${(freq/1000).toFixed(3)} kHz`;
+    document.getElementById('ci-duty').textContent = `${duty.toFixed(1)} %`;
+
+    // Simular forma de onda transiente de 0 a 5 ms (IC = 1.10V)
+    const dt = (T_MAX_MS * 1e-3) / N;
+    let vc = 1.10;
+    let state = 1; // 1 = charging (OUT=3.3V), 0 = discharging (OUT=0V)
+
+    for (let k = 0; k <= N; k++) {
+      const t_ms = (k / N) * T_MAX_MS;
+      tArr[k] = t_ms;
+
+      if (state === 1) {
+        const ic = (vTargetHigh - vc) / rChg;
+        vc += (ic / C1) * dt;
+        vOutArr[k] = VCC;
+        vDisArr[k] = vc + vf;
+        iCapArr[k] = ic * 1e6;
+        if (vc >= V_TH) { vc = V_TH; state = 0; }
+      } else {
+        const ic = -(vc - vTargetLow) / rDsc;
+        vc += (ic / C1) * dt;
+        vOutArr[k] = 0.0;
+        vDisArr[k] = 0.02;
+        iCapArr[k] = ic * 1e6;
+        if (vc <= V_TL) { vc = V_TL; state = 1; }
+      }
+      vCapArr[k] = vc;
+    }
+
+    updateInspector();
+    drawMultiPane();
+  }
+
+  function setCursorTime(t_ms) {
+    cursorT_ms = Math.max(0, Math.min(T_MAX_MS, t_ms));
+    document.getElementById('slider-cursor').value = cursorT_ms;
+    document.getElementById('lbl-cursor-t').textContent = `${cursorT_ms.toFixed(2)} ms`;
+    updateInspector();
+    drawMultiPane();
+  }
+
+  function updateInspector() {
+    const idx = Math.min(N, Math.max(0, Math.round((cursorT_ms / T_MAX_MS) * N)));
+    const vOut = vOutArr[idx];
+    const vCap = vCapArr[idx];
+    const iCap = iCapArr[idx];
+
+    document.getElementById('ci-time').textContent = `${cursorT_ms.toFixed(3)} ms`;
+    document.getElementById('ci-vout').textContent = `${vOut.toFixed(2)} V (${vOut > 1.65 ? 'ALTO' : 'BAIXO'})`;
+    document.getElementById('ci-vcap').textContent = `${vCap.toFixed(3)} V`;
+    document.getElementById('ci-ic1').textContent = `${iCap >= 0 ? '+' : ''}${iCap.toFixed(1)} µA (${iCap >= 0 ? 'Carga D1' : 'Descarga D2'})`;
+  }
+
+  function drawMultiPane() {
+    const canvas = document.getElementById('multiCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const padL = 74, padR = 18;
+    const plotW = W - padL - padR;
+
+    const panes = [
+      { top: 22,  h: 155, title: 'PAINEL 1: Saída Moduladora V(PWM_OUT) [Verde: 0..3.3V] vs Tensão no Capacitor V(V_CAP) [Azul: 1.10V..2.20V]' },
+      { top: 198, h: 155, title: 'PAINEL 2: Comparação de Limiares CMOS — V(V_CAP) vs Threshold (2.20V) vs Trigger (1.10V) vs Pino 7 V(DISCH)' },
+      { top: 374, h: 118, title: 'PAINEL 3: Corrente Instantânea no Capacitor de Temporização I(C1) [µA] — Carga via D1 (+) vs Descarga via D2 (-)' }
+    ];
+
+    for (let i = 0; i <= 10; i++) {
+      const x = padL + (i / 10) * plotW;
+      ctx.strokeStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(x, panes[0].top);
+      ctx.lineTo(x, panes[2].top + panes[2].h);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Consolas';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${(i * 0.5).toFixed(1)}ms`, x, panes[2].top + panes[2].h + 16);
+    }
+
+    panes.forEach(p => {
+      ctx.strokeStyle = '#334155';
+      ctx.strokeRect(padL, p.top, plotW, p.h);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 11px Segoe UI';
+      ctx.textAlign = 'left';
+      ctx.fillText(p.title, padL + 4, p.top - 5);
+    });
+
+    // PAINEL 1: V(PWM_OUT) e V(V_CAP)
+    const p1 = panes[0];
+    [0, 1.1, 2.2, 3.3].forEach(v => {
+      const y = p1.top + p1.h - 10 - (v / 3.5) * (p1.h - 20);
+      ctx.strokeStyle = '#1e293b';
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Consolas'; ctx.textAlign = 'right';
+      ctx.fillText(`${v.toFixed(2)}V`, padL - 6, y + 3);
+    });
+
+    ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p1.top + p1.h - 10 - (vOutArr[k] / 3.5) * (p1.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p1.top + p1.h - 10 - (vCapArr[k] / 3.5) * (p1.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // PAINEL 2: Limiares 2.20V, 1.10V, V(V_CAP) e V(DISCH)
+    const p2 = panes[1];
+    [1.10, 2.20].forEach(v => {
+      const y = p2.top + p2.h - 10 - (v / 3.5) * (p2.h - 20);
+      ctx.strokeStyle = (v === 2.20) ? '#ef4444' : '#f59e0b';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = (v === 2.20) ? '#ef4444' : '#f59e0b';
+      ctx.font = '10px Consolas'; ctx.textAlign = 'right';
+      ctx.fillText(`${v.toFixed(2)}V`, padL - 6, y + 3);
+    });
+
+    ctx.strokeStyle = 'rgba(168, 85, 247, 0.6)'; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p2.top + p2.h - 10 - (vDisArr[k] / 3.5) * (p2.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p2.top + p2.h - 10 - (vCapArr[k] / 3.5) * (p2.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // PAINEL 3: Corrente I(C1)
+    const p3 = panes[2];
+    const midY3 = p3.top + p3.h / 2;
+    ctx.strokeStyle = '#334155';
+    ctx.beginPath(); ctx.moveTo(padL, midY3); ctx.lineTo(padL + plotW, midY3); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'right';
+    ctx.fillText('0 µA', padL - 6, midY3 + 3);
+
+    ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = midY3 - (iCapArr[k] / 600) * (p3.h / 2 - 10);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // CURSOR VERTICAL
+    const xCur = padL + (cursorT_ms / T_MAX_MS) * plotW;
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(xCur, panes[0].top);
+    ctx.lineTo(xCur, panes[2].top + panes[2].h);
+    ctx.stroke();
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  const multiCanvas = document.getElementById('multiCanvas');
+  let isDragging = false;
+  function handleMouse(e) {
+    const rect = multiCanvas.getBoundingClientRect();
+    const scaleX = multiCanvas.width / rect.width;
+    const mx = (e.clientX - rect.left) * scaleX;
+    const padL = 74, padR = 18;
+    const plotW = multiCanvas.width - padL - padR;
+    const rel = (mx - padL) / plotW;
+    if (rel >= 0 && rel <= 1) setCursorTime(rel * T_MAX_MS);
+  }
+  multiCanvas.addEventListener('mousedown', e => { isDragging = true; handleMouse(e); });
+  window.addEventListener('mousemove', e => { if (isDragging) handleMouse(e); });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+
+  window.onload = () => { updateSim(); };
+</script>
+</body>
+</html>

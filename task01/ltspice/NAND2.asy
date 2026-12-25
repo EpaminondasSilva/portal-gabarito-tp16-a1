@@ -1,0 +1,23 @@
+Version 4
+SymbolType CELL
+LINE Normal -32 32 -12 32
+LINE Normal -32 96 -12 96
+LINE Normal -32 96 -32 32
+LINE Normal 24 64 32 64
+CIRCLE Normal 24 72 8 56
+ARC Normal -44 96 20 32 -12 96 -12 32
+WINDOW 0 -24 8 Left 2
+WINDOW 3 -24 112 Left 2
+SYMATTR Prefix X
+SYMATTR Value NAND2
+SYMATTR ModelFile NAND2.lib
+SYMATTR Description Porta Universal NAND de 2 Entradas (AND+NOT nativos 3.3V)
+PIN -32 48 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN -32 80 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN 32 64 NONE 0
+PINATTR PinName Y
+PINATTR SpiceOrder 3

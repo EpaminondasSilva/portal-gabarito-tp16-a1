@@ -1,0 +1,17 @@
+* ============================================================================
+* SPSkills 2026 / WorldSkills TP16 - Modulo A1: Hardware Design
+* Biblioteca Oficial: NAND2.lib
+* Descricao: Subcircuito da Porta Universal NAND de 2 Entradas (3.3V CMOS)
+*            Construida exclusivamente com os blocos nativos AND e NOT (BUF)
+*            do simulador LTspice.
+* ============================================================================
+
+.subckt NAND2 A B Y params: VCC_DIG=3.3 TD_GATE=2n TR_GATE=1n TF_GATE=1n
+* 1. Bloco Nativo AND (SpecialFunctions/Digital/and.asy)
+*    Pinos: in1(A) in2(B) in3(0) in4(0) in5(0) _Q(NC) Q(N_AND) com(0)
+A_AND A B 0 0 0 0 N_AND 0 AND Vhigh={VCC_DIG} Vlow=0 Ref={VCC_DIG/2} Td={TD_GATE} Trise={TR_GATE} Tfall={TF_GATE}
+
+* 2. Bloco Nativo NOT / Inverter (SpecialFunctions/Digital/inv.asy -> SpiceModel BUF)
+*    Pinos: in(N_AND) 0 0 0 0 _Q(Y) Q(NC) com(0)
+A_NOT N_AND 0 0 0 0 Y 0 0 BUF Vhigh={VCC_DIG} Vlow=0 Ref={VCC_DIG/2} Td={TD_GATE} Trise={TR_GATE} Tfall={TF_GATE}
+.ends NAND2

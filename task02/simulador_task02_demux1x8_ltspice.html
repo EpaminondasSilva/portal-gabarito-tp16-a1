@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPSkills 2026 / WorldSkills TP16 - Simulador LTspice Task 2 (Demultiplexador 1:8 NAND2 a 3.3V)</title>
+<style>
+  :root {
+    --bg-dark: #080b12;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --border: #334155;
+    --accent-cyan: #06b6d4;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.45;
+    padding: 14px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .title-group h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    background: var(--accent-green);
+    color: #000;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .badge-pts {
+    background: var(--accent-amber);
+    color: #000;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+  .title-group p { color: var(--text-muted); font-size: 0.84rem; margin-top: 3px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.86rem;
+  }
+  .tab-btn.active {
+    background: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .grid-main {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 1150px) { .grid-main { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .panel-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .instant-presets {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .preset-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-family: Consolas, monospace;
+    cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--accent-amber);
+    color: #000;
+    border-color: var(--accent-amber);
+    font-weight: 700;
+  }
+
+  .cursor-inspector {
+    background: #090d16;
+    border: 1px solid var(--accent-amber);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .ci-item { border-left: 3px solid var(--accent-cyan); padding-left: 8px; }
+  .ci-item .ci-lbl { font-size: 0.72rem; color: var(--text-muted); }
+  .ci-item .ci-val { font-size: 0.94rem; font-weight: 800; font-family: Consolas, monospace; color: #fff; }
+
+  .canvas-box {
+    background: #05070c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    position: relative;
+  }
+  canvas { width: 100%; display: block; cursor: crosshair; }
+
+  .route-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.77rem;
+    font-family: Consolas, monospace;
+    margin-bottom: 10px;
+  }
+  .route-table th, .route-table td {
+    border: 1px solid var(--border);
+    padding: 5px 6px;
+    text-align: center;
+  }
+  .route-table th { background: #1e293b; color: var(--accent-cyan); }
+  .route-table tr.active-ch {
+    background: rgba(16, 185, 129, 0.22);
+    font-weight: 700;
+  }
+
+  .din-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+  }
+  .slider-row { margin-bottom: 8px; font-size: 0.8rem; }
+  .slider-row div { display: flex; justify-content: space-between; margin-bottom: 2px; }
+  input[type=range] { width: 100%; accent-color: var(--accent-cyan); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .kpi-card {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+  }
+  .kpi-card .k-lbl { font-size: 0.68rem; color: var(--text-muted); }
+  .kpi-card .k-val { font-size: 0.88rem; font-weight: 800; color: var(--accent-green); font-family: Consolas, monospace; }
+
+  .formula-box {
+    background: #090d16;
+    border-left: 4px solid var(--accent-purple);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 0.84rem;
+    margin: 10px 0;
+    color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1>
+      <span class="badge">SPSkills 2026 / TP16</span>
+      Simulador LTspice — Task 2: Demultiplexador 1:8 com Portas NAND2 (3.3V / 100 kHz)
+    </h1>
+    <p>4 Painéis Sincronizados (Task02.plt): [1] Seleção S2,S1,S0 • [2] Canal Selecionado • [3] Comutação Dinâmica DIN vs Y0 (CH0_PWM) vs Y1 • [4] Saídas Y0..Y7</p>
+  </div>
+  <div><span class="badge-pts">15,0 Pontos CIS WorldSkills</span></div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sim')">1. Osciloscópio LTspice Multipainel (Comparação Temporal & Comutação Y0 → Y1)</button>
+  <button class="tab-btn" onclick="switchTab('gabarito')">2. Tabela de Roteamento Completa, Equações Booleanas Y0..Y7 & Árvore NAND2</button>
+</div>
+
+<div id="tab-sim" class="tab-content active">
+  <div class="grid-main">
+    <!-- PAINEL ESQUERDO -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>1. Roteamento Lógico no Instante (t)</span>
+      </div>
+      <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">
+        Clique em qualquer canal ou arraste o cursor vertical para comparar a entrada <b>DIN (100 kHz)</b> com as 8 saídas <b>Y0..Y7</b> no mesmo instante:
+      </p>
+      <table class="route-table">
+        <thead>
+          <tr>
+            <th>Janela (µs)</th>
+            <th>S2 S1 S0</th>
+            <th>Canal</th>
+            <th>Estado</th>
+            <th>V(Yi) Agora</th>
+          </tr>
+        </thead>
+        <tbody id="route-tbody"></tbody>
+      </table>
+
+      <div class="panel-title" style="margin-top:10px;">
+        <span>2. Cursor de Instante de Tempo (t)</span>
+        <span id="lbl-cursor-t" style="font-family:Consolas; color:var(--accent-amber);">22.5 µs</span>
+      </div>
+      <input type="range" id="slider-cursor" min="0" max="400" step="0.2" value="22.5" oninput="setCursorTime(parseFloat(this.value))">
+
+      <div class="din-box">
+        <div style="font-weight:700; font-size:0.84rem; color:var(--accent-cyan); margin-bottom:6px;">
+          3. Sinal de Pulsos Mestre DIN
+        </div>
+        <div class="slider-row">
+          <div><span>Frequência DIN:</span><b id="lbl-freq" style="color:var(--accent-amber)">100 kHz (T = 10.0 µs)</b></div>
+          <input type="range" id="slider-freq" min="20" max="200" step="10" value="100" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div><span>Duty Cycle DIN:</span><b id="lbl-duty" style="color:var(--accent-amber)">50 %</b></div>
+          <input type="range" id="slider-duty" min="10" max="90" step="5" value="50" oninput="updateSim()">
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="k-lbl">Excursão DIN / Y0..Y7</div><div class="k-val">0.00 a 3.30 V</div></div>
+          <div class="kpi-card"><div class="k-lbl">Canais Inativos</div><div class="k-val">0.000 V (Baixo)</div></div>
+          <div class="kpi-card"><div class="k-lbl">Total Portas NAND2</div><div class="k-val">31 Portas NAND2</div></div>
+          <div class="kpi-card"><div class="k-lbl">Atraso Lógico (4 níveis)</div><div class="k-val">16.0 ns</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL DIREITO -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Atalhos de Instantes Críticos (.meas LTspice — Comutação Dinâmica Y0 → Y1)</span>
+      </div>
+      <div class="instant-presets">
+        <button class="preset-btn active" onclick="setCursorTime(22.5)">t1 = 22.5µs (CH0 Ativo: Y0=3.3V, Y1=0V)</button>
+        <button class="preset-btn" onclick="setCursorTime(27.5)">t2 = 27.5µs (CH0 Ativo: DIN=0V → Y0=0V)</button>
+        <button class="preset-btn" onclick="setCursorTime(50.0)">t3 = 50.0µs (Transição Exata Y0 → Y1)</button>
+        <button class="preset-btn" onclick="setCursorTime(72.5)">t4 = 72.5µs (CH1 Ativo: Y0=0V, Y1=3.3V)</button>
+        <button class="preset-btn" onclick="setCursorTime(122.5)">t5 = 122.5µs (CH2 Ativo: Y2=3.3V)</button>
+        <button class="preset-btn" onclick="setCursorTime(172.5)">t6 = 172.5µs (CH3 Ativo: Y3=3.3V)</button>
+        <button class="preset-btn" onclick="setCursorTime(222.5)">t7 = 222.5µs (CH4 Ativo: Y4=3.3V)</button>
+        <button class="preset-btn" onclick="setCursorTime(372.5)">t8 = 372.5µs (CH7 Ativo: Y7=3.3V)</button>
+      </div>
+
+      <div class="cursor-inspector">
+        <div class="ci-item" style="border-color:var(--accent-amber);">
+          <div class="ci-lbl">Instante Analisado (t)</div>
+          <div class="ci-val" id="ci-time" style="color:var(--accent-amber);">22.50 µs</div>
+        </div>
+        <div class="ci-item" style="border-color:var(--accent-purple);">
+          <div class="ci-lbl">Seleção (S2 S1 S0) → Canal</div>
+          <div class="ci-val" id="ci-sel">000 → Y0 (CH0_PWM)</div>
+        </div>
+        <div class="ci-item" style="border-color:#ffffff;">
+          <div class="ci-lbl">Entrada Mestre V(DIN)</div>
+          <div class="ci-val" id="ci-vdin">3.300 V</div>
+        </div>
+        <div class="ci-item" style="border-color:#10b981;">
+          <div class="ci-lbl">Saída Canal 0 V(Y0 / CH0_PWM)</div>
+          <div class="ci-val" id="ci-vy0" style="color:#10b981;">3.300 V (ATIVO)</div>
+        </div>
+        <div class="ci-item" style="border-color:#38bdf8;">
+          <div class="ci-lbl">Saída Canal 1 V(Y1)</div>
+          <div class="ci-val" id="ci-vy1" style="color:#38bdf8;">0.000 V (INATIVO)</div>
+        </div>
+        <div class="ci-item" style="border-color:#f43f5e;">
+          <div class="ci-lbl">Demais 7 Saídas Inativas</div>
+          <div class="ci-val" style="color:#10b981;">0.000 V (Isoladas ✓)</div>
+        </div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="multiCanvas" width="960" height="540"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABA 2: TABELA DE ROTEAMENTO E EQUACOES BOOLEANAS -->
+<div id="tab-gabarito" class="tab-content">
+  <div class="panel">
+    <div class="panel-title">
+      <span>Item 1 & Item 2 — Tabela de Roteamento Lógico Completa (3.3V) e Equações Booleanas Y0..Y7 com Portas NAND2</span>
+    </div>
+    <table class="route-table" style="font-size:0.84rem;">
+      <thead>
+        <tr>
+          <th>S2 (MSB)</th><th>S1</th><th>S0 (LSB)</th>
+          <th>Canal Ativo</th>
+          <th>Y0 (CH0_PWM)</th><th>Y1</th><th>Y2</th><th>Y3</th><th>Y4</th><th>Y5</th><th>Y6</th><th>Y7</th>
+          <th>Equação Booleana Canônica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td><b>Y0</b></td><td><b>DIN</b></td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>Y0 = S2' · S1' · S0' · DIN</td></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td><b>Y1</b></td><td>0V</td><td><b>DIN</b></td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>Y1 = S2' · S1' · S0 · DIN</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td><b>Y2</b></td><td>0V</td><td>0V</td><td><b>DIN</b></td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>Y2 = S2' · S1 · S0' · DIN</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td><b>Y3</b></td><td>0V</td><td>0V</td><td>0V</td><td><b>DIN</b></td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>Y3 = S2' · S1 · S0 · DIN</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td><b>Y4</b></td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td><b>DIN</b></td><td>0V</td><td>0V</td><td>0V</td><td>Y4 = S2 · S1' · S0' · DIN</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td><b>Y5</b></td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td><b>DIN</b></td><td>0V</td><td>0V</td><td>Y5 = S2 · S1' · S0 · DIN</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td><b>Y6</b></td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td><b>DIN</b></td><td>0V</td><td>Y6 = S2 · S1 · S0' · DIN</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td><b>Y7</b></td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td>0V</td><td><b>DIN</b></td><td>Y7 = S2 · S1 · S0 · DIN</td></tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <div><b>Conversão Universal para Portas NAND de 2 Entradas (Árvore Lógica Binária — 31 Portas NAND2):</b></div>
+      <div>1) Inversores de Seleção (3 portas NAND2):</div>
+      <div>   S2' = NAND2(S2, S2)  |  S1' = NAND2(S1, S1)  |  S0' = NAND2(S0, S0)</div>
+      <br>
+      <div>2) Pré-Decodificador de Seleção Superior S2, S1 (8 portas NAND2):</div>
+      <div>   SEL_00 = NAND2( NAND2(S2', S1'), NAND2(S2', S1') ) = S2' · S1'</div>
+      <div>   SEL_01 = NAND2( NAND2(S2', S1 ), NAND2(S2', S1 ) ) = S2' · S1</div>
+      <div>   SEL_10 = NAND2( NAND2(S2 , S1'), NAND2(S2 , S1') ) = S2  · S1'</div>
+      <div>   SEL_11 = NAND2( NAND2(S2 , S1 ), NAND2(S2 , S1 ) ) = S2  · S1</div>
+      <br>
+      <div>3) Modulação Par/Ímpar de DIN com S0' e S0 (4 portas NAND2):</div>
+      <div>   DIN_S0N = NAND2( NAND2(S0', DIN), NAND2(S0', DIN) ) = S0' · DIN</div>
+      <div>   DIN_S0  = NAND2( NAND2(S0 , DIN), NAND2(S0 , DIN) ) = S0  · DIN</div>
+      <br>
+      <div>4) Saídas Finais Y0 a Y7 (2 portas NAND2 por canal = 16 portas NAND2):</div>
+      <div>   Y0 (CH0_PWM) = NAND2( NAND2(SEL_00, DIN_S0N), NAND2(SEL_00, DIN_S0N) )</div>
+      <div>   Y1           = NAND2( NAND2(SEL_00, DIN_S0 ), NAND2(SEL_00, DIN_S0 ) )</div>
+      <div>   Y2           = NAND2( NAND2(SEL_01, DIN_S0N), NAND2(SEL_01, DIN_S0N) )</div>
+      <div>   Y3           = NAND2( NAND2(SEL_01, DIN_S0 ), NAND2(SEL_01, DIN_S0 ) )</div>
+      <div>   Y4           = NAND2( NAND2(SEL_10, DIN_S0N), NAND2(SEL_10, DIN_S0N) )</div>
+      <div>   Y5           = NAND2( NAND2(SEL_10, DIN_S0 ), NAND2(SEL_10, DIN_S0 ) )</div>
+      <div>   Y6           = NAND2( NAND2(SEL_11, DIN_S0N), NAND2(SEL_11, DIN_S0N) )</div>
+      <div>   Y7           = NAND2( NAND2(SEL_11, DIN_S0 ), NAND2(SEL_11, DIN_S0 ) )</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const VCC = 3.3;
+  const N = 4000;
+  const T_MAX = 400.0; // us (50 us por canal * 8 canais)
+  let cursorT = 22.5;
+  let freqKhz = 100;
+  let dutyPct = 50;
+
+  let tArr = new Float32Array(N + 1);
+  let dinArr = new Float32Array(N + 1);
+  let s0Arr = new Float32Array(N + 1);
+  let s1Arr = new Float32Array(N + 1);
+  let s2Arr = new Float32Array(N + 1);
+  let chArr = new Int8Array(N + 1);
+  let yArr = Array.from({length: 8}, () => new Float32Array(N + 1));
+
+  function runSimulation() {
+    const dt_us = T_MAX / N;
+    const per_us = 1000.0 / freqKhz;
+    const ton_us = per_us * (dutyPct / 100.0);
+
+    for (let k = 0; k <= N; k++) {
+      const t = k * dt_us;
+      tArr[k] = t;
+
+      const phase = t % per_us;
+      const vDin = (phase < ton_us) ? VCC : 0.0;
+      dinArr[k] = vDin;
+
+      const ch = Math.min(7, Math.floor(t / 50.0));
+      chArr[k] = ch;
+      s0Arr[k] = (ch & 1) ? VCC : 0.0;
+      s1Arr[k] = (ch & 2) ? VCC : 0.0;
+      s2Arr[k] = (ch & 4) ? VCC : 0.0;
+
+      for (let i = 0; i < 8; i++) {
+        yArr[i][k] = (i === ch) ? vDin : 0.0;
+      }
+    }
+  }
+
+  function updateSim() {
+    freqKhz = parseFloat(document.getElementById('slider-freq').value);
+    dutyPct = parseFloat(document.getElementById('slider-duty').value);
+    const per_us = 1000.0 / freqKhz;
+    document.getElementById('lbl-freq').textContent = `${freqKhz} kHz (T = ${per_us.toFixed(1)} µs)`;
+    document.getElementById('lbl-duty').textContent = `${dutyPct} %`;
+
+    runSimulation();
+    updateInspector();
+    drawMultiPane();
+  }
+
+  function setCursorTime(t_us) {
+    cursorT = Math.max(0, Math.min(T_MAX, t_us));
+    document.getElementById('slider-cursor').value = cursorT;
+    document.getElementById('lbl-cursor-t').textContent = `${cursorT.toFixed(1)} µs`;
+
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.classList.toggle('active', b.textContent.includes(cursorT.toFixed(1)));
+    });
+
+    updateInspector();
+    drawMultiPane();
+  }
+
+  function updateInspector() {
+    const idx = Math.min(N, Math.max(0, Math.round((cursorT / T_MAX) * N)));
+    const t = tArr[idx];
+    const ch = chArr[idx];
+    const b2 = (ch >> 2) & 1, b1 = (ch >> 1) & 1, b0 = ch & 1;
+    const vDin = dinArr[idx];
+    const vY0 = yArr[0][idx];
+    const vY1 = yArr[1][idx];
+
+    document.getElementById('ci-time').textContent = `${t.toFixed(2)} µs`;
+    document.getElementById('ci-sel').textContent = `${b2}${b1}${b0} → Y${ch}${ch===0?' (CH0_PWM)':''}`;
+    document.getElementById('ci-vdin').textContent = `${vDin.toFixed(3)} V`;
+    document.getElementById('ci-vy0').textContent = `${vY0.toFixed(3)} V (${ch===0?'ATIVO':'INATIVO 0V'})`;
+    document.getElementById('ci-vy1').textContent = `${vY1.toFixed(3)} V (${ch===1?'ATIVO':'INATIVO 0V'})`;
+
+    const tbody = document.getElementById('route-tbody');
+    tbody.innerHTML = '';
+    for (let i = 0; i < 8; i++) {
+      const b2i = (i >> 2) & 1, b1i = (i >> 1) & 1, b0i = i & 1;
+      const vYi = yArr[i][idx];
+      const tr = document.createElement('tr');
+      if (i === ch) tr.className = 'active-ch';
+      tr.style.cursor = 'pointer';
+      tr.onclick = () => setCursorTime(i * 50 + 22.5);
+      tr.innerHTML = `
+        <td>${i*50}..${(i+1)*50}</td>
+        <td>${b2i}${b1i}${b0i}</td>
+        <td><b>Y${i}${i===0?'*':''}</b></td>
+        <td>${i === ch ? '<span style="color:#10b981">DIN (Ativo)</span>' : '<span style="color:#64748b">0V (Inativo)</span>'}</td>
+        <td>${vYi.toFixed(2)} V</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  }
+
+  function drawMultiPane() {
+    const canvas = document.getElementById('multiCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const padL = 78, padR = 18;
+    const plotW = W - padL - padR;
+
+    const panes = [
+      { top: 22,  h: 72,  title: 'PAINEL 1: Barramento de Seleção S2 (MSB), S1, S0 (LSB)' },
+      { top: 112, h: 44,  title: 'PAINEL 2: Canal de Saída Selecionado no Instante t — V(CANAL_ATUAL)' },
+      { top: 176, h: 155, title: 'PAINEL 3 (COMUTAÇÃO DINÂMICA Y0 → Y1): Entrada V(DIN) [Branco] vs Saída V(Y0 / CH0_PWM) [Verde] vs Saída V(Y1) [Azul]' },
+      { top: 352, h: 162, title: 'PAINEL 4: Todas as 8 Saídas do Demultiplexador (Y0 a Y7) no Mesmo Instante t' }
+    ];
+
+    for (let i = 0; i <= 8; i++) {
+      const x = padL + (i / 8) * plotW;
+      ctx.strokeStyle = (i === 1) ? 'rgba(245, 158, 11, 0.5)' : '#1e293b';
+      ctx.lineWidth = (i === 1) ? 1.5 : 1;
+      ctx.beginPath();
+      ctx.moveTo(x, panes[0].top);
+      ctx.lineTo(x, panes[3].top + panes[3].h);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${i * 50}µs`, x, panes[3].top + panes[3].h + 16);
+    }
+
+    panes.forEach(p => {
+      ctx.strokeStyle = '#334155';
+      ctx.strokeRect(padL, p.top, plotW, p.h);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 11px Segoe UI';
+      ctx.textAlign = 'left';
+      ctx.fillText(p.title, padL + 4, p.top - 5);
+    });
+
+    // PAINEL 1: S2, S1, S0
+    const sTraces = [
+      { arr: s2Arr, lbl: 'S2', col: '#f59e0b', offset: 0 },
+      { arr: s1Arr, lbl: 'S1', col: '#38bdf8', offset: 1 },
+      { arr: s0Arr, lbl: 'S0', col: '#10b981', offset: 2 }
+    ];
+    sTraces.forEach(st => {
+      const rowH = panes[0].h / 3;
+      const baseY = panes[0].top + (st.offset + 1) * rowH - 4;
+      ctx.fillStyle = st.col;
+      ctx.font = 'bold 11px Consolas';
+      ctx.textAlign = 'right';
+      ctx.fillText(st.lbl, padL - 8, baseY);
+
+      ctx.strokeStyle = st.col;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let k = 0; k <= N; k++) {
+        const x = padL + (k / N) * plotW;
+        const y = baseY - (st.arr[k] / VCC) * (rowH - 8);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // PAINEL 2: Canais Y0..Y7
+    const chColors = ['#10b981','#06b6d4','#f59e0b','#ec4899','#eab308','#14b8a6','#a855f7','#ef4444'];
+    for (let i = 0; i < 8; i++) {
+      const x0 = padL + (i / 8) * plotW;
+      const wCh = plotW / 8;
+      ctx.fillStyle = chColors[i] + '28';
+      ctx.fillRect(x0 + 1, panes[1].top + 1, wCh - 2, panes[1].h - 2);
+      ctx.fillStyle = chColors[i];
+      ctx.font = 'bold 12px Consolas';
+      ctx.textAlign = 'center';
+      const b2 = (i>>2)&1, b1 = (i>>1)&1, b0 = i&1;
+      ctx.fillText(`Y${i} (${b2}${b1}${b0})`, x0 + wCh / 2, panes[1].top + 27);
+    }
+
+    // PAINEL 3: Comutacao Dinamica DIN vs Y0 vs Y1
+    const p3 = panes[2];
+    const p3Traces = [
+      { arr: dinArr,   lbl: 'V(DIN)', col: '#ffffff', offset: 0 },
+      { arr: yArr[0],  lbl: 'V(Y0)',  col: '#10b981', offset: 1 },
+      { arr: yArr[1],  lbl: 'V(Y1)',  col: '#38bdf8', offset: 2 }
+    ];
+    p3Traces.forEach(pt => {
+      const rowH = p3.h / 3;
+      const baseY = p3.top + (pt.offset + 1) * rowH - 6;
+      ctx.fillStyle = pt.col;
+      ctx.font = 'bold 11px Consolas';
+      ctx.textAlign = 'right';
+      ctx.fillText(pt.lbl, padL - 8, baseY);
+
+      ctx.strokeStyle = pt.col;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let k = 0; k <= N; k++) {
+        const x = padL + (k / N) * plotW;
+        const y = baseY - (pt.arr[k] / VCC) * (rowH - 12);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+
+    // PAINEL 4: Todas as 8 Saidas Y0..Y7
+    const p4 = panes[3];
+    const rowH4 = p4.h / 8;
+    for (let i = 0; i < 8; i++) {
+      const baseY = p4.top + (i + 1) * rowH4 - 3;
+      ctx.fillStyle = chColors[i];
+      ctx.font = 'bold 10px Consolas';
+      ctx.textAlign = 'right';
+      ctx.fillText(`V(Y${i})`, padL - 8, baseY);
+
+      const xWin = padL + (i / 8) * plotW;
+      ctx.fillStyle = chColors[i] + '18';
+      ctx.fillRect(xWin, p4.top + i * rowH4, plotW / 8, rowH4);
+
+      ctx.strokeStyle = chColors[i];
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let k = 0; k <= N; k++) {
+        const x = padL + (k / N) * plotW;
+        const y = baseY - (yArr[i][k] / VCC) * (rowH4 - 5);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // CURSOR VERTICAL SINCRONIZADO
+    const xCur = padL + (cursorT / T_MAX) * plotW;
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(xCur, panes[0].top);
+    ctx.lineTo(xCur, panes[3].top + panes[3].h);
+    ctx.stroke();
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  const multiCanvas = document.getElementById('multiCanvas');
+  let isDragging = false;
+  function handleMouse(e) {
+    const rect = multiCanvas.getBoundingClientRect();
+    const scaleX = multiCanvas.width / rect.width;
+    const mx = (e.clientX - rect.left) * scaleX;
+    const padL = 78, padR = 18;
+    const plotW = multiCanvas.width - padL - padR;
+    const rel = (mx - padL) / plotW;
+    if (rel >= 0 && rel <= 1) {
+      setCursorTime(rel * T_MAX);
+    }
+  }
+  multiCanvas.addEventListener('mousedown', e => { isDragging = true; handleMouse(e); });
+  window.addEventListener('mousemove', e => { if (isDragging) handleMouse(e); });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+
+  window.onload = () => { updateSim(); };
+</script>
+</body>
+</html>

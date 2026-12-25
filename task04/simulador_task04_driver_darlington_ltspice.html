@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPSkills 2026 / WorldSkills TP16 - Simulador LTspice Task 4 (Optoacoplador + Driver Darlington TIP122 24V/1A)</title>
+<style>
+  :root {
+    --bg-dark: #080b12;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --border: #334155;
+    --accent-cyan: #06b6d4;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-dark); color: var(--text-main); line-height: 1.45; padding: 14px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #31102f 100%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .title-group h1 { font-size: 1.25rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .badge { background: var(--accent-red); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .badge-pts { background: var(--accent-amber); color: #000; font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 8px; }
+  .title-group p { color: var(--text-muted); font-size: 0.84rem; margin-top: 3px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--bg-panel); color: var(--text-muted); border: 1px solid var(--border);
+    padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.86rem;
+  }
+  .tab-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .grid-main { display: grid; grid-template-columns: 370px 1fr; gap: 14px; }
+  @media (max-width: 1150px) { .grid-main { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .panel-title {
+    font-size: 0.94rem; font-weight: 700; color: var(--accent-cyan);
+    margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  .instant-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .preset-btn {
+    background: #1e293b; color: #e2e8f0; border: 1px solid #475569;
+    padding: 6px 12px; border-radius: 6px; font-size: 0.76rem; font-family: Consolas, monospace; cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--accent-amber); color: #000; border-color: var(--accent-amber); font-weight: 700;
+  }
+
+  .cursor-inspector {
+    background: #090d16; border: 1px solid var(--accent-amber); border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px;
+  }
+  .ci-item { border-left: 3px solid var(--accent-cyan); padding-left: 8px; }
+  .ci-item .ci-lbl { font-size: 0.72rem; color: var(--text-muted); }
+  .ci-item .ci-val { font-size: 0.94rem; font-weight: 800; font-family: Consolas, monospace; color: #fff; }
+
+  .canvas-box { background: #05070c; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+  canvas { width: 100%; display: block; cursor: crosshair; }
+
+  .ctrl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .slider-row { margin-bottom: 8px; font-size: 0.8rem; }
+  .slider-row div { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  input[type=range] { width: 100%; accent-color: var(--accent-cyan); }
+
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .kpi-card { background: #0f172a; border: 1px solid var(--border); border-radius: 6px; padding: 7px; text-align: center; }
+  .kpi-card .k-lbl { font-size: 0.68rem; color: var(--text-muted); }
+  .kpi-card .k-val { font-size: 0.88rem; font-weight: 800; color: var(--accent-green); font-family: Consolas, monospace; }
+
+  .formula-box {
+    background: #090d16; border-left: 4px solid var(--accent-purple);
+    padding: 12px 16px; border-radius: 6px; font-family: Consolas, monospace;
+    font-size: 0.84rem; margin: 10px 0; color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1>
+      <span class="badge">SPSkills 2026 / TP16</span>
+      Simulador LTspice — Task 4: Isolação Óptica (PC817/4N25) e Driver Darlington TIP122 (3.3V / 24V, 1A)
+    </h1>
+    <p>4 Painéis Sincronizados (Task04.plt): [1] V(PWM_IN) vs V(DARL_BASE) • [2] Correntes I(Rin) & I(Rbias) • [3] Coletor V(DARL_COL) • [4] Corrente na Carga I(RL)</p>
+  </div>
+  <div><span class="badge-pts">25,0 Pontos CIS WorldSkills</span></div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sim')">1. Osciloscópio LTspice Multipainel (Comparação ON t=400µs vs OFF t=850µs)</button>
+  <button class="tab-btn" onclick="switchTab('gabarito')">2. Memorial de Cálculo Completo (Rin, Rbias, k_sat ≥ 3, Potência PD e Térmica ΔTJ)</button>
+</div>
+
+<div id="tab-sim" class="tab-content active">
+  <div class="grid-main">
+    <!-- PAINEL ESQUERDO -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>1. Dimensionamento dos Componentes (E24)</span>
+        <button class="preset-btn" onclick="resetNominal()">Nominal Gabarito</button>
+      </div>
+
+      <div class="ctrl-card">
+        <div class="slider-row">
+          <div><span>Resistor LED Opto (Rin):</span><b id="lbl-rin" style="color:var(--accent-amber)">220 Ω</b></div>
+          <input type="range" id="slider-rin" min="100" max="470" step="10" value="220" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div><span>Resistor Polarização 24V (Rbias):</span><b id="lbl-rbias" style="color:var(--accent-amber)">3.30 kΩ</b></div>
+          <input type="range" id="slider-rbias" min="1.0" max="6.8" step="0.1" value="3.3" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div><span>Resistor Pull-Down Base (Rpd):</span><b id="lbl-rpd" style="color:var(--accent-amber)">4.70 kΩ</b></div>
+          <input type="range" id="slider-rpd" min="1.0" max="10.0" step="0.1" value="4.7" oninput="updateSim()">
+        </div>
+        <div class="slider-row">
+          <div><span>Carga Industrial 24V (RL):</span><b id="lbl-rl" style="color:var(--accent-amber)">24.0 Ω</b></div>
+          <input type="range" id="slider-rl" min="12" max="48" step="1" value="24" oninput="updateSim()">
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="k-lbl">Corrente LED (IF)</div><div class="k-val" id="k-if">9.55 mA</div></div>
+          <div class="kpi-card"><div class="k-lbl">Corrente Base (IB_real)</div><div class="k-val" id="k-ib">6.44 mA</div></div>
+          <div class="kpi-card"><div class="k-lbl">Fator Saturação (k_sat)</div><div class="k-val" id="k-ksat">6.75 (≥ 3.0 ✓)</div></div>
+          <div class="kpi-card"><div class="k-lbl">Corrente Carga IC(sat)</div><div class="k-val" id="k-ic">0.954 A</div></div>
+          <div class="kpi-card"><div class="k-lbl">Potência Dissipada (PD)</div><div class="k-val" id="k-pd">1.059 W</div></div>
+          <div class="kpi-card"><div class="k-lbl">Elevação Térmica (ΔTJ)</div><div class="k-val" id="k-dtj" style="color:var(--accent-amber)">+66.2 °C (TJ=91.2°C)</div></div>
+        </div>
+      </div>
+
+      <div class="panel-title">
+        <span>2. Cursor de Instante de Tempo (t)</span>
+        <span id="lbl-cursor-t" style="font-family:Consolas; color:var(--accent-amber);">400 µs</span>
+      </div>
+      <input type="range" id="slider-cursor" min="0" max="3000" step="5" value="400" oninput="setCursorTime(parseFloat(this.value))">
+    </div>
+
+    <!-- PAINEL DIREITO -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>Atalhos de Instantes Críticos (.meas LTspice — Estado ON vs Estado OFF)</span>
+        <span style="font-size:0.75rem; color:var(--accent-green);">Isolação Galvânica: R_ISO = 1000 MΩ (> 100 MΩ ✓)</span>
+      </div>
+      <div class="instant-presets">
+        <button class="preset-btn active" onclick="setCursorTime(400)">t1 = 400µs (ESTADO ON: Saturação Profunda VCE=1.10V, IL=0.954A)</button>
+        <button class="preset-btn" onclick="setCursorTime(850)">t2 = 850µs (ESTADO OFF: Corte Completo VCE=24.0V, IL=0.000A)</button>
+        <button class="preset-btn" onclick="setCursorTime(1400)">t3 = 1400µs (Ciclo 2 ON: Condução 24V / 1A)</button>
+        <button class="preset-btn" onclick="setCursorTime(1850)">t4 = 1850µs (Ciclo 2 OFF: Bloqueio 24V)</button>
+      </div>
+
+      <div class="cursor-inspector">
+        <div class="ci-item" style="border-color:var(--accent-amber);">
+          <div class="ci-lbl">Instante Analisado (t)</div>
+          <div class="ci-val" id="ci-time" style="color:var(--accent-amber);">400.0 µs</div>
+        </div>
+        <div class="ci-item" style="border-color:#38bdf8;">
+          <div class="ci-lbl">Entrada Digital V(PWM_IN)</div>
+          <div class="ci-val" id="ci-vpwm" style="color:#38bdf8;">3.30 V (IF = 9.55mA)</div>
+        </div>
+        <div class="ci-item" style="border-color:#a855f7;">
+          <div class="ci-lbl">Base Darlington V(DARL_BASE)</div>
+          <div class="ci-val" id="ci-vbase" style="color:#a855f7;">1.50 V (IB = 6.44mA)</div>
+        </div>
+        <div class="ci-item" style="border-color:#f43f5e;">
+          <div class="ci-lbl">Coletor V(DARL_COL) [VCE]</div>
+          <div class="ci-val" id="ci-vcol" style="color:#f43f5e;">1.10 V (Saturado ✓)</div>
+        </div>
+        <div class="ci-item" style="border-color:#10b981;">
+          <div class="ci-lbl">Corrente na Carga I(RL)</div>
+          <div class="ci-val" id="ci-irl" style="color:#10b981;">0.954 A (22.9V na Carga)</div>
+        </div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="multiCanvas" width="960" height="540"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABA 2: MEMORIAL DE CALCULO TASK 4 -->
+<div id="tab-gabarito" class="tab-content">
+  <div class="panel">
+    <div class="panel-title">
+      <span>Memorial de Cálculo Oficial — Task 4 (25,0 Pontos CIS WorldSkills)</span>
+    </div>
+    <div class="formula-box">
+      <div><b>Item 4.1 — Resistor Limitador de Entrada do Optoacoplador (Rin):</b></div>
+      <div>• Dados: VCC_DIG = 3.30 V | VF_LED = 1.20 V | IF_alvo = 10.0 mA</div>
+      <div>• Cálculo Teórico: Rin_calc = (VCC_DIG - VF_LED) / IF_alvo = (3.30 - 1.20) / 0.010 = <b>210.0 Ω</b></div>
+      <div>• Valor Comercial Adotado (Série E24 / Part List Item 13): <b>Rin = 220 Ω (1/4 W, 5%)</b></div>
+      <div>• Corrente Real no LED (IF_real): IF = (3.30 - 1.20) / 220 Ω = <b>9.545 mA ≈ 9.55 mA</b> (Erro de -4.5%, dentro de ±10% ✓)</div>
+      <div>• Potência em Rin: P_Rin = (2.10 V)² / 220 Ω = <b>20.05 mW</b> (≪ 250 mW de um resistor de 1/4 W ✓)</div>
+      <br>
+      <div><b>Item 4.2 — Dimensionamento de Rbias para Saturação Forçada (k_sat ≥ 3.0) com Rpd = 4.7 kΩ:</b></div>
+      <div>• Corrente de Coletor em Saturação: IC(sat) = (VCC_PWR - VCE(sat)) / RL = (24.0 - 1.10) / 24 Ω = <b>0.9542 A (954.2 mA)</b></div>
+      <div>• Corrente de Base Mínima Crítica (hFE_min = 1000): IB(min) = IC(sat) / hFE = 954.2 mA / 1000 = <b>0.9542 mA</b></div>
+      <div>• Corrente de Base Exigida para Saturação Profunda (k_sat ≥ 3): IB(sat_min) = 3.0 × 0.9542 mA = <b>2.863 mA</b></div>
+      <div>• Corrente Drenada pelo Pull-Down Rpd (4.7 kΩ com VBE(sat) = 1.50 V): I_Rpd = 1.50 V / 4.7 kΩ = <b>0.3191 mA</b></div>
+      <div>• Adotando o resistor comercial da Part List (Item 24) <b>Rbias = 3.3 kΩ</b> (considerando VCE(opto_sat) ≈ 0.10 V a 0.20 V):</div>
+      <div>  I_Rbias = (24.0 - 1.50 - 0.10) / 3.3 kΩ = 22.40 V / 3.3 kΩ = <b>6.788 mA</b> (ou 6.818 mA ideal)</div>
+      <div>  IB(real) = I_Rbias - I_Rpd = 6.788 mA - 0.319 mA = <b>6.469 mA ≈ 6.44 mA</b></div>
+      <div>  Fator de Saturação Efetivo: <b>k_sat = IB(real) / IB(min) = 6.44 mA / 0.9542 mA = 6.75 (≥ 3.0 APROVADO!)</b></div>
+      <br>
+      <div><b>Item 4.3 & Item 4.4 — Potência Dissipada Contínua (PD) e Análise Térmica da Junção (ΔTJ):</b></div>
+      <div>• Potência Dissipada Contínua no TIP122 (100% ON):</div>
+      <div>  PD = VCE(sat) · IC(sat) + VBE(sat) · IB(real) = (1.10 V × 0.9542 A) + (1.50 V × 0.00644 A) = 1.0496 W + 0.0097 W = <b>1.059 W ≈ 1.06 W</b></div>
+      <div>• Elevação de Temperatura na Junção sem Dissipador (RθJA = 62.5 °C/W):</div>
+      <div>  ΔTJ = PD × RθJA = 1.059 W × 62.5 °C/W = <b>+66.21 °C</b></div>
+      <div>• Temperatura Absoluta da Junção (para T_amb = 25.0 °C): TJ = 25.0 °C + 66.21 °C = <b>91.21 °C</b> (Em painel industrial a 50°C: TJ = 116.2°C!)</div>
+      <div>• Justificativa Técnica do Dissipador TO-220 (Item 45 da Part List): Embora TJ < 150°C (máximo absoluto), uma elevação de +66.2°C sem dissipador causa estresse térmico severo, degradação de vida útil (MTBF) e risco de queimadura ao operador. O uso do dissipador TO-220 de alumínio (RθSA ≈ 10 °C/W) reduz ΔTJ para ~15 °C, mantendo o transistor seguro e frio.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const VCC_DIG = 3.30;
+  const VCC_PWR = 24.0;
+  const VF_LED  = 1.20;
+  const VBE_SAT = 1.50;
+  const VCE_SAT = 1.10;
+  const VCE_OPTO = 0.12;
+  const HFE_MIN = 1000.0;
+  const R_TH_JA = 62.5;
+
+  let Rin = 220;
+  let RbiasK = 3.3;
+  let RpdK = 4.7;
+  let RL = 24.0;
+  let cursorT_us = 400;
+
+  const N = 3000;
+  const T_MAX_US = 3000.0;
+  let vPwmArr = new Float32Array(N + 1);
+  let vBaseArr = new Float32Array(N + 1);
+  let iLedArr = new Float32Array(N + 1);
+  let iBiasArr = new Float32Array(N + 1);
+  let vColArr = new Float32Array(N + 1);
+  let iLoadArr = new Float32Array(N + 1);
+
+  function resetNominal() {
+    document.getElementById('slider-rin').value = 220;
+    document.getElementById('slider-rbias').value = 3.3;
+    document.getElementById('slider-rpd').value = 4.7;
+    document.getElementById('slider-rl').value = 24;
+    updateSim();
+  }
+
+  function updateSim() {
+    Rin = parseFloat(document.getElementById('slider-rin').value);
+    RbiasK = parseFloat(document.getElementById('slider-rbias').value);
+    RpdK = parseFloat(document.getElementById('slider-rpd').value);
+    RL = parseFloat(document.getElementById('slider-rl').value);
+
+    document.getElementById('lbl-rin').textContent = `${Rin} Ω`;
+    document.getElementById('lbl-rbias').textContent = `${RbiasK.toFixed(2)} kΩ`;
+    document.getElementById('lbl-rpd').textContent = `${RpdK.toFixed(2)} kΩ`;
+    document.getElementById('lbl-rl').textContent = `${RL.toFixed(1)} Ω`;
+
+    const if_mA = ((VCC_DIG - VF_LED) / Rin) * 1000.0;
+    const iRbias_mA = ((VCC_PWR - VBE_SAT - VCE_OPTO) / (RbiasK * 1000.0)) * 1000.0;
+    const iRpd_mA = (VBE_SAT / (RpdK * 1000.0)) * 1000.0;
+    const ib_mA = Math.max(0, iRbias_mA - iRpd_mA);
+
+    const icSat_A = (VCC_PWR - VCE_SAT) / RL;
+    const ibMin_mA = (icSat_A * 1000.0) / HFE_MIN;
+    const kSat = ib_mA / ibMin_mA;
+
+    const pd_W = (VCE_SAT * icSat_A) + (VBE_SAT * (ib_mA / 1000.0));
+    const dTj = pd_W * R_TH_JA;
+    const tj = 25.0 + dTj;
+
+    document.getElementById('k-if').textContent = `${if_mA.toFixed(2)} mA`;
+    document.getElementById('k-ib').textContent = `${ib_mA.toFixed(2)} mA`;
+    document.getElementById('k-ksat').textContent = `${kSat.toFixed(2)} (${kSat>=3?'≥ 3.0 ✓':'< 3.0 !'})`;
+    document.getElementById('k-ic').textContent = `${icSat_A.toFixed(3)} A`;
+    document.getElementById('k-pd').textContent = `${pd_W.toFixed(3)} W`;
+    document.getElementById('k-dtj').textContent = `+${dTj.toFixed(1)} °C (TJ=${tj.toFixed(1)}°C)`;
+
+    // Gerar 3 ciclos de 1000 us (Pulso ON de 100us a 700us em cada ciclo de 1000us)
+    for (let k = 0; k <= N; k++) {
+      const t = (k / N) * T_MAX_US;
+      const phase = t % 1000.0;
+      const isOn = (phase >= 100.0 && phase < 700.0);
+
+      vPwmArr[k]  = isOn ? VCC_DIG : 0.0;
+      vBaseArr[k] = isOn ? VBE_SAT : 0.0;
+      iLedArr[k]  = isOn ? if_mA : 0.0;
+      iBiasArr[k] = isOn ? iRbias_mA : 0.0;
+      vColArr[k]  = isOn ? VCE_SAT : VCC_PWR;
+      iLoadArr[k] = isOn ? icSat_A : 0.0;
+    }
+
+    updateInspector();
+    drawMultiPane();
+  }
+
+  function setCursorTime(t_us) {
+    cursorT_us = Math.max(0, Math.min(T_MAX_US, t_us));
+    document.getElementById('slider-cursor').value = cursorT_us;
+    document.getElementById('lbl-cursor-t').textContent = `${cursorT_us.toFixed(0)} µs`;
+
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.classList.toggle('active', b.textContent.includes(`${cursorT_us.toFixed(0)}µs`));
+    });
+
+    updateInspector();
+    drawMultiPane();
+  }
+
+  function updateInspector() {
+    const idx = Math.min(N, Math.max(0, Math.round((cursorT_us / T_MAX_US) * N)));
+    const isOn = vPwmArr[idx] > 1.65;
+
+    document.getElementById('ci-time').textContent = `${cursorT_us.toFixed(1)} µs (${isOn?'ON':'OFF'})`;
+    document.getElementById('ci-vpwm').textContent = `${vPwmArr[idx].toFixed(2)} V (IF=${iLedArr[idx].toFixed(2)}mA)`;
+    document.getElementById('ci-vbase').textContent = `${vBaseArr[idx].toFixed(2)} V`;
+    document.getElementById('ci-vcol').textContent = `${vColArr[idx].toFixed(2)} V (${isOn?'VCE(sat)':'Corte 24V'})`;
+    document.getElementById('ci-irl').textContent = `${iLoadArr[idx].toFixed(3)} A`;
+  }
+
+  function drawMultiPane() {
+    const canvas = document.getElementById('multiCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const padL = 74, padR = 18;
+    const plotW = W - padL - padR;
+
+    const panes = [
+      { top: 22,  h: 105, title: 'PAINEL 1: Entrada Digital V(PWM_IN) [Azul: 0..3.3V] vs Tensão Base Darlington V(DARL_BASE) [Roxo: 0..1.50V]' },
+      { top: 148, h: 105, title: 'PAINEL 2: Corrente no LED do Optoacoplador I(Rin) [Amarelo: 9.55mA] vs Corrente de Polarização I(Rbias) [Ciano: 6.79mA]' },
+      { top: 274, h: 115, title: 'PAINEL 3: Tensão Coletor-Emissor V(DARL_COL, GND_PWR) [Vermelho: Corte = 24.0V ↔ Saturação VCE(sat) = 1.10V]' },
+      { top: 410, h: 102, title: 'PAINEL 4: Corrente na Carga Industrial de 24Ω — I(RL) [Verde: 0.000 A ↔ 0.954 A]' }
+    ];
+
+    for (let i = 0; i <= 6; i++) {
+      const x = padL + (i / 6) * plotW;
+      ctx.strokeStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(x, panes[0].top);
+      ctx.lineTo(x, panes[3].top + panes[3].h);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Consolas';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${(i * 0.5).toFixed(1)}ms`, x, panes[3].top + panes[3].h + 16);
+    }
+
+    panes.forEach(p => {
+      ctx.strokeStyle = '#334155';
+      ctx.strokeRect(padL, p.top, plotW, p.h);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 11px Segoe UI';
+      ctx.textAlign = 'left';
+      ctx.fillText(p.title, padL + 4, p.top - 5);
+    });
+
+    // PAINEL 1: V(PWM_IN) e V(DARL_BASE)
+    const p1 = panes[0];
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p1.top + p1.h - 10 - (vPwmArr[k] / 3.6) * (p1.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p1.top + p1.h - 10 - (vBaseArr[k] / 3.6) * (p1.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // PAINEL 2: I(Rin) e I(Rbias)
+    const p2 = panes[1];
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p2.top + p2.h - 10 - (iLedArr[k] / 12.0) * (p2.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p2.top + p2.h - 10 - (iBiasArr[k] / 12.0) * (p2.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // PAINEL 3: V(DARL_COL)
+    const p3 = panes[2];
+    [1.1, 24.0].forEach(v => {
+      const y = p3.top + p3.h - 10 - (v / 26.0) * (p3.h - 20);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Consolas'; ctx.textAlign = 'right';
+      ctx.fillText(`${v.toFixed(1)}V`, padL - 6, y + 3);
+    });
+    ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p3.top + p3.h - 10 - (vColArr[k] / 26.0) * (p3.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // PAINEL 4: I(RL)
+    const p4 = panes[3];
+    [0.0, 0.954].forEach(iVal => {
+      const y = p4.top + p4.h - 10 - (iVal / 1.2) * (p4.h - 20);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Consolas'; ctx.textAlign = 'right';
+      ctx.fillText(`${iVal.toFixed(2)}A`, padL - 6, y + 3);
+    });
+    ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const x = padL + (k / N) * plotW;
+      const y = p4.top + p4.h - 10 - (iLoadArr[k] / 1.2) * (p4.h - 20);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // CURSOR VERTICAL
+    const xCur = padL + (cursorT_us / T_MAX_US) * plotW;
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(xCur, panes[0].top);
+    ctx.lineTo(xCur, panes[3].top + panes[3].h);
+    ctx.stroke();
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  const multiCanvas = document.getElementById('multiCanvas');
+  let isDragging = false;
+  function handleMouse(e) {
+    const rect = multiCanvas.getBoundingClientRect();
+    const scaleX = multiCanvas.width / rect.width;
+    const mx = (e.clientX - rect.left) * scaleX;
+    const padL = 74, padR = 18;
+    const plotW = multiCanvas.width - padL - padR;
+    const rel = (mx - padL) / plotW;
+    if (rel >= 0 && rel <= 1) setCursorTime(rel * T_MAX_US);
+  }
+  multiCanvas.addEventListener('mousedown', e => { isDragging = true; handleMouse(e); });
+  window.addEventListener('mousemove', e => { if (isDragging) handleMouse(e); });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+
+  window.onload = () => { updateSim(); };
+</script>
+</body>
+</html>
