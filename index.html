@@ -2,242 +2,654 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal de Gabaritos — SPSkills 2026 / TP16 Módulo A1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Portal de Gabaritos, Simuladores Interativos, Pacotes LTspice e Laboratório SPICE Online — SPSkills 2026 / WorldSkills TP16 Módulo A1 — Prof. Epaminondas A. da Silva." />
+  <title>Portal de Gabaritos TP16 A1 — Prof. Epaminondas A. da Silva</title>
   <style>
+    /* ========= MÓDULOS DE COR (Escuro / Claro / Alto Contraste) ========= */
     :root {
       --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #172033;
-      --border: #263248;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --teal: #14b8a6;
-      --amber: #f59e0b;
-      --indigo: #6366f1;
+      --surface: #151f32;
+      --surface-2: #1c2841;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --primary: #14b8a6;
+      --primary-ink: #042522;
+      --info: #38bdf8;
+      --watermark-fg: rgba(245, 158, 11, 0.055);
+      --watermark-badge-bg: rgba(245, 158, 11, 0.14);
+      --watermark-badge-fg: rgba(245, 158, 11, 0.88);
+      --watermark-badge-border: rgba(245, 158, 11, 0.35);
+      --chip-bg: rgba(56, 189, 248, 0.12);
+      --chip-fg: #bae6fd;
+      --chip-border: rgba(56, 189, 248, 0.32);
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    html.theme-light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e9eff6;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #d97706;
+      --primary: #0f766e;
+      --primary-ink: #ffffff;
+      --info: #0284c7;
+      --watermark-fg: rgba(15, 23, 42, 0.05);
+      --watermark-badge-bg: rgba(15, 23, 42, 0.07);
+      --watermark-badge-fg: rgba(15, 23, 42, 0.78);
+      --watermark-badge-border: rgba(15, 23, 42, 0.22);
+      --chip-bg: rgba(2, 132, 199, 0.1);
+      --chip-fg: #0369a1;
+      --chip-border: rgba(2, 132, 199, 0.3);
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    html.theme-contrast {
+      --bg: #000000;
+      --surface: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #facc15;
+      --text: #ffffff;
+      --muted: #fef08a;
+      --accent: #facc15;
+      --primary: #22d3ee;
+      --primary-ink: #000000;
+      --info: #22d3ee;
+      --watermark-fg: rgba(250, 204, 21, 0.06);
+      --watermark-badge-bg: #1a1a1a;
+      --watermark-badge-fg: #facc15;
+      --watermark-badge-border: #facc15;
+      --chip-bg: #000000;
+      --chip-fg: #22d3ee;
+      --chip-border: #22d3ee;
+      --shadow: none;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 4%, rgba(56, 189, 248, 0.12), transparent 38%),
-        var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      transition: background-color 0.2s, color 0.2s;
+      line-height: 1.45;
+    }
+
+    /* ========= MARCA D'ÁGUA PROF. EPAMINONDAS ========= */
+    .watermark-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .watermark-text {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--watermark-fg);
+      transform: rotate(-18deg);
+      white-space: nowrap;
+    }
+
+    .watermark-corner {
+      position: fixed;
+      bottom: 3.9rem;
+      right: 1rem;
+      pointer-events: none;
+      z-index: 35;
+      padding: 0.28rem 0.72rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--watermark-badge-bg);
+      color: var(--watermark-badge-fg);
+      border: 1px solid var(--watermark-badge-border);
+    }
+
+    /* ========= ESTRUTURA GERAL ========= */
+    #presentation-box {
+      position: relative;
+      z-index: 5;
+      width: 100%;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 18px 56px;
+    /* Top Header (padrão Prof. Epaminondas) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(23, 32, 51, 0.96), rgba(17, 24, 39, 0.96));
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .device-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--surface-2);
       border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group-mode {
+      border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+    }
+
+    .ctrl-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .ctrl-btn.active-mode {
+      background: var(--info);
+      color: #031524;
+      font-weight: 800;
+    }
+
+    .ctrl-btn.active-theme {
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover { border-color: var(--accent); }
+
+    .tool-btn-qr {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: var(--text);
+    }
+
+    .slide-counter {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 9px;
+      border-radius: 9px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .zoom-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px 5px;
+    }
+
+    .zoom-label {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 34px;
+      text-align: center;
+    }
+
+    /* Progress bar */
+    #progress-bar-wrap {
+      width: 100%;
+      height: 5px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    #progress-bar {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Zoom / Slides Container */
+    #zoom-container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 20px 26px;
+      flex: 1;
+    }
+
+    .slide {
+      background: var(--surface);
+      border: 2px solid var(--border);
       border-radius: 16px;
-      padding: 26px 28px;
-      margin-bottom: 26px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .slide.hidden { display: none !important; }
+
+    /* ========= MODO 1: SLIDES ========= */
+    body.mode-slides {
+      overflow-x: hidden;
+    }
+
+    body.mode-slides #presentation-box {
+      height: 100vh;
+    }
+
+    body.mode-slides #zoom-container {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ========= MODO 2: APOSTILA CONTÍNUA ========= */
+    body.mode-website .slide {
+      display: block !important;
+      margin-bottom: 22px;
+    }
+
+    body.mode-website #bottom-nav-bar,
+    body.mode-website #progress-bar-wrap {
+      display: none !important;
+    }
+
+    body.mode-website #zoom-container {
+      zoom: 1 !important;
+    }
+
+    /* ========= MODO 3: SMARTPHONE ========= */
+    body.mode-mobile {
+      padding-bottom: 74px;
+    }
+
+    body.mode-mobile #zoom-container {
+      zoom: 1 !important;
+      max-width: 490px;
+      padding: 12px;
+    }
+
+    body.mode-mobile .desktop-only-ctrl {
+      display: none !important;
+    }
+
+    body.mode-mobile .slide {
+      padding: 15px;
+    }
+
+    body.mode-mobile .cover-grid,
+    body.mode-mobile .task-split,
+    body.mode-mobile .legend-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    body.mode-mobile .action-row {
+      grid-template-columns: 1fr !important;
+    }
+
+    body.mode-mobile .watermark-text {
+      font-size: 1.55rem;
+    }
+
+    body.mode-mobile .watermark-corner {
+      bottom: 4.5rem;
+      right: 0.65rem;
+      font-size: 0.68rem;
+    }
+
+    body.mode-mobile #bottom-nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--bg);
+      border-top: 2px solid var(--border);
+    }
+
+    body.mode-mobile #dots-container {
+      display: none !important;
+    }
+
+    /* ========= CONTEÚDO DOS SLIDES ========= */
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
       text-transform: uppercase;
-      color: var(--teal);
-      background: rgba(20, 184, 166, 0.12);
-      border: 1px solid rgba(20, 184, 166, 0.35);
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(22px, 3.2vw, 32px);
-      line-height: 1.2;
-      color: #f8fafc;
-    }
-
-    .hero p {
-      margin: 0 0 18px;
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 780px;
-    }
-
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .stat-pill {
+    .pts-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
-      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--accent);
+      color: #000;
+      padding: 4px 11px;
+      border-radius: 999px;
     }
 
-    .stat-pill span {
+    .slide h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.18;
+    }
+
+    .slide h2 {
+      margin: 0 0 8px;
+      font-size: clamp(19px, 2.4vw, 25px);
+      line-height: 1.2;
+    }
+
+    .lead {
+      margin: 0 0 14px;
       color: var(--muted);
-      font-weight: 500;
+      font-size: 14.5px;
     }
 
-    /* Grid */
-    .grid {
+    /* Cover quick-access 2x2 grid */
+    .cover-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
+    .mini-card {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-align: left;
+      font-family: inherit;
+      width: 100%;
     }
 
-    /* Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
+    .mini-card:hover {
       border-color: var(--accent);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.36);
+      transform: translateY(-2px);
     }
 
-    .thumb-link {
+    @media (max-width: 520px) {
+      .mini-card { grid-template-columns: 1fr; }
+    }
+
+    .mini-thumb {
+      width: 100%;
+      aspect-ratio: 640 / 410;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #050912;
+      display: block;
+    }
+
+    .mini-meta strong {
+      display: block;
+      font-size: 13.5px;
+      margin: 2px 0 4px;
+    }
+
+    .mini-meta span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .mini-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .mini-link {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .mini-link:hover { border-color: var(--info); }
+
+    .mini-link-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    /* Legend strip (sinalização clara de cada opção) */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .legend-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+
+    .legend-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+      font-size: 12px;
+    }
+
+    .legend-item span {
+      color: var(--muted);
+      line-height: 1.3;
+      display: block;
+    }
+
+    /* Task Slide layout */
+    .task-split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .task-split { grid-template-columns: 1fr; }
+    }
+
+    .task-thumb-box {
       position: relative;
       display: block;
+      border-radius: 12px;
       overflow: hidden;
+      border: 2px solid var(--border);
       background: #070b14;
-      border-bottom: 1px solid var(--border);
       aspect-ratio: 640 / 410;
     }
 
-    .thumb-link img {
+    .task-thumb-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.28s ease;
     }
 
-    .card:hover .thumb-link img {
-      transform: scale(1.03);
-    }
-
-    .thumb-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #f8fafc;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .pts-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(245, 158, 11, 0.92);
-      color: #1f1300;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .thumb-overlay {
+    .task-thumb-cap {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 18px 12px 9px;
-      background: linear-gradient(transparent, rgba(7, 11, 20, 0.9));
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #cbd5e1;
-      text-align: right;
-    }
-
-    .card-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 12px;
-    }
-
-    .card-body h2 {
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.3;
+      padding: 16px 12px 8px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
       color: #f8fafc;
-    }
-
-    .card-body p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: right;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin: 10px 0 14px;
     }
 
     .chip {
       font-size: 11.5px;
-      font-weight: 600;
-      color: #bae6fd;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 3px 8px;
+      font-weight: 700;
+      color: var(--chip-fg);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      padding: 3px 9px;
       border-radius: 6px;
     }
 
-    .actions {
-      margin-top: auto;
-      padding-top: 6px;
+    .action-row {
       display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-    }
-
-    @media (max-width: 520px) {
-      .actions {
-        grid-template-columns: 1fr;
-      }
     }
 
     .btn {
@@ -247,7 +659,7 @@
       gap: 6px;
       text-decoration: none;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 9px 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
@@ -255,179 +667,695 @@
       color: var(--text);
       transition: 0.15s ease;
       text-align: center;
+      cursor: pointer;
     }
 
-    .btn:hover {
-      border-color: var(--accent);
-      color: #fff;
-      background: #1d2940;
-    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
     .btn-primary {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #052623;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
     }
 
-    .btn-primary:hover {
-      background: #2dd4bf;
-      border-color: #2dd4bf;
-      color: #052623;
+    .btn-amber {
+      background: color-mix(in srgb, var(--accent) 18%, var(--surface-2));
+      border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+      color: var(--text);
     }
 
-    footer {
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+    .btn-info {
+      background: color-mix(in srgb, var(--info) 16%, var(--surface-2));
+      border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      color: var(--text);
+    }
+
+    .mode-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    /* Bottom Navigation Bar */
+    #bottom-nav-bar {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
+      padding: 10px 18px;
+      background: var(--bg);
+      border-top: 2px solid var(--border);
+      flex-shrink: 0;
     }
 
-    footer strong { color: #cbd5e1; }
+    .nav-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    #dots-container {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      height: 11px;
+      width: 11px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 32px;
+      background: var(--accent);
+    }
+
+    /* QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.hidden { display: none !important; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-card img {
+      width: 210px;
+      height: 210px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .modal-url {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      word-break: break-all;
+      color: var(--muted);
+      margin: 8px 0 12px;
+    }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="hero">
-      <div class="eyebrow">SPSkills 2026 • WorldSkills TP16 • Módulo A1</div>
-      <h1>Portal de Gabaritos e Simuladores Interativos</h1>
-      <p>
-        Escolha abaixo uma das <strong>4 tasks de Hardware Design</strong> para conferir o memorial de cálculo completo,
-        o texto do aluno, os arquivos do <strong>LTspice®</strong> e o <strong>simulador interativo sincronizado</strong>.
-      </p>
-      <div class="stats">
-        <div class="stat-pill">4 Tasks <span>(MUX, DEMUX, PWM 555, Darlington)</span></div>
-        <div class="stat-pill">75,0 pts <span>CIS WorldSkills</span></div>
-        <div class="stat-pill">Simulação Interativa <span>+ Arquivos .asc / .cir / .lib</span></div>
+<body class="mode-slides">
+  <!-- Marca d'água Prof. Epaminondas A. da Silva -->
+  <div class="watermark-overlay" aria-hidden="true">
+    <div class="watermark-text">Prof. Epaminondas A. da Silva</div>
+    <div class="watermark-text">Prof. Epaminondas A. da Silva</div>
+  </div>
+  <div class="watermark-corner" aria-hidden="true">
+    &#x1F393; Prof. Epaminondas A. da Silva
+  </div>
+
+  <div id="presentation-box">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">TP16</div>
+        <div>
+          <div class="brand-title">Portal de Gabaritos — Módulo A1</div>
+          <div class="brand-sub">
+            <span>Prof. Epaminondas A. da Silva</span>
+            <span id="device-badge" class="device-pill">🖥️ Detectando dispositivo…</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alternador de Layout: Slides / Smartphone / Apostila -->
+      <div class="ctrl-group ctrl-group-mode" role="group" aria-label="Modo de visualização">
+        <button id="btn-mode-slides" class="ctrl-btn" data-mode="slides">🖥️ Slides</button>
+        <button id="btn-mode-mobile" class="ctrl-btn" data-mode="mobile">📱 Smartphone</button>
+        <button id="btn-mode-website" class="ctrl-btn" data-mode="website">📖 Apostila</button>
+      </div>
+
+      <!-- Módulos de Cor -->
+      <div class="ctrl-group" role="group" aria-label="Módulo de cor">
+        <button id="btn-theme-dark" class="ctrl-btn" data-theme="dark" title="Modo Escuro">🌙 Escuro</button>
+        <button id="btn-theme-light" class="ctrl-btn" data-theme="light" title="Modo Claro (Tecla T)">☀️ Claro</button>
+        <button id="btn-theme-contrast" class="ctrl-btn" data-theme="contrast" title="Alto Contraste para Projetor">◑ Contraste</button>
+      </div>
+
+      <!-- Controles de projeção -->
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button id="qr-btn" class="tool-btn tool-btn-qr" title="Mostrar QR Code para abrir no Smartphone">📲 QR</button>
+        <div class="zoom-wrap desktop-only-ctrl">
+          <button id="zoom-out" class="ctrl-btn" title="Diminuir zoom (-)">A-</button>
+          <span id="zoom-label" class="zoom-label">100%</span>
+          <button id="zoom-in" class="ctrl-btn" title="Aumentar zoom (+)">A+</button>
+        </div>
+        <button id="fullscreen-btn" class="tool-btn desktop-only-ctrl" title="Tela cheia (Tecla F)">⛶</button>
+        <span id="slide-counter" class="slide-counter">1 / 6</span>
       </div>
     </header>
 
-    <main class="grid">
-      <!-- TASK 01 -->
-      <article class="card">
-        <a class="thumb-link" href="task01/simulador_task01_mux8x1_ltspice.html" title="Abrir simulador da Task 1">
-          <img src="assets/task01.png" alt="Miniatura da simulação interativa da Task 1 — Multiplexador 8:1" loading="lazy" />
-          <span class="thumb-badge">TASK 01</span>
-          <span class="pts-badge">15,0 pts</span>
-          <span class="thumb-overlay">Clique na imagem para abrir a simulação →</span>
-        </a>
-        <div class="card-body">
-          <h2>Multiplexador Digital 8:1 (NAND2 + Filtro RC)</h2>
-          <p>
-            Síntese de um MUX 8:1 em 3,3 V usando exclusivamente portas NAND2 construídas com blocos nativos
-            AND + NOT, seguido por um filtro passa-baixas RC de 1ª ordem (τ = 1,0 µs, f<sub>c</sub> = 159,15 kHz)
-            com análise temporal sincronizada de entrada vs. saída.
-          </p>
-          <div class="chips">
-            <span class="chip">CMOS 3,3 V</span>
-            <span class="chip">Portas NAND2</span>
-            <span class="chip">Filtro RC</span>
-            <span class="chip">4 Painéis</span>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="task01/simulador_task01_mux8x1_ltspice.html">▶ Simulador</a>
-            <a class="btn" href="task01/gabarito.html">Gabarito</a>
-            <a class="btn" href="task01/aluno.html">Aluno</a>
-          </div>
-        </div>
-      </article>
+    <!-- Barra de Progresso -->
+    <div id="progress-bar-wrap">
+      <div id="progress-bar" style="width:16.7%"></div>
+    </div>
 
-      <!-- TASK 02 -->
-      <article class="card">
-        <a class="thumb-link" href="task02/simulador_task02_demux1x8_ltspice.html" title="Abrir simulador da Task 2">
-          <img src="assets/task02.png" alt="Miniatura da simulação interativa da Task 2 — Demultiplexador 1:8" loading="lazy" />
-          <span class="thumb-badge">TASK 02</span>
-          <span class="pts-badge">15,0 pts</span>
-          <span class="thumb-overlay">Clique na imagem para abrir a simulação →</span>
-        </a>
-        <div class="card-body">
-          <h2>Demultiplexador Digital 1:8 (NAND2 em 3,3 V)</h2>
-          <p>
-            Roteamento do sinal mestre <code>DIN</code> (100 kHz, D = 50%) para 8 canais independentes de saída
-            (Y<sub>0</sub> a Y<sub>7</sub>) via lógica NAND2 (31 portas), mantendo todas as 7 saídas não
-            selecionadas em nível baixo (0,0 V) com verificação de atraso de propagação.
-          </p>
-          <div class="chips">
-            <span class="chip">CMOS 3,3 V</span>
-            <span class="chip">DIN 100 kHz</span>
-            <span class="chip">31 Portas NAND2</span>
-            <span class="chip">4 Painéis</span>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="task02/simulador_task02_demux1x8_ltspice.html">▶ Simulador</a>
-            <a class="btn" href="task02/gabarito.html">Gabarito</a>
-            <a class="btn" href="task02/aluno.html">Aluno</a>
-          </div>
+    <!-- Slides / Apostila -->
+    <main id="zoom-container">
+      <!-- SLIDE 1: CAPA + VISÃO GERAL DAS 4 TASKS -->
+      <section class="slide" data-index="0">
+        <div class="eyebrow-row">
+          <span class="eyebrow">SPSkills 2026 • WorldSkills TP16 • Módulo A1</span>
+          <span class="pts-pill">4 Tasks • 75,0 pts CIS</span>
         </div>
-      </article>
+        <h1>Portal de Gabaritos, Simuladores e Arquivos LTspice</h1>
+        <p class="lead">
+          Escolha uma das 4 tasks abaixo para abrir o <strong>simulador interativo online</strong>, conferir o
+          <strong>gabarito oficial intacto</strong>, visualizar o esquemático <code>.asc</code> / netlist <code>.cir</code> ou baixar o pacote <code>.zip</code> para o LTspice desktop.
+        </p>
 
-      <!-- TASK 03 -->
-      <article class="card">
-        <a class="thumb-link" href="task03/simulador_task03_pwm555_ltspice.html" title="Abrir simulador da Task 3">
-          <img src="assets/task03.png" alt="Miniatura da simulação interativa da Task 3 — Modulador PWM 555 CMOS" loading="lazy" />
-          <span class="thumb-badge">TASK 03</span>
-          <span class="pts-badge">20,0 pts</span>
-          <span class="thumb-overlay">Clique na imagem para abrir a simulação →</span>
-        </a>
-        <div class="card-body">
-          <h2>Modulador PWM Astável com CI 555 CMOS</h2>
-          <p>
-            Oscilador PWM em 3,3 V com frequência nominal de 1,0 kHz e ajuste contínuo de razão cíclica
-            (10% a 90%) usando diodos rápidos <code>1N4148</code> e potenciômetro linear <code>R<sub>pot</sub></code>,
-            comparando o modelo clássico com o modelo real SPICE incluindo queda V<sub>F</sub> e corrente no capacitor.
-          </p>
-          <div class="chips">
-            <span class="chip">555 CMOS 3,3 V</span>
-            <span class="chip">1,0 kHz</span>
-            <span class="chip">Duty 10–90%</span>
-            <span class="chip">Diodos 1N4148</span>
+        <div class="cover-grid">
+          <div class="mini-card">
+            <img class="mini-thumb" src="assets/task01.png" alt="Miniatura Task 01 — MUX 8:1" />
+            <div class="mini-meta">
+              <div class="mini-kicker">Task 01 • 15,0 pts</div>
+              <strong>Multiplexador 8:1 (NAND2 + RC)</strong>
+              <span>CMOS 3,3 V, portas NAND2 (AND+NOT) e filtro passa-baixas RC (159,15 kHz).</span>
+              <div class="mini-actions">
+                <a class="mini-link mini-link-primary" href="task01/simulador_task01_mux8x1_ltspice.html">▶ Simular</a>
+                <a class="mini-link" href="spice_online.html?task=01">🔬 .asc/.cir</a>
+                <a class="mini-link" href="task01/Task01_LTspice.zip" download>⬇ .zip</a>
+                <a class="mini-link" href="task01/gabarito.html">Gabarito</a>
+              </div>
+            </div>
           </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="task03/simulador_task03_pwm555_ltspice.html">▶ Simulador</a>
-            <a class="btn" href="task03/gabarito.html">Gabarito</a>
-            <a class="btn" href="task03/aluno.html">Aluno</a>
-          </div>
-        </div>
-      </article>
 
-      <!-- TASK 04 -->
-      <article class="card">
-        <a class="thumb-link" href="task04/simulador_task04_driver_darlington_ltspice.html" title="Abrir simulador da Task 4">
-          <img src="assets/task04.png" alt="Miniatura da simulação interativa da Task 4 — Driver Darlington TIP122" loading="lazy" />
-          <span class="thumb-badge">TASK 04</span>
-          <span class="pts-badge">25,0 pts</span>
-          <span class="thumb-overlay">Clique na imagem para abrir a simulação →</span>
-        </a>
-        <div class="card-body">
-          <h2>Isolação Óptica e Driver Darlington TIP122</h2>
-          <p>
-            Interface galvânica industrial entre domínio digital (3,3 V) e potência (24,0 V, 1 A) com
-            optoacoplador <code>PC817A</code>, barreira <code>R<sub>ISO</sub> = 1 GΩ</code>, transistor
-            Darlington <code>TIP122</code>, diodo flyback <code>1N4007</code> e verificação de saturação e potência dissipada.
-          </p>
-          <div class="chips">
-            <span class="chip">3,3 V / 24 V</span>
-            <span class="chip">PC817A</span>
-            <span class="chip">TIP122 (1 A)</span>
-            <span class="chip">4 Painéis</span>
+          <div class="mini-card">
+            <img class="mini-thumb" src="assets/task02.png" alt="Miniatura Task 02 — DEMUX 1:8" />
+            <div class="mini-meta">
+              <div class="mini-kicker">Task 02 • 15,0 pts</div>
+              <strong>Demultiplexador 1:8 (NAND2)</strong>
+              <span>Roteamento de DIN 100 kHz para Y0..Y7 com 31 portas NAND2 em 3,3 V.</span>
+              <div class="mini-actions">
+                <a class="mini-link mini-link-primary" href="task02/simulador_task02_demux1x8_ltspice.html">▶ Simular</a>
+                <a class="mini-link" href="spice_online.html?task=02">🔬 .asc/.cir</a>
+                <a class="mini-link" href="task02/Task02_LTspice.zip" download>⬇ .zip</a>
+                <a class="mini-link" href="task02/gabarito.html">Gabarito</a>
+              </div>
+            </div>
           </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="task04/simulador_task04_driver_darlington_ltspice.html">▶ Simulador</a>
-            <a class="btn" href="task04/gabarito.html">Gabarito</a>
-            <a class="btn" href="task04/aluno.html">Aluno</a>
+
+          <div class="mini-card">
+            <img class="mini-thumb" src="assets/task03.png" alt="Miniatura Task 03 — PWM 555 CMOS" />
+            <div class="mini-meta">
+              <div class="mini-kicker">Task 03 • 20,0 pts</div>
+              <strong>Modulador PWM 555 CMOS</strong>
+              <span>Frequência ~1 kHz, duty 10–90%, diodos 1N4148 e comparação ideal vs SPICE.</span>
+              <div class="mini-actions">
+                <a class="mini-link mini-link-primary" href="task03/simulador_task03_pwm555_ltspice.html">▶ Simular</a>
+                <a class="mini-link" href="spice_online.html?task=03">🔬 .asc/.cir</a>
+                <a class="mini-link" href="task03/Task03_LTspice.zip" download>⬇ .zip</a>
+                <a class="mini-link" href="task03/gabarito.html">Gabarito</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <img class="mini-thumb" src="assets/task04.png" alt="Miniatura Task 04 — Darlington TIP122" />
+            <div class="mini-meta">
+              <div class="mini-kicker">Task 04 • 25,0 pts</div>
+              <strong>Isolação Óptica + TIP122 (24 V)</strong>
+              <span>PC817A, barreira 1 GΩ, Darlington 1 A, flyback 1N4007 e análise térmica.</span>
+              <div class="mini-actions">
+                <a class="mini-link mini-link-primary" href="task04/simulador_task04_driver_darlington_ltspice.html">▶ Simular</a>
+                <a class="mini-link" href="spice_online.html?task=04">🔬 .asc/.cir</a>
+                <a class="mini-link" href="task04/Task04_LTspice.zip" download>⬇ .zip</a>
+                <a class="mini-link" href="task04/gabarito.html">Gabarito</a>
+              </div>
+            </div>
           </div>
         </div>
-      </article>
+
+        <!-- Acesso rápido à Biblioteca de Componentes e Visualizador STEP 3D -->
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1.5px solid var(--border);">
+          <div style="font-size:12.5px;">
+            <strong style="color:var(--primary);">🧰 Biblioteca Fusion 360 PCB &amp; STEP 3D</strong>
+            <span style="color:var(--muted);"> — 34 modelos (.LBR + .STEP) com visualização 3D/2D e download direto de cada componente.</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a class="mini-link mini-link-primary" href="visualizador_biblioteca_fusion360_pcb.html">Visualizador de Bibliotecas (.LBR + .STEP)</a>
+            <a class="mini-link" href="visualizador_analisador_step_fusion360_pcb.html">Analisador 3D .STEP</a>
+            <a class="mini-link" href="LIB%20-%20FUSION%20360%20PCB/carregar_bibliotecas_fusion360.scr" download>Script .scr</a>
+          </div>
+        </div>
+
+        <!-- Sinalização clara de cada opção (sem modificar o gabarito) -->
+        <div class="legend-grid">
+          <div class="legend-item">
+            <strong>▶ Simulador Interativo</strong>
+            <span>Roda 100% online no navegador, sem instalar nada. Ideal para explorar ondas e medições.</span>
+          </div>
+          <div class="legend-item">
+            <strong>🔬 .asc/.cir + SPICE Online</strong>
+            <span>Exibe o esquemático original e executa versão adaptada em <code>ngspice-wasm</code> (gabarito intacto).</span>
+          </div>
+          <div class="legend-item">
+            <strong>⬇ Pacote LTspice (.zip)</strong>
+            <span>Arquivos oficiais (<code>.asc</code>, <code>.cir</code>, <code>.plt</code>, <code>.lib</code>) juntos. Extraia e abra no LTspice desktop.</span>
+          </div>
+          <div class="legend-item">
+            <strong>📄 Gabarito / Aluno</strong>
+            <span>Memorial de cálculo oficial e texto do aluno preservados 100% sem modificações.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: TASK 01 -->
+      <section class="slide hidden" data-index="1">
+        <div class="eyebrow-row">
+          <span class="eyebrow">Task 01 de 04 • SPSkills 2026 TP16 A1</span>
+          <span class="pts-pill">15,0 Pontos CIS</span>
+        </div>
+        <h2>Multiplexador Digital 8:1 com Portas NAND2 e Filtro RC</h2>
+        <div class="task-split">
+          <a class="task-thumb-box" href="task01/simulador_task01_mux8x1_ltspice.html">
+            <img src="assets/task01.png" alt="Simulação da Task 01 — MUX 8:1" />
+            <span class="task-thumb-cap">Clique para abrir o simulador interativo →</span>
+          </a>
+          <div>
+            <p class="lead">
+              Síntese de um MUX 8:1 em 3,3 V usando exclusivamente portas universais NAND2 (blocos nativos AND + NOT)
+              e filtro passa-baixas RC de 1ª ordem (τ = 1,0 µs, f<sub>c</sub> = 159,15 kHz) com comparação temporal
+              sincronizada entre entrada e saída.
+            </p>
+            <div class="chips">
+              <span class="chip">CMOS 3,3 V</span>
+              <span class="chip">NAND2 (AND+NOT)</span>
+              <span class="chip">RC 100 Ω / 10 nF</span>
+              <span class="chip">4 Painéis</span>
+            </div>
+            <div class="action-row">
+              <a class="btn btn-primary" href="task01/simulador_task01_mux8x1_ltspice.html">▶ Simulador Online</a>
+              <a class="btn btn-info" href="spice_online.html?task=01">🔬 Ver .asc/.cir + SPICE</a>
+              <a class="btn btn-amber" href="task01/Task01_LTspice.zip" download>⬇ Pacote LTspice (.zip)</a>
+              <a class="btn" href="task01/gabarito.html">📄 Ver Gabarito Oficial</a>
+            </div>
+            <div class="mode-note">
+              <strong>Atenção:</strong> o <code>.zip</code> contém <code>Task01.asc</code>, <code>NAND2.asy</code>, <code>NAND2.lib</code> e <code>.plt</code> originais. No SPICE Online, uma cópia adaptada para <code>ngspice-wasm</code> é usada sem alterar o gabarito. &nbsp;|&nbsp; <a href="task01/aluno.html" style="color:var(--info);font-weight:700;">Ver Texto do Aluno →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: TASK 02 -->
+      <section class="slide hidden" data-index="2">
+        <div class="eyebrow-row">
+          <span class="eyebrow">Task 02 de 04 • SPSkills 2026 TP16 A1</span>
+          <span class="pts-pill">15,0 Pontos CIS</span>
+        </div>
+        <h2>Demultiplexador Digital 1:8 com Portas NAND2 (3,3 V)</h2>
+        <div class="task-split">
+          <a class="task-thumb-box" href="task02/simulador_task02_demux1x8_ltspice.html">
+            <img src="assets/task02.png" alt="Simulação da Task 02 — DEMUX 1:8" />
+            <span class="task-thumb-cap">Clique para abrir o simulador interativo →</span>
+          </a>
+          <div>
+            <p class="lead">
+              Distribuição do sinal mestre <code>DIN</code> (100 kHz, D = 50%) para 8 canais independentes
+              (Y<sub>0</sub> a Y<sub>7</sub>) usando 31 portas NAND2 em 3,3 V, mantendo as 7 saídas não selecionadas
+              em 0,0 V e avaliando a comutação dinâmica e o atraso de propagação.
+            </p>
+            <div class="chips">
+              <span class="chip">CMOS 3,3 V</span>
+              <span class="chip">DIN 100 kHz</span>
+              <span class="chip">31 Portas NAND2</span>
+              <span class="chip">4 Painéis</span>
+            </div>
+            <div class="action-row">
+              <a class="btn btn-primary" href="task02/simulador_task02_demux1x8_ltspice.html">▶ Simulador Online</a>
+              <a class="btn btn-info" href="spice_online.html?task=02">🔬 Ver .asc/.cir + SPICE</a>
+              <a class="btn btn-amber" href="task02/Task02_LTspice.zip" download>⬇ Pacote LTspice (.zip)</a>
+              <a class="btn" href="task02/gabarito.html">📄 Ver Gabarito Oficial</a>
+            </div>
+            <div class="mode-note">
+              <strong>Atenção:</strong> o <code>.zip</code> inclui <code>Task02.asc</code>, <code>Task02_Portas_Basicas_AND_NOT.asc</code>, <code>NAND2.asy</code> e <code>NAND2.lib</code> intactos. &nbsp;|&nbsp; <a href="task02/aluno.html" style="color:var(--info);font-weight:700;">Ver Texto do Aluno →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: TASK 03 -->
+      <section class="slide hidden" data-index="3">
+        <div class="eyebrow-row">
+          <span class="eyebrow">Task 03 de 04 • SPSkills 2026 TP16 A1</span>
+          <span class="pts-pill">20,0 Pontos CIS</span>
+        </div>
+        <h2>Modulador PWM Astável com CI 555 CMOS a 3,3 V</h2>
+        <div class="task-split">
+          <a class="task-thumb-box" href="task03/simulador_task03_pwm555_ltspice.html">
+            <img src="assets/task03.png" alt="Simulação da Task 03 — PWM 555 CMOS" />
+            <span class="task-thumb-cap">Clique para abrir o simulador interativo →</span>
+          </a>
+          <div>
+            <p class="lead">
+              Modulador PWM astável em 3,3 V (~1,0 kHz, razão cíclica de 10% a 90%) com diodos rápidos
+              <code>1N4148</code> e potenciômetro linear <code>R<sub>pot</sub> = 10 kΩ</code>, comparando o modelo
+              clássico com o modelo real SPICE (incluindo queda V<sub>F</sub> e corrente instantânea no capacitor).
+            </p>
+            <div class="chips">
+              <span class="chip">555 CMOS 3,3 V</span>
+              <span class="chip">f ≈ 1,0 kHz</span>
+              <span class="chip">Duty 10–90%</span>
+              <span class="chip">Diodos 1N4148</span>
+            </div>
+            <div class="action-row">
+              <a class="btn btn-primary" href="task03/simulador_task03_pwm555_ltspice.html">▶ Simulador Online</a>
+              <a class="btn btn-info" href="spice_online.html?task=03">🔬 Ver .asc/.cir + SPICE</a>
+              <a class="btn btn-amber" href="task03/Task03_LTspice.zip" download>⬇ Pacote LTspice (.zip)</a>
+              <a class="btn" href="task03/gabarito.html">📄 Ver Gabarito Oficial</a>
+            </div>
+            <div class="mode-note">
+              <strong>Atenção:</strong> o <code>.zip</code> usa a biblioteca padrão <code>NE555.sub</code> do próprio LTspice. No SPICE Online roda um macromodelo CMOS 555 aberto separado (gabarito intacto). &nbsp;|&nbsp; <a href="task03/aluno.html" style="color:var(--info);font-weight:700;">Ver Texto do Aluno →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: TASK 04 -->
+      <section class="slide hidden" data-index="4">
+        <div class="eyebrow-row">
+          <span class="eyebrow">Task 04 de 04 • SPSkills 2026 TP16 A1</span>
+          <span class="pts-pill">25,0 Pontos CIS</span>
+        </div>
+        <h2>Interface de Isolação Óptica e Driver Darlington TIP122</h2>
+        <div class="task-split">
+          <a class="task-thumb-box" href="task04/simulador_task04_driver_darlington_ltspice.html">
+            <img src="assets/task04.png" alt="Simulação da Task 04 — Driver Darlington TIP122" />
+            <span class="task-thumb-cap">Clique para abrir o simulador interativo →</span>
+          </a>
+          <div>
+            <p class="lead">
+              Acoplamento galvânico entre o domínio digital (3,3 V) e a potência industrial (24,0 V, 1 A) usando
+              optoacoplador <code>PC817A</code>, barreira <code>R<sub>ISO</sub> = 1 GΩ</code>, Darlington
+              <code>TIP122</code>, diodo flyback <code>1N4007</code> e análise de saturação e potência dissipada.
+            </p>
+            <div class="chips">
+              <span class="chip">3,3 V / 24,0 V</span>
+              <span class="chip">PC817A</span>
+              <span class="chip">TIP122 (1 A)</span>
+              <span class="chip">Flyback 1N4007</span>
+            </div>
+            <div class="action-row">
+              <a class="btn btn-primary" href="task04/simulador_task04_driver_darlington_ltspice.html">▶ Simulador Online</a>
+              <a class="btn btn-info" href="spice_online.html?task=04">🔬 Ver .asc/.cir + SPICE</a>
+              <a class="btn btn-amber" href="task04/Task04_LTspice.zip" download>⬇ Pacote LTspice (.zip)</a>
+              <a class="btn" href="task04/gabarito.html">📄 Ver Gabarito Oficial</a>
+            </div>
+            <div class="mode-note">
+              <strong>Atenção:</strong> o <code>.zip</code> inclui <code>TIP122.lib</code> oficial. No SPICE Online o mesmo modelo do <code>TIP122</code> roda junto com um optoacoplador aberto equivalente ao <code>PC817</code>. &nbsp;|&nbsp; <a href="task04/aluno.html" style="color:var(--info);font-weight:700;">Ver Texto do Aluno →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: BIBLIOTECA PCB & VISUALIZADOR STEP 3D -->
+      <section class="slide hidden" data-index="5">
+        <div class="eyebrow-row">
+          <span class="eyebrow">Extra • Fusion 360 PCB &amp; Modelos 3D</span>
+          <span class="pts-pill">34 Bibliotecas (.LBR + .STEP)</span>
+        </div>
+        <h2>Visualizador de Bibliotecas e Modelos 3D (.LBR + .STEP)</h2>
+        <div class="task-split">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <a class="task-thumb-box" href="visualizador_biblioteca_fusion360_pcb.html" title="Abrir Visualizador de Bibliotecas">
+              <img src="assets/lib_viewer.png" alt="Visualizador de Bibliotecas Fusion 360 PCB" />
+              <span class="task-thumb-cap">Bibliotecas (.LBR + .STEP) →</span>
+            </a>
+            <a class="task-thumb-box" href="visualizador_analisador_step_fusion360_pcb.html" title="Abrir Analisador 3D STEP">
+              <img src="assets/step_viewer.png" alt="Visualizador e Analisador 3D STEP" />
+              <span class="task-thumb-cap">Analisador 3D .STEP →</span>
+            </a>
+          </div>
+          <div>
+            <p class="lead">
+              Acesse todos os <strong>34 componentes criados</strong> com visualização 3D interativa (órbita/zoom),
+              footprint 2D, símbolo esquemático, specs, teste de arquivos locais e download direto de cada <code>.lbr</code> e <code>.step</code> — além do <strong>Analisador 3D STEP</strong> completo.
+            </p>
+            <div class="chips">
+              <span class="chip">Three.js 3D</span>
+              <span class="chip">61 arquivos .LBR/.STEP</span>
+              <span class="chip">Drag &amp; Drop .STEP</span>
+              <span class="chip">Script Fusion 360</span>
+            </div>
+            <div class="action-row">
+              <a class="btn btn-primary" href="visualizador_biblioteca_fusion360_pcb.html">🧰 Abrir Bibliotecas (.LBR + .STEP)</a>
+              <a class="btn btn-info" href="visualizador_analisador_step_fusion360_pcb.html">📦 Abrir Analisador 3D .STEP</a>
+              <a class="btn btn-amber" href="LIB%20-%20FUSION%20360%20PCB/carregar_bibliotecas_fusion360.scr" download>⬇ Script carregar (.scr)</a>
+              <a class="btn" href="LIB%20-%20FUSION%20360%20PCB/atualizar_bibliotecas_pcb.scr" download>⬇ Script atualizar (.scr)</a>
+            </div>
+            <div class="mode-note">
+              <strong>Como funciona:</strong> os 61 arquivos (<code>.lbr</code> e <code>.step</code>) já estão hospedados no próprio GitHub Pages em <code>LIB - FUSION 360 PCB/</code> — o botão de download de cada componente funciona online com 1 clique, sem modificar nenhum gabarito das tasks.
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      <div><strong>SPSkills 2026 / WorldSkills TP16 — Módulo A1 (Hardware Design)</strong></div>
-      <div>Os downloads dos arquivos LTspice (<code>.asc</code>, <code>.cir</code>, <code>.plt</code>, <code>.lib</code>) estão dentro de cada gabarito.</div>
-    </footer>
+    <!-- Barra de Navegação Inferior -->
+    <nav id="bottom-nav-bar" aria-label="Navegação de slides">
+      <button id="prev-btn" class="nav-btn">← Anterior</button>
+      <div id="dots-container"></div>
+      <button id="next-btn" class="nav-btn">Próximo →</button>
+    </nav>
   </div>
+
+  <!-- Modal QR Code para Smartphone -->
+  <div id="qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="QR Code do portal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 4px;">Abrir no Smartphone</h3>
+      <p style="margin:0;font-size:12px;color:var(--muted);">Aponte a câmera para acessar o portal diretamente no celular:</p>
+      <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fepaminondassilva.github.io%2Fportal-gabarito-tp16-a1%2F" alt="QR Code do Portal de Gabaritos" />
+      <div id="qr-url" class="modal-url">https://epaminondassilva.github.io/portal-gabarito-tp16-a1/</div>
+      <button id="close-qr-btn" class="btn btn-primary" style="width:100%;">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_THEME = "epami_tp16_theme";
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const totalSlides = slides.length;
+      const dotsContainer = document.getElementById("dots-container");
+      const counterEl = document.getElementById("slide-counter");
+      const progressEl = document.getElementById("progress-bar");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const zoomContainer = document.getElementById("zoom-container");
+      const zoomLabel = document.getElementById("zoom-label");
+      const deviceBadge = document.getElementById("device-badge");
+      const qrModal = document.getElementById("qr-modal");
+
+      let currentSlide = 0;
+      let currentMode = "slides";
+      let currentTheme = "dark";
+      let currentZoom = 1;
+
+      // ---- Reconhecimento de dispositivo ----
+      function detectDevice() {
+        const ua = navigator.userAgent || "";
+        const w = window.innerWidth;
+        const isMobileUA = /Android|iPhone|iPod|Windows Phone|webOS|BlackBerry/i.test(ua);
+        const isTabletUA = /iPad|Tablet/i.test(ua);
+        const isTouch = navigator.maxTouchPoints > 1;
+
+        if (isMobileUA || w < 768) {
+          return { kind: "mobile", label: "📱 Smartphone detectado" };
+        }
+        if (isTabletUA || (isTouch && w <= 1024)) {
+          return { kind: "tablet", label: "📟 Tablet detectado" };
+        }
+        return { kind: "desktop", label: "🖥️ Desktop / Projetor" };
+      }
+
+      // ---- Módulos de Cor ----
+      function setTheme(theme) {
+        currentTheme = ["dark", "light", "contrast"].includes(theme) ? theme : "dark";
+        const htmlEl = document.documentElement;
+        htmlEl.classList.remove("theme-light", "theme-contrast");
+        if (currentTheme === "light") htmlEl.classList.add("theme-light");
+        if (currentTheme === "contrast") htmlEl.classList.add("theme-contrast");
+
+        document.querySelectorAll("[data-theme]").forEach((btn) => {
+          btn.classList.toggle("active-theme", btn.dataset.theme === currentTheme);
+        });
+        try { localStorage.setItem(STORAGE_THEME, currentTheme); } catch {}
+      }
+
+      function cycleTheme() {
+        const order = ["dark", "light", "contrast"];
+        const next = order[(order.indexOf(currentTheme) + 1) % order.length];
+        setTheme(next);
+      }
+
+      // ---- Modos de Visualização: Slides / Smartphone / Apostila ----
+      function setViewMode(mode) {
+        currentMode = mode;
+        document.body.classList.remove("mode-slides", "mode-mobile", "mode-website");
+        document.body.classList.add(`mode-${mode}`);
+        document.querySelectorAll("[data-mode]").forEach((btn) => {
+          btn.classList.toggle("active-mode", btn.dataset.mode === mode);
+        });
+        if (mode !== "slides") {
+          zoomContainer.style.zoom = 1;
+        } else {
+          zoomContainer.style.zoom = currentZoom;
+        }
+        updateUI();
+      }
+
+      function adjustZoom(delta) {
+        currentZoom = Math.min(1.5, Math.max(0.85, +(currentZoom + delta).toFixed(2)));
+        if (currentMode === "slides") {
+          zoomContainer.style.zoom = currentZoom;
+        }
+        zoomLabel.textContent = `${Math.round(currentZoom * 100)}%`;
+      }
+
+      function renderDots() {
+        dotsContainer.innerHTML = "";
+        for (let i = 0; i < totalSlides; i++) {
+          const dot = document.createElement("button");
+          dot.className = "dot" + (i === currentSlide ? " active" : "");
+          dot.title = i === 0 ? "Capa" : i === 5 ? "Bibliotecas & STEP 3D" : `Task 0${i}`;
+          dot.addEventListener("click", () => goToSlide(i));
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateUI() {
+        slides.forEach((s, idx) => {
+          s.classList.toggle("hidden", currentMode !== "website" && idx !== currentSlide);
+        });
+        counterEl.textContent =
+          currentMode === "website"
+            ? `Apostila (${totalSlides})`
+            : `${currentSlide + 1} / ${totalSlides}`;
+        progressEl.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+        renderDots();
+      }
+
+      function changeSlide(delta) {
+        const next = currentSlide + delta;
+        if (next >= 0 && next < totalSlides) {
+          currentSlide = next;
+          updateUI();
+          if (currentMode === "mobile") window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function goToSlide(idx) {
+        currentSlide = idx;
+        if (currentMode === "website") {
+          slides[idx].scrollIntoView({ behavior: "smooth" });
+        } else {
+          updateUI();
+        }
+      }
+
+      function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      // Bindings
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => setViewMode(btn.dataset.mode));
+      });
+      document.querySelectorAll("[data-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => setTheme(btn.dataset.theme));
+      });
+      prevBtn.addEventListener("click", () => changeSlide(-1));
+      nextBtn.addEventListener("click", () => changeSlide(1));
+      document.getElementById("zoom-in").addEventListener("click", () => adjustZoom(0.05));
+      document.getElementById("zoom-out").addEventListener("click", () => adjustZoom(-0.05));
+      document.getElementById("fullscreen-btn").addEventListener("click", toggleFullScreen);
+      document.getElementById("qr-btn").addEventListener("click", () => qrModal.classList.remove("hidden"));
+      document.getElementById("close-qr-btn").addEventListener("click", () => qrModal.classList.add("hidden"));
+      qrModal.addEventListener("click", (e) => {
+        if (e.target === qrModal) qrModal.classList.add("hidden");
+      });
+
+      // Swipe no smartphone
+      let touchStartX = 0;
+      document.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      document.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (currentMode !== "website" && Math.abs(diff) > 65) {
+          changeSlide(diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      // Atalhos de teclado
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { qrModal.classList.add("hidden"); return; }
+        if (e.key === "ArrowRight" && currentMode !== "website") changeSlide(1);
+        if (e.key === "ArrowLeft" && currentMode !== "website") changeSlide(-1);
+        if (e.key === "t" || e.key === "T") cycleTheme();
+        if (e.key === "f" || e.key === "F") toggleFullScreen();
+        if (e.key === "+" || e.key === "=") adjustZoom(0.05);
+        if (e.key === "-") adjustZoom(-0.05);
+      });
+
+      // Inicialização com reconhecimento de dispositivo e tema salvo
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem(STORAGE_THEME) || "dark"; } catch {}
+      setTheme(savedTheme);
+
+      const dev = detectDevice();
+      deviceBadge.textContent = dev.label;
+      if (dev.kind === "mobile") {
+        setViewMode("mobile");
+      } else if (dev.kind === "tablet") {
+        setViewMode("website");
+      } else {
+        setViewMode("slides");
+      }
+    })();
+  </script>
 </body>
 </html>

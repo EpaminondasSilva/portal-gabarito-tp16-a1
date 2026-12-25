@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE eagle SYSTEM "eagle.dtd">
+<eagle version="9.6.2">
+<drawing>
+<settings>
+<setting alwaysvectorfont="no"/>
+<setting verticaltext="up"/>
+</settings>
+<grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.01" altunitdist="inch" altunit="inch"/>
+<layers>
+<layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="2" name="Route2" color="16" fill="1" visible="no" active="no"/>
+<layer number="15" name="Route15" color="23" fill="1" visible="no" active="no"/>
+<layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="17" name="Pads" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="18" name="Vias" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="19" name="Unrouted" color="6" fill="1" visible="yes" active="yes"/>
+<layer number="20" name="Dimension" color="24" fill="1" visible="yes" active="yes"/>
+<layer number="21" name="tPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="22" name="bPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="23" name="tOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="24" name="bOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="25" name="tNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="26" name="bNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="27" name="tValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="28" name="bValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="29" name="tStop" color="7" fill="3" visible="no" active="yes"/>
+<layer number="30" name="bStop" color="7" fill="6" visible="no" active="yes"/>
+<layer number="31" name="tCream" color="7" fill="4" visible="no" active="yes"/>
+<layer number="32" name="bCream" color="7" fill="5" visible="no" active="yes"/>
+<layer number="39" name="tKeepout" color="4" fill="11" visible="yes" active="yes"/>
+<layer number="40" name="bKeepout" color="1" fill="11" visible="yes" active="yes"/>
+<layer number="41" name="tRestrict" color="4" fill="10" visible="yes" active="yes"/>
+<layer number="42" name="bRestrict" color="1" fill="10" visible="yes" active="yes"/>
+<layer number="43" name="vRestrict" color="2" fill="10" visible="yes" active="yes"/>
+<layer number="44" name="Drills" color="7" fill="1" visible="no" active="yes"/>
+<layer number="45" name="Holes" color="7" fill="1" visible="no" active="yes"/>
+<layer number="46" name="Milling" color="3" fill="1" visible="no" active="yes"/>
+<layer number="47" name="Measures" color="7" fill="1" visible="no" active="yes"/>
+<layer number="48" name="Document" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="49" name="Reference" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="51" name="tDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="52" name="bDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="88" name="SimResults" color="9" fill="1" visible="yes" active="yes"/>
+<layer number="89" name="SimProbes" color="9" fill="1" visible="yes" active="yes"/>
+<layer number="90" name="Modules" color="5" fill="1" visible="yes" active="yes"/>
+<layer number="91" name="Nets" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="92" name="Busses" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="93" name="Pins" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="94" name="Symbols" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="95" name="Names" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="96" name="Values" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="97" name="Info" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="98" name="Guide" color="6" fill="1" visible="yes" active="yes"/>
+</layers>
+<library>
+<description>&lt;b&gt;BAW56 — Duplo Diodo de Comutação Rápida em Ânodo Comum (SOT-23 / TO-236AB)&lt;/b&gt;&lt;br&gt;
+High-Speed Switching Dual Diode (Common Anode) — VRRM = 85 V, IF = 215 mA, trr = 4 ns (Pin 1 = K2, Pin 2 = K1, Pin 3 = Common Anode A)</description>
+<packages>
+<package name="SOT23_BAW56_HANDSOLDER">
+<description>&lt;b&gt;SOT-23 (TO-236AB) — Ilhas Estendidas (+20% +10%) no Sentido Externo para Soldagem Manual&lt;/b&gt;&lt;br&gt;
+Pin 1 = K2 (Bottom-Left) | Pin 2 = K1 (Bottom-Right) | Pin 3 = Common Anode A (Top-Center)&lt;br&gt;
+Body: 2.90 x 1.30 x 1.00 mm | Span: 2.40 mm | Borda Interna Fixa em ±0.60 mm | Pads Estendidos: 0.60 x 1.32 mm (Centro em Y = ±1.26 mm, Borda Externa em ±1.92 mm)</description>
+
+<!-- SMD Copper Islands Extended Outward (+30% total: 1.00 -> 1.32 mm, Inner Edge Fixed at ±0.60 mm, Outer Edge at ±1.92 mm) -->
+<!-- Pin 1 = K2 (Bottom-Left), Pin 2 = K1 (Bottom-Right), Pin 3 = Common Anode A (Top-Center) -->
+<smd name="1" x="-0.95" y="-1.26" dx="0.6" dy="1.32" layer="1"/>
+<smd name="2" x="0.95"  y="-1.26" dx="0.6" dy="1.32" layer="1"/>
+<smd name="3" x="0"     y="1.26"  dx="0.6" dy="1.32" layer="1"/>
+
+<!-- Top Silkscreen (tPlace - Layer 21) Body Outline Clearing Pads + Pin 1 Chamfer & Dot -->
+<wire x1="-1.45" y1="0.65"  x2="-0.5"  y2="0.65"  width="0.15" layer="21"/>
+<wire x1="0.5"   y1="0.65"  x2="1.45"  y2="0.65"  width="0.15" layer="21"/>
+<wire x1="1.45"  y1="0.65"  x2="1.45"  y2="-0.65" width="0.15" layer="21"/>
+<wire x1="-0.45" y1="-0.65" x2="0.45"  y2="-0.65" width="0.15" layer="21"/>
+<wire x1="-1.45" y1="-0.3"  x2="-1.45" y2="0.65"  width="0.15" layer="21"/>
+
+<!-- Pin 1 Indicator Dot on Silkscreen -->
+<circle x="-1.65" y="-1.26" radius="0.18" width="0.2" layer="21"/>
+
+<!-- Left-to-Right Terminal Numbers & Function Labels on Silkscreen -->
+<text x="-1.85" y="-0.35" size="0.6096" layer="21" rot="R0" align="center">1(K2)</text>
+<text x="1.85"  y="-0.35" size="0.6096" layer="21" rot="R0" align="center">2(K1)</text>
+<text x="0.95"  y="1.25"  size="0.6096" layer="21" rot="R0" align="center">3(A)</text>
+
+<!-- Documentation Layer (tDocu - Layer 51) Exact 2.90 x 1.30 mm Body & 2.40 mm Span Gull-Wing Leads -->
+<wire x1="-1.45" y1="0.65"  x2="1.45"  y2="0.65"  width="0.1" layer="51"/>
+<wire x1="1.45"  y1="0.65"  x2="1.45"  y2="-0.65" width="0.1" layer="51"/>
+<wire x1="1.45"  y1="-0.65" x2="-1.45" y2="-0.65" width="0.1" layer="51"/>
+<wire x1="-1.45" y1="-0.65" x2="-1.45" y2="0.65"  width="0.1" layer="51"/>
+<rectangle x1="-1.15" y1="-1.2" x2="-0.75" y2="-0.65" layer="51"/>
+<rectangle x1="0.75"  y1="-1.2" x2="1.15"  y2="-0.65" layer="51"/>
+<rectangle x1="-0.2"  y1="0.65" x2="0.2"   y2="1.2"   layer="51"/>
+
+<!-- Courtyard (tKeepout - Layer 39) -->
+<wire x1="-1.75" y1="2.15"  x2="1.75"  y2="2.15"  width="0.05" layer="39"/>
+<wire x1="1.75"  y1="2.15"  x2="1.75"  y2="-2.15" width="0.05" layer="39"/>
+<wire x1="1.75"  y1="-2.15" x2="-1.75" y2="-2.15" width="0.05" layer="39"/>
+<wire x1="-1.75" y1="-2.15" x2="-1.75" y2="2.15"  width="0.05" layer="39"/>
+
+<!-- Labels -->
+<text x="-1.65" y="2.35"  size="1.016" layer="25" rot="R0">&gt;NAME</text>
+<text x="-1.65" y="-3.35" size="1.016" layer="27" rot="R0">&gt;VALUE</text>
+</package>
+
+<package name="SOT23_BAW56_STD">
+<description>&lt;b&gt;SOT-23 (TO-236AB) — Footprint Padrão Recomendado JEDEC / Nexperia&lt;/b&gt;&lt;br&gt;
+Pin 1 = K2 (Bottom-Left) | Pin 2 = K1 (Bottom-Right) | Pin 3 = Common Anode A (Top-Center)&lt;br&gt;
+Body: 2.90 x 1.30 x 1.00 mm | Span: 2.40 mm | Pads Padrão: 0.60 x 1.00 mm (Centro em Y = ±1.10 mm, Borda Externa em ±1.60 mm)</description>
+
+<!-- Standard SMD Copper Pads: Pin 1 = K2, Pin 2 = K1, Pin 3 = A -->
+<smd name="1" x="-0.95" y="-1.1" dx="0.6" dy="1.0" layer="1"/>
+<smd name="2" x="0.95"  y="-1.1" dx="0.6" dy="1.0" layer="1"/>
+<smd name="3" x="0"     y="1.1"  dx="0.6" dy="1.0" layer="1"/>
+
+<!-- Top Silkscreen (tPlace - Layer 21) -->
+<wire x1="-1.45" y1="0.65"  x2="-0.5"  y2="0.65"  width="0.15" layer="21"/>
+<wire x1="0.5"   y1="0.65"  x2="1.45"  y2="0.65"  width="0.15" layer="21"/>
+<wire x1="1.45"  y1="0.65"  x2="1.45"  y2="-0.65" width="0.15" layer="21"/>
+<wire x1="-0.45" y1="-0.65" x2="0.45"  y2="-0.65" width="0.15" layer="21"/>
+<wire x1="-1.45" y1="-0.3"  x2="-1.45" y2="0.65"  width="0.15" layer="21"/>
+<circle x="-1.65" y="-1.1" radius="0.18" width="0.2" layer="21"/>
+
+<!-- Left-to-Right Terminal Numbers & Function Labels on Silkscreen -->
+<text x="-1.85" y="-0.35" size="0.6096" layer="21" rot="R0" align="center">1(K2)</text>
+<text x="1.85"  y="-0.35" size="0.6096" layer="21" rot="R0" align="center">2(K1)</text>
+<text x="0.95"  y="1.15"  size="0.6096" layer="21" rot="R0" align="center">3(A)</text>
+
+<!-- Documentation Layer (tDocu - Layer 51) -->
+<wire x1="-1.45" y1="0.65"  x2="1.45"  y2="0.65"  width="0.1" layer="51"/>
+<wire x1="1.45"  y1="0.65"  x2="1.45"  y2="-0.65" width="0.1" layer="51"/>
+<wire x1="1.45"  y1="-0.65" x2="-1.45" y2="-0.65" width="0.1" layer="51"/>
+<wire x1="-1.45" y1="-0.65" x2="-1.45" y2="0.65"  width="0.1" layer="51"/>
+<rectangle x1="-1.15" y1="-1.2" x2="-0.75" y2="-0.65" layer="51"/>
+<rectangle x1="0.75"  y1="-1.2" x2="1.15"  y2="-0.65" layer="51"/>
+<rectangle x1="-0.2"  y1="0.65" x2="0.2"   y2="1.2"   layer="51"/>
+
+<!-- Courtyard (tKeepout - Layer 39) -->
+<wire x1="-1.75" y1="1.85"  x2="1.75"  y2="1.85"  width="0.05" layer="39"/>
+<wire x1="1.75"  y1="1.85"  x2="1.75"  y2="-1.85" width="0.05" layer="39"/>
+<wire x1="1.75"  y1="-1.85" x2="-1.75" y2="-1.85" width="0.05" layer="39"/>
+<wire x1="-1.75" y1="-1.85" x2="-1.75" y2="1.85"  width="0.05" layer="39"/>
+
+<!-- Labels -->
+<text x="-1.65" y="2.05"  size="1.016" layer="25" rot="R0">&gt;NAME</text>
+<text x="-1.65" y="-3.05" size="1.016" layer="27" rot="R0">&gt;VALUE</text>
+</package>
+</packages>
+
+<symbols>
+<symbol name="BAW56_COMMON_ANODE">
+<description>BAW56 Dual High-Speed Switching Diode — Common Anode (Pin 3 = A, Pin 2 = K1, Pin 1 = K2)</description>
+
+<!-- Common Anode Junction Wire (Pin 3 on Left splitting to D1 Top & D2 Bottom) -->
+<wire x1="-5.08" y1="0"     x2="-2.54" y2="0"     width="0.2032" layer="94"/>
+<wire x1="-2.54" y1="-2.54" x2="-2.54" y2="2.54"  width="0.2032" layer="94"/>
+<wire x1="-2.54" y1="2.54"  x2="2.54"  y2="2.54"  width="0.2032" layer="94"/>
+<wire x1="-2.54" y1="-2.54" x2="2.54"  y2="-2.54" width="0.2032" layer="94"/>
+<circle x="-2.54" y="0" radius="0.35" width="0.35" layer="94"/>
+
+<!-- Diode 1 (Top: Common Anode -> K1 Pin 2) -->
+<polygon width="0.254" layer="94">
+<vertex x="-1.016" y="3.81"/>
+<vertex x="-1.016" y="1.27"/>
+<vertex x="1.27"   y="2.54"/>
+</polygon>
+<wire x1="1.27" y1="1.27" x2="1.27" y2="3.81" width="0.254" layer="94"/>
+
+<!-- Diode 2 (Bottom: Common Anode -> K2 Pin 1) -->
+<polygon width="0.254" layer="94">
+<vertex x="-1.016" y="-1.27"/>
+<vertex x="-1.016" y="-3.81"/>
+<vertex x="1.27"   y="-2.54"/>
+</polygon>
+<wire x1="1.27" y1="-3.81" x2="1.27" y2="-1.27" width="0.254" layer="94"/>
+
+<!-- Terminal Numbers & Pin Function Labels on Layer 94 (Always Visible, Reading Left-to-Right at 0 deg) -->
+<!-- Pin 3 = A (Left), Pin 2 = K1 (Top-Right), Pin 1 = K2 (Bottom-Right) -->
+<text x="-6.35" y="0.508"  size="1.524" layer="94" rot="R0" align="bottom-center">3</text>
+<text x="3.81"  y="3.048"  size="1.524" layer="94" rot="R0" align="bottom-center">2</text>
+<text x="3.81"  y="-2.032" size="1.524" layer="94" rot="R0" align="bottom-center">1</text>
+
+<text x="-3.81" y="-1.016" size="1.016" layer="94" rot="R0" align="center">A</text>
+<text x="2.286" y="1.524"  size="1.016" layer="94" rot="R0" align="center">K1</text>
+<text x="2.286" y="-3.556" size="1.016" layer="94" rot="R0" align="center">K2</text>
+
+<!-- Schematic Pins (Strictly on 2.54 mm / 0.1 inch Grid) -->
+<pin name="A"  x="-7.62" y="0"     visible="off" length="short" direction="pas" rot="R0"/>
+<pin name="K1" x="5.08"  y="2.54"  visible="off" length="short" direction="pas" rot="R180"/>
+<pin name="K2" x="5.08"  y="-2.54" visible="off" length="short" direction="pas" rot="R180"/>
+
+<!-- Name and Value Labels -->
+<text x="-3.81" y="4.572"  size="1.778" layer="95" rot="R0">&gt;NAME</text>
+<text x="-3.81" y="-6.096" size="1.778" layer="96" rot="R0">&gt;VALUE</text>
+</symbol>
+</symbols>
+
+<devicesets>
+<deviceset name="BAW56" prefix="D" uservalue="yes">
+<description>&lt;b&gt;BAW56 — Duplo Diodo de Comutação Rápida em Ânodo Comum (SOT-23, 85V, 215mA)&lt;/b&gt;&lt;br&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Configuração:&lt;/b&gt; Duplo Diodo com Ânodo Comum (Common Anode)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Encapsulamento:&lt;/b&gt; SOT-23 (TO-236AB SMD) — Código de Marcação Superior: &lt;b&gt;A1&lt;/b&gt;&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Tensão Reversa de Pico (VRRM):&lt;/b&gt; 85 V (75 V contínua)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Corrente Direta Contínua (IF):&lt;/b&gt; 215 mA&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Tempo de Recuperação Reversa (trr):&lt;/b&gt; ≤ 4 ns&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pinagem:&lt;/b&gt; Pino 1 = Cátodo 2 (K2), Pino 2 = Cátodo 1 (K1), Pino 3 = Ânodo Comum (A)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Ilhas de Solda (+30% Externo):&lt;/b&gt; 0.60 × 1.32 mm (Borda interna fixa em ±0.60 mm, borda externa estendida até ±1.92 mm)&lt;/li&gt;
+&lt;/ul&gt;</description>
+<gates>
+<gate name="G$1" symbol="BAW56_COMMON_ANODE" x="0" y="0"/>
+</gates>
+<devices>
+<device name="" package="SOT23_BAW56_HANDSOLDER">
+<connects>
+<connect gate="G$1" pin="A"  pad="3"/>
+<connect gate="G$1" pin="K1" pad="2"/>
+<connect gate="G$1" pin="K2" pad="1"/>
+</connects>
+<technologies>
+<technology name="">
+<attribute name="CONFIGURATION" value="Dual Common Anode" constant="no"/>
+<attribute name="IF" value="215mA" constant="no"/>
+<attribute name="MANUFACTURER" value="Nexperia / Vishay" constant="no"/>
+<attribute name="MARKING" value="A1" constant="no"/>
+<attribute name="MPN" value="BAW56" constant="no"/>
+<attribute name="PACKAGE" value="SOT-23 (TO-236AB)" constant="no"/>
+<attribute name="TRR" value="4ns" constant="no"/>
+<attribute name="VRRM" value="85V" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="_STD" package="SOT23_BAW56_STD">
+<connects>
+<connect gate="G$1" pin="A"  pad="3"/>
+<connect gate="G$1" pin="K1" pad="2"/>
+<connect gate="G$1" pin="K2" pad="1"/>
+</connects>
+<technologies>
+<technology name="">
+<attribute name="CONFIGURATION" value="Dual Common Anode" constant="no"/>
+<attribute name="IF" value="215mA" constant="no"/>
+<attribute name="MANUFACTURER" value="Nexperia / Vishay" constant="no"/>
+<attribute name="MARKING" value="A1" constant="no"/>
+<attribute name="MPN" value="BAW56" constant="no"/>
+<attribute name="PACKAGE" value="SOT-23 (TO-236AB)" constant="no"/>
+<attribute name="TRR" value="4ns" constant="no"/>
+<attribute name="VRRM" value="85V" constant="no"/>
+</technology>
+</technologies>
+</device>
+</devices>
+</deviceset>
+</devicesets>
+</library>
+</drawing>
+</eagle>

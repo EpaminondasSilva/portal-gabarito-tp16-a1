@@ -1,0 +1,45 @@
+* ============================================================================
+* Versao ADAPTADA para ngspice-wasm (SPICE Online no navegador)
+* O arquivo OFICIAL do gabarito permanece INTACTO em: ../ltspice/Task04.cir
+* Task 04 - Isolacao Optica (PC817 eq.) e Driver Darlington TIP122 (3.3V/24V)
+* ============================================================================
+
+V_PWM PWM_IN 0 PULSE(0 3.3 100u 1u 1u 600u 1000u)
+Rin PWM_IN OPTO_ANODE 220
+
+* Macromodelo comportamental aberto do optoacoplador PC817 (VF~1.2V, CTR=100%)
+D_LED OPTO_ANODE OPTO_K D_IR
+V_LED_SENSE OPTO_K 0 0
+.model D_IR D(Is=1e-18 N=1.5 Rs=2)
+B_OPTO OPTO_COL DARL_BASE I = (0.5*(I(V_LED_SENSE) + abs(I(V_LED_SENSE)))) * (0.5*(1 + tanh(10*(V(OPTO_COL,DARL_BASE)-0.25))))
+
+* Barreira galvanica R_ISO = 1000 MOhms
+R_ISO 0 GND_PWR 1000Meg
+
+* Dominio de potencia +24V
+V_PWR VCC_PWR GND_PWR 24.0
+Rbias VCC_PWR OPTO_COL 3.3k
+Rpd DARL_BASE GND_PWR 4.7k
+
+* Subcircuito OFICIAL TIP122 (copiado intacto de TIP122.lib - SPICE padrao)
+.subckt TIP122 C B E
+Q1 C B N_E1 Q_DRV
+Q2 C N_E1 E Q_OUT
+R_B1 B N_E1 8k
+R_B2 N_E1 E 120
+D_CE E C D_DAMP
+.model Q_DRV NPN(Is=1e-13 Bf=45 Br=1 Vaf=100 Ikf=0.5 Rc=0.2 Rb=5 Re=0.1 Cjc=20p Cje=40p Tf=5n Tr=50n)
+.model Q_OUT NPN(Is=5e-12 Bf=45 Br=1 Vaf=100 Ikf=3.0 Rc=0.18 Rb=1 Re=0.08 Cjc=80p Cje=200p Tf=10n Tr=100n)
+.model D_DAMP D(Is=1e-12 Rs=0.1 N=1.2 Cjo=50p tt=50n Bv=100 Ibv=100u)
+.ends TIP122
+
+X_TIP122 DARL_COL DARL_BASE GND_PWR TIP122
+
+* Carga RL = 24 Ohms e diodo flyback 1N4007
+RL VCC_PWR DARL_COL 24
+D_FLY DARL_COL VCC_PWR D1N4007
+.model D1N4007 D(Is=7.02e-9 Rs=0.034 N=1.80 Bv=1000 Ibv=1e-5)
+
+.tran 2u 3m
+.save v(pwm_in) v(darl_base) v(darl_col) v(gnd_pwr) i(rl)
+.end

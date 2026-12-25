@@ -1,0 +1,72 @@
+* ============================================================================
+* Versao ADAPTADA para ngspice-wasm (SPICE Online no navegador)
+* O arquivo OFICIAL do gabarito permanece INTACTO em: ../ltspice/Task02.cir
+* Task 02 - Demultiplexador Digital 1:8 com Portas NAND2 (3.3V, 100 kHz)
+* ============================================================================
+
+.subckt NAND2 A B Y
+B_Y Y 0 V = 3.3 * (1 - (0.5*(1+tanh(20*(V(A)-1.65)))) * (0.5*(1+tanh(20*(V(B)-1.65)))))
+R_LOAD Y 0 100k
+.ends NAND2
+
+* Entrada DIN (100 kHz, 0 a 3.3V)
+V_DIN DIN 0 PULSE(0 3.3 0 20n 20n 5u 10u)
+
+* Barramento de selecao (50us por canal -> 400us total)
+V_S0 S0 0 PULSE(0 3.3 50u 20n 20n 50u 100u)
+V_S1 S1 0 PULSE(0 3.3 100u 20n 20n 100u 200u)
+V_S2 S2 0 PULSE(0 3.3 200u 20n 20n 200u 400u)
+
+* Inversores de selecao
+X_INV_S2 S2 S2 S2_N NAND2
+X_INV_S1 S1 S1 S1_N NAND2
+X_INV_S0 S0 S0 S0_N NAND2
+
+* Decodificador superior (S2, S1)
+X_DEC00_A S2_N S1_N N_DEC00 NAND2
+X_DEC00_B N_DEC00 N_DEC00 SEL_00 NAND2
+
+X_DEC01_A S2_N S1 N_DEC01 NAND2
+X_DEC01_B N_DEC01 N_DEC01 SEL_01 NAND2
+
+X_DEC10_A S2 S1_N N_DEC10 NAND2
+X_DEC10_B N_DEC10 N_DEC10 SEL_10 NAND2
+
+X_DEC11_A S2 S1 N_DEC11 NAND2
+X_DEC11_B N_DEC11 N_DEC11 SEL_11 NAND2
+
+* Gating DIN com S0 / S0_N
+X_G_EVEN_A S0_N DIN N_DIN_S0N NAND2
+X_G_EVEN_B N_DIN_S0N N_DIN_S0N DIN_S0N NAND2
+
+X_G_ODD_A S0 DIN N_DIN_S0 NAND2
+X_G_ODD_B N_DIN_S0 N_DIN_S0 DIN_S0 NAND2
+
+* 8 saidas independentes (Y0..Y7)
+X_Y0_A SEL_00 DIN_S0N N_Y0 NAND2
+X_Y0_B N_Y0 N_Y0 Y0 NAND2
+
+X_Y1_A SEL_00 DIN_S0 N_Y1 NAND2
+X_Y1_B N_Y1 N_Y1 Y1 NAND2
+
+X_Y2_A SEL_01 DIN_S0N N_Y2 NAND2
+X_Y2_B N_Y2 N_Y2 Y2 NAND2
+
+X_Y3_A SEL_01 DIN_S0 N_Y3 NAND2
+X_Y3_B N_Y3 N_Y3 Y3 NAND2
+
+X_Y4_A SEL_10 DIN_S0N N_Y4 NAND2
+X_Y4_B N_Y4 N_Y4 Y4 NAND2
+
+X_Y5_A SEL_10 DIN_S0 N_Y5 NAND2
+X_Y5_B N_Y5 N_Y5 Y5 NAND2
+
+X_Y6_A SEL_11 DIN_S0N N_Y6 NAND2
+X_Y6_B N_Y6 N_Y6 Y6 NAND2
+
+X_Y7_A SEL_11 DIN_S0 N_Y7 NAND2
+X_Y7_B N_Y7 N_Y7 Y7 NAND2
+
+.tran 0.5u 400u
+.save v(din) v(s0) v(s1) v(s2) v(y0) v(y1) v(y2) v(y7)
+.end

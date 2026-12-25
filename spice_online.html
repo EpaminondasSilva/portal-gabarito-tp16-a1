@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizador .asc / .cir + SPICE Online — TP16 Módulo A1</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: #263248;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+      --danger: #f87171;
+      --ok: #34d399;
+    }
+
+    html.theme-light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e9eff6;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #0284c7;
+      --teal: #0f766e;
+      --amber: #d97706;
+    }
+
+    html.theme-contrast {
+      --bg: #000000;
+      --surface: #0d0d0d;
+      --surface-2: #1a1a1a;
+      --border: #facc15;
+      --text: #ffffff;
+      --muted: #fef08a;
+      --accent: #22d3ee;
+      --teal: #22d3ee;
+      --amber: #facc15;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #052623;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #2dd4bf;
+      border-color: #2dd4bf;
+      color: #052623;
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    .btn-task.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .notice {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #e0f2fe;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .notice strong { color: #fff; }
+
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-card h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      color: #f8fafc;
+    }
+
+    .header-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn:hover { color: #fff; border-color: var(--accent); }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .panel.active { display: block; }
+
+    .panel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .muted { color: var(--muted); font-size: 12.5px; }
+
+    /* ASC SVG Viewer */
+    .svg-stage {
+      width: 100%;
+      height: 540px;
+      background: #070d19;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      position: relative;
+      cursor: grab;
+    }
+
+    .svg-stage:active { cursor: grabbing; }
+
+    /* Netlist code view */
+    .code-area,
+    pre.netlist-view {
+      width: 100%;
+      min-height: 360px;
+      max-height: 540px;
+      overflow: auto;
+      background: #060a13;
+      color: #dbeafe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 0;
+      tab-size: 2;
+      white-space: pre;
+    }
+
+    .code-area {
+      min-height: 250px;
+      max-height: 340px;
+      resize: vertical;
+    }
+
+    /* SPICE Runner */
+    .spice-status {
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      margin: 12px 0;
+    }
+
+    .spice-status.ok {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+      color: #a7f3d0;
+    }
+
+    .spice-status.err {
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(239, 68, 68, 0.1);
+      color: #fecaca;
+    }
+
+    .signal-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .sig-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .sig-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .wave-canvas-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #060a13;
+      padding: 8px;
+      overflow-x: auto;
+    }
+
+    canvas#spiceCanvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+    }
+
+    .warn-box {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .file-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="group">
+        <a class="btn" href="index.html">← Portal</a>
+        <button class="btn btn-task" data-task-btn="01">Task 01</button>
+        <button class="btn btn-task" data-task-btn="02">Task 02</button>
+        <button class="btn btn-task" data-task-btn="03">Task 03</button>
+        <button class="btn btn-task" data-task-btn="04">Task 04</button>
+      </div>
+      <div class="group">
+        <button class="btn" id="themeCycleBtn" title="Alternar módulo de cor (Escuro / Claro / Contraste)">🌓 Cor</button>
+        <a id="openSimBtn" class="btn btn-primary" href="#">▶ Simulador Interativo</a>
+        <a id="openGabBtn" class="btn" href="#">Gabarito</a>
+        <a id="downloadZipBtn" class="btn btn-amber" href="#" download>⬇ Pacote LTspice (.zip)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <span>
+        <strong>Gabarito preservado:</strong> os arquivos oficiais do LTspice (<code>.asc</code>, <code>.cir</code>, <code>.lib</code>)
+        e o gabarito permanecem <strong>100% intactos</strong>. Esta página apenas visualiza os originais e oferece uma execução opcional via <code>ngspice-wasm</code>.
+      </span>
+      <span class="muted">Funciona online no GitHub Pages</span>
+    </div>
+
+    <section class="header-card">
+      <div>
+        <h1 id="taskTitle">Task 01 — Multiplexador Digital 8:1</h1>
+        <p id="taskSubtitle">Visualização do esquemático original (.asc), netlist oficial (.cir) e laboratório SPICE online (ngspice-wasm).</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="asc">Esquemático .asc</button>
+        <button class="tab-btn" data-tab="cir">Netlist .cir (Oficial)</button>
+        <button class="tab-btn" data-tab="ngspice">⚡ Executar SPICE Online</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: ASC VIEWER -->
+    <section id="panel-asc" class="panel active">
+      <div class="panel-toolbar">
+        <div>
+          <strong id="ascFileLabel">Task01.asc</strong>
+          <span id="ascStats" class="muted"> — Carregando esquemático original…</span>
+        </div>
+        <div class="group">
+          <button class="btn" id="zoomOutBtn">−</button>
+          <span id="zoomLabel" class="muted">100%</span>
+          <button class="btn" id="zoomInBtn">+</button>
+          <button class="btn" id="zoomFitBtn">Ajustar</button>
+          <a id="downloadAscBtn" class="btn" href="#" download>⬇ Baixar .asc</a>
+        </div>
+      </div>
+      <div class="svg-stage" id="svgStage">
+        <svg id="ascSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p class="muted" style="margin: 10px 0 0;">
+        * Renderização vetorial simplificada gerada direto das coordenadas <code>WIRE</code>, <code>SYMBOL</code>, <code>FLAG</code> e <code>TEXT</code> do arquivo <code>.asc</code> original. Para edição e simulação fiel com bibliotecas nativas, baixe o <strong>Pacote LTspice (.zip)</strong> acima.
+      </p>
+    </section>
+
+    <!-- TAB 2: OFFICIAL CIR VIEWER -->
+    <section id="panel-cir" class="panel">
+      <div class="panel-toolbar">
+        <div class="file-chips" id="cirFileButtons" style="margin:0;"></div>
+        <div class="group">
+          <button class="btn" id="copyCirBtn">Copiar conteúdo</button>
+          <a id="downloadCirBtn" class="btn" href="#" download>⬇ Baixar arquivo</a>
+        </div>
+      </div>
+      <pre id="cirViewer" class="netlist-view">Carregando arquivo oficial…</pre>
+    </section>
+
+    <!-- TAB 3: NGSPICE-WASM RUNNER -->
+    <section id="panel-ngspice" class="panel">
+      <div class="warn-box">
+        <strong>Como funciona:</strong> os blocos nativos exclusivos do LTspice (<code>Digital\and</code>, <code>Digital\inv</code>, <code>NE555.sub</code>, <code>PC817.sub</code>) não rodam sem adaptação no <code>ngspice</code>. Abaixo carregamos uma <strong>cópia adaptada separada</strong> (<code>ngspice/TaskXX_ngspice.cir</code>) com os mesmos valores de projeto para você testar uma simulação SPICE real direto no navegador, <strong>sem modificar o gabarito oficial</strong>.
+      </div>
+
+      <div class="panel-toolbar">
+        <div>
+          <strong id="ngFileLabel">Task01_ngspice.cir</strong>
+          <span class="muted"> — Editável para experimentos rápidos</span>
+        </div>
+        <div class="group">
+          <button class="btn" id="reloadNgBtn">Restaurar original adaptado</button>
+          <button class="btn btn-primary" id="runSpiceBtn">▶ Executar Simulação ngspice-wasm</button>
+        </div>
+      </div>
+
+      <textarea id="ngNetlistInput" class="code-area" spellcheck="false"></textarea>
+
+      <div id="spiceStatus" class="spice-status">
+        Clique em <strong>▶ Executar Simulação ngspice-wasm</strong> para baixar o motor WebAssembly (primeira execução leva alguns segundos) e plotar as formas de onda reais.
+      </div>
+
+      <div id="signalToggles" class="signal-toggles"></div>
+      <div class="wave-canvas-wrap">
+        <canvas id="spiceCanvas" width="1140" height="360"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TASKS = {
+      "01": {
+        num: "01",
+        title: "Task 01 — Multiplexador Digital 8:1 (NAND2 + Filtro RC)",
+        subtitle: "Esquemático original LTspice (Task01.asc), netlist oficial (Task01.cir) e execução adaptada em ngspice-wasm.",
+        sim: "task01/simulador_task01_mux8x1_ltspice.html",
+        gab: "task01/gabarito.html",
+        zip: "task01/Task01_LTspice.zip",
+        asc: "task01/ltspice/Task01.asc",
+        ngCir: "task01/ngspice/Task01_ngspice.cir",
+        officialFiles: [
+          { label: "Task01.cir", path: "task01/ltspice/Task01.cir" },
+          { label: "NAND2.lib", path: "task01/ltspice/NAND2.lib" },
+          { label: "NAND2.asy", path: "task01/ltspice/NAND2.asy" },
+          { label: "Task01.plt", path: "task01/ltspice/Task01.plt" },
+        ],
+        defaultSignals: ["v(mux_raw)", "v(mux_out)", "v(s0)", "v(s1)", "v(s2)"],
+      },
+      "02": {
+        num: "02",
+        title: "Task 02 — Demultiplexador Digital 1:8 (NAND2 em 3,3 V)",
+        subtitle: "Esquemático original LTspice (Task02.asc), netlist oficial (Task02.cir) e execução adaptada em ngspice-wasm.",
+        sim: "task02/simulador_task02_demux1x8_ltspice.html",
+        gab: "task02/gabarito.html",
+        zip: "task02/Task02_LTspice.zip",
+        asc: "task02/ltspice/Task02.asc",
+        ngCir: "task02/ngspice/Task02_ngspice.cir",
+        officialFiles: [
+          { label: "Task02.cir", path: "task02/ltspice/Task02.cir" },
+          { label: "NAND2.lib", path: "task02/ltspice/NAND2.lib" },
+          { label: "NAND2.asy", path: "task02/ltspice/NAND2.asy" },
+          { label: "Task02.plt", path: "task02/ltspice/Task02.plt" },
+        ],
+        defaultSignals: ["v(din)", "v(y0)", "v(y1)", "v(y2)", "v(y7)"],
+      },
+      "03": {
+        num: "03",
+        title: "Task 03 — Modulador PWM Astável com CI 555 CMOS",
+        subtitle: "Esquemático original LTspice (Task03.asc), netlist oficial (Task03.cir) e execução adaptada em ngspice-wasm.",
+        sim: "task03/simulador_task03_pwm555_ltspice.html",
+        gab: "task03/gabarito.html",
+        zip: "task03/Task03_LTspice.zip",
+        asc: "task03/ltspice/Task03.asc",
+        ngCir: "task03/ngspice/Task03_ngspice.cir",
+        officialFiles: [
+          { label: "Task03.cir", path: "task03/ltspice/Task03.cir" },
+          { label: "Task03.plt", path: "task03/ltspice/Task03.plt" },
+        ],
+        defaultSignals: ["v(pwm_out)", "v(v_cap)", "v(v_thres)", "v(v_trig)"],
+      },
+      "04": {
+        num: "04",
+        title: "Task 04 — Isolação Óptica e Driver Darlington TIP122",
+        subtitle: "Esquemático original LTspice (Task04.asc), netlist oficial (Task04.cir) e execução adaptada em ngspice-wasm.",
+        sim: "task04/simulador_task04_driver_darlington_ltspice.html",
+        gab: "task04/gabarito.html",
+        zip: "task04/Task04_LTspice.zip",
+        asc: "task04/ltspice/Task04.asc",
+        ngCir: "task04/ngspice/Task04_ngspice.cir",
+        officialFiles: [
+          { label: "Task04.cir", path: "task04/ltspice/Task04.cir" },
+          { label: "TIP122.lib", path: "task04/ltspice/TIP122.lib" },
+          { label: "Task04.plt", path: "task04/ltspice/Task04.plt" },
+        ],
+        defaultSignals: ["v(pwm_in)", "v(darl_col)", "v(darl_base)"],
+      },
+    };
+
+    const PALETTE = [
+      "#34d399", "#38bdf8", "#f59e0b", "#c084fc",
+      "#f87171", "#fb7185", "#2dd4bf", "#a3e635",
+    ];
+
+    let currentTask = "01";
+    let currentZoom = 1;
+    let baseBox = { minX: 0, minY: 0, width: 1000, height: 600 };
+    let simEngine = null;
+    let lastSimData = null; // { time: [], series: [{ name, values, color, enabled }] }
+
+    const $ = (id) => document.getElementById(id);
+
+    // ---- Parser simples de .asc do LTspice -> SVG ----
+    function parseAndRenderAsc(text) {
+      const wires = [];
+      const flags = [];
+      const symbols = [];
+      const texts = [];
+      let lastSym = null;
+
+      for (const rawLine of text.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line) continue;
+
+        if (line.startsWith("WIRE ")) {
+          const parts = line.split(/\s+/);
+          if (parts.length >= 5) {
+            wires.push({
+              x1: Number(parts[1]),
+              y1: Number(parts[2]),
+              x2: Number(parts[3]),
+              y2: Number(parts[4]),
+            });
+          }
+        } else if (line.startsWith("FLAG ")) {
+          const parts = line.split(/\s+/);
+          if (parts.length >= 4) {
+            flags.push({
+              x: Number(parts[1]),
+              y: Number(parts[2]),
+              name: parts.slice(3).join(" "),
+            });
+          }
+        } else if (line.startsWith("SYMBOL ")) {
+          const parts = line.split(/\s+/);
+          if (parts.length >= 4) {
+            lastSym = {
+              kind: parts[1].split(/[\\/]/).pop(),
+              x: Number(parts[2]),
+              y: Number(parts[3]),
+              rot: parts[4] || "R0",
+              inst: "",
+              value: "",
+            };
+            symbols.push(lastSym);
+          }
+        } else if (line.startsWith("SYMATTR ") && lastSym) {
+          const m = /^SYMATTR\s+(\S+)\s+(.*)$/.exec(line);
+          if (m) {
+            if (m[1] === "InstName") lastSym.inst = m[2].trim();
+            if (m[1] === "Value") lastSym.value = m[2].trim();
+          }
+        } else if (line.startsWith("TEXT ")) {
+          const m = /^TEXT\s+(-?\d+)\s+(-?\d+)\s+\S+\s+\d+\s+(.*)$/.exec(line);
+          if (m) {
+            texts.push({ x: Number(m[1]), y: Number(m[2]), text: m[3] });
+          }
+        }
+      }
+
+      // Compute bounds
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      const expand = (x, y) => {
+        if (Number.isNaN(x) || Number.isNaN(y)) return;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      };
+      wires.forEach((w) => { expand(w.x1, w.y1); expand(w.x2, w.y2); });
+      flags.forEach((f) => expand(f.x, f.y));
+      symbols.forEach((s) => { expand(s.x - 40, s.y - 40); expand(s.x + 80, s.y + 60); });
+      texts.forEach((t) => expand(t.x, t.y));
+
+      if (!isFinite(minX)) {
+        minX = 0; minY = 0; maxX = 800; maxY = 500;
+      }
+
+      const pad = 90;
+      baseBox = {
+        minX: minX - pad,
+        minY: minY - pad,
+        width: Math.max(400, maxX - minX + pad * 2),
+        height: Math.max(280, maxY - minY + pad * 2),
+      };
+
+      const svg = $("ascSvg");
+      const NS = "http://www.w3.org/2000/svg";
+      svg.innerHTML = "";
+      svg.setAttribute("viewBox", `${baseBox.minX} ${baseBox.minY} ${baseBox.width} ${baseBox.height}`);
+
+      const mk = (tag, attrs) => {
+        const el = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+        return el;
+      };
+
+      // Wires
+      for (const w of wires) {
+        svg.appendChild(mk("line", {
+          x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2,
+          stroke: "#38bdf8", "stroke-width": 2.4, "stroke-linecap": "round",
+        }));
+      }
+
+      // Symbols
+      for (const s of symbols) {
+        const g = mk("g", {});
+        const boxW = Math.max(66, Math.min(120, s.kind.length * 8 + 26));
+        const isGround = s.kind.toLowerCase() === "gnd";
+        if (isGround) {
+          g.appendChild(mk("line", { x1: s.x - 10, y1: s.y, x2: s.x + 10, y2: s.y, stroke: "#94a3b8", "stroke-width": 2.5 }));
+        } else {
+          g.appendChild(mk("rect", {
+            x: s.x - boxW / 2 + 12,
+            y: s.y - 18,
+            width: boxW,
+            height: 44,
+            rx: 6,
+            fill: "#111c33",
+            stroke: "#14b8a6",
+            "stroke-width": 2,
+          }));
+          const title = mk("text", {
+            x: s.x + 12, y: s.y - 2,
+            fill: "#f8fafc",
+            "font-size": 12,
+            "font-weight": 700,
+            "text-anchor": "middle",
+            "font-family": "ui-monospace, monospace",
+          });
+          title.textContent = s.inst || s.kind;
+          g.appendChild(title);
+
+          const sub = mk("text", {
+            x: s.x + 12, y: s.y + 15,
+            fill: "#7dd3fc",
+            "font-size": 10.5,
+            "text-anchor": "middle",
+            "font-family": "ui-monospace, monospace",
+          });
+          sub.textContent = (s.value || s.kind).slice(0, 18);
+          g.appendChild(sub);
+        }
+        svg.appendChild(g);
+      }
+
+      // Flags / Net labels
+      for (const f of flags) {
+        const isGnd = f.name === "0" || f.name.toUpperCase().includes("GND");
+        svg.appendChild(mk("circle", {
+          cx: f.x, cy: f.y, r: 4,
+          fill: isGnd ? "#94a3b8" : "#f59e0b",
+        }));
+        const lbl = mk("text", {
+          x: f.x + 7, y: f.y - 5,
+          fill: isGnd ? "#cbd5e1" : "#fcd34d",
+          "font-size": 12,
+          "font-weight": 700,
+          "font-family": "ui-monospace, monospace",
+        });
+        lbl.textContent = isGnd && f.name === "0" ? "GND (0)" : f.name;
+        svg.appendChild(lbl);
+      }
+
+      // Comments (only short lines, skip giant !.meas directives to keep diagram readable)
+      for (const t of texts) {
+        if (t.text.startsWith("!")) continue;
+        const clean = t.text.replace(/^;/, "").replace(/\\n/g, " ");
+        const lbl = mk("text", {
+          x: t.x, y: t.y,
+          fill: "#94a3b8",
+          "font-size": 12.5,
+          "font-family": "system-ui, sans-serif",
+        });
+        lbl.textContent = clean.slice(0, 120);
+        svg.appendChild(lbl);
+      }
+
+      $("ascStats").textContent = ` — ${symbols.length} componente(s) • ${wires.length} fio(s) • ${flags.length} rótulo(s)`;
+      applyZoom(1);
+    }
+
+    function applyZoom(z) {
+      currentZoom = Math.max(0.4, Math.min(3.5, z));
+      const stage = $("svgStage");
+      const svg = $("ascSvg");
+      const fitWidth = Math.max(360, stage.clientWidth - 16);
+      svg.style.width = `${Math.round(fitWidth * currentZoom)}px`;
+      svg.style.height = "auto";
+      $("zoomLabel").textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    // ---- Renderizador de ondas no Canvas ----
+    function drawWaveforms() {
+      const canvas = $("spiceCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#060a13";
+      ctx.fillRect(0, 0, W, H);
+
+      if (!lastSimData || !lastSimData.time.length) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "14px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Execute a simulação ngspice-wasm acima para plotar os sinais reais aqui.", W / 2, H / 2);
+        return;
+      }
+
+      const activeSeries = lastSimData.series.filter((s) => s.enabled);
+      if (!activeSeries.length) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "14px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Ative pelo menos um sinal nos botões acima.", W / 2, H / 2);
+        return;
+      }
+
+      const padL = 60, padR = 20, padT = 18, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const tArr = lastSimData.time;
+      const tMin = tArr[0];
+      const tMax = tArr[tArr.length - 1] || 1;
+
+      let yMin = Infinity, yMax = -Infinity;
+      for (const s of activeSeries) {
+        for (const v of s.values) {
+          if (typeof v === "number" && isFinite(v)) {
+            if (v < yMin) yMin = v;
+            if (v > yMax) yMax = v;
+          }
+        }
+      }
+      if (!isFinite(yMin) || yMin === yMax) { yMin = -0.5; yMax = 3.5; }
+      const margin = (yMax - yMin) * 0.08;
+      yMin -= margin;
+      yMax += margin;
+
+      // Grid
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+      ctx.lineWidth = 1;
+      ctx.font = "11px ui-monospace, monospace";
+      ctx.fillStyle = "#94a3b8";
+
+      for (let i = 0; i <= 5; i++) {
+        const y = padT + (plotH * i) / 5;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        const val = yMax - ((yMax - yMin) * i) / 5;
+        ctx.textAlign = "right";
+        ctx.fillText(val.toFixed(2), padL - 8, y + 4);
+      }
+
+      const timeUnit = tMax < 1e-3 ? { scale: 1e6, name: "µs" } : { scale: 1e3, name: "ms" };
+      for (let i = 0; i <= 8; i++) {
+        const x = padL + (plotW * i) / 8;
+        ctx.beginPath();
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, H - padB);
+        ctx.stroke();
+        const tv = (tMin + ((tMax - tMin) * i) / 8) * timeUnit.scale;
+        ctx.textAlign = "center";
+        ctx.fillText(`${tv.toFixed(1)}${timeUnit.name}`, x, H - 12);
+      }
+
+      // Traces
+      for (const s of activeSeries) {
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const step = Math.max(1, Math.floor(tArr.length / 1600));
+        let started = false;
+        for (let i = 0; i < tArr.length; i += step) {
+          const val = s.values[i];
+          if (typeof val !== "number" || !isFinite(val)) continue;
+          const x = padL + ((tArr[i] - tMin) / (tMax - tMin)) * plotW;
+          const y = padT + ((yMax - val) / (yMax - yMin)) * plotH;
+          if (!started) { ctx.moveTo(x, y); started = true; }
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function renderSignalToggles() {
+      const box = $("signalToggles");
+      box.innerHTML = "";
+      if (!lastSimData) return;
+      for (const s of lastSimData.series) {
+        const btn = document.createElement("button");
+        btn.className = "sig-pill";
+        btn.style.opacity = s.enabled ? "1" : "0.4";
+        btn.innerHTML = `<span class="sig-dot" style="background:${s.color}"></span><span></span>`;
+        btn.lastChild.textContent = s.name;
+        btn.addEventListener("click", () => {
+          s.enabled = !s.enabled;
+          renderSignalToggles();
+          drawWaveforms();
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    function extractVectors(result) {
+      // Suporta diferentes formatos de retorno da eecircuit-engine
+      const names = result?.variableNames || [];
+      const data = result?.data;
+      if (!data) return null;
+
+      let vecs = [];
+      if (Array.isArray(data)) {
+        vecs = data.map((d, idx) => ({
+          name: (d.name || names[idx] || `s${idx}`).toLowerCase(),
+          values: Array.from(d.values || d),
+        }));
+      } else if (Array.isArray(data.values) && names.length && result.numPoints) {
+        const nVars = names.length;
+        const nPts = result.numPoints;
+        vecs = names.map((nm, vIdx) => {
+          const arr = [];
+          for (let p = 0; p < nPts; p++) {
+            const raw = data.values[p * nVars + vIdx];
+            arr.push(typeof raw === "number" ? raw : Number(raw?.real ?? raw));
+          }
+          return { name: String(nm).toLowerCase(), values: arr };
+        });
+      }
+      return vecs.length ? vecs : null;
+    }
+
+    async function runNgspice() {
+      const btn = $("runSpiceBtn");
+      const status = $("spiceStatus");
+      btn.disabled = true;
+      status.className = "spice-status";
+      status.textContent = "Carregando motor ngspice-wasm (eecircuit-engine)…";
+
+      try {
+        if (!simEngine) {
+          const mod = await import("https://cdn.jsdelivr.net/npm/eecircuit-engine/+esm");
+          simEngine = new mod.Simulation();
+          await simEngine.start();
+        }
+        status.textContent = "Executando análise transiente SPICE no navegador…";
+        simEngine.setNetList($("ngNetlistInput").value);
+        const result = await simEngine.runSim();
+        const vecs = extractVectors(result);
+        if (!vecs || vecs.length < 2) {
+          const errInfo = typeof simEngine.getError === "function" ? simEngine.getError() : "";
+          throw new Error(errInfo || "A simulação não retornou vetores de forma de onda.");
+        }
+
+        const timeVec = vecs.find((v) => v.name === "time") || vecs[0];
+        const cfg = TASKS[currentTask];
+        const series = vecs
+          .filter((v) => v !== timeVec)
+          .map((v, idx) => ({
+            name: v.name,
+            values: v.values,
+            color: PALETTE[idx % PALETTE.length],
+            enabled: cfg.defaultSignals.includes(v.name) || idx < 4,
+          }));
+
+        lastSimData = { time: timeVec.values, series };
+        renderSignalToggles();
+        drawWaveforms();
+        status.className = "spice-status ok";
+        status.textContent = `Simulação concluída! ${timeVec.values.length} pontos • ${series.length} sinal(is) disponível(is).`;
+      } catch (err) {
+        status.className = "spice-status err";
+        status.innerHTML =
+          `Não foi possível executar o motor ngspice-wasm online (${err?.message || err}). ` +
+          `Você ainda pode usar o <strong>▶ Simulador Interativo</strong> ou baixar o <strong>⬇ Pacote LTspice (.zip)</strong>.`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadOfficialFile(fileObj) {
+      $("downloadCirBtn").href = fileObj.path;
+      $("downloadCirBtn").download = fileObj.label;
+      $("cirViewer").textContent = "Carregando…";
+      try {
+        const res = await fetch(fileObj.path);
+        $("cirViewer").textContent = await res.text();
+      } catch {
+        $("cirViewer").textContent =
+          "Não foi possível carregar via fetch local. Abra pelo link do GitHub Pages ou baixe o arquivo acima.";
+      }
+    }
+
+    async function loadTask(num) {
+      if (!TASKS[num]) num = "01";
+      currentTask = num;
+      const t = TASKS[num];
+      lastSimData = null;
+      renderSignalToggles();
+      drawWaveforms();
+
+      // Update URL cleanly without reload
+      const url = new URL(location.href);
+      url.searchParams.set("task", num);
+      history.replaceState(null, "", url.toString());
+
+      document.querySelectorAll("[data-task-btn]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.taskBtn === num);
+      });
+
+      $("taskTitle").textContent = t.title;
+      $("taskSubtitle").textContent = t.subtitle;
+      $("openSimBtn").href = t.sim;
+      $("openGabBtn").href = t.gab;
+      $("downloadZipBtn").href = t.zip;
+      $("downloadAscBtn").href = t.asc;
+      $("ascFileLabel").textContent = `Task${num}.asc`;
+      $("ngFileLabel").textContent = `Task${num}_ngspice.cir`;
+
+      // Official files buttons
+      const fileBtns = $("cirFileButtons");
+      fileBtns.innerHTML = "";
+      t.officialFiles.forEach((f, idx) => {
+        const b = document.createElement("button");
+        b.className = "btn" + (idx === 0 ? " btn-task active" : "");
+        b.textContent = f.label;
+        b.addEventListener("click", () => {
+          fileBtns.querySelectorAll("button").forEach((x) => x.classList.remove("btn-task", "active"));
+          b.classList.add("btn-task", "active");
+          loadOfficialFile(f);
+        });
+        fileBtns.appendChild(b);
+      });
+      loadOfficialFile(t.officialFiles[0]);
+
+      // Load ASC
+      try {
+        const ascRes = await fetch(t.asc);
+        parseAndRenderAsc(await ascRes.text());
+      } catch {
+        $("ascStats").textContent = " — Abra pelo GitHub Pages ou baixe o .asc para visualizar.";
+      }
+
+      // Load adapted ngspice netlist
+      try {
+        const ngRes = await fetch(t.ngCir);
+        $("ngNetlistInput").value = await ngRes.text();
+      } catch {
+        $("ngNetlistInput").value = "* Abra pelo GitHub Pages para carregar automaticamente o netlist adaptado.";
+      }
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${target}`));
+        if (target === "asc") applyZoom(currentZoom);
+        if (target === "ngspice") drawWaveforms();
+      });
+    });
+
+    document.querySelectorAll("[data-task-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => loadTask(btn.dataset.taskBtn));
+    });
+
+    $("zoomInBtn").addEventListener("click", () => applyZoom(currentZoom + 0.25));
+    $("zoomOutBtn").addEventListener("click", () => applyZoom(currentZoom - 0.25));
+    $("zoomFitBtn").addEventListener("click", () => applyZoom(1));
+    $("copyCirBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("cirViewer").textContent);
+        $("copyCirBtn").textContent = "Copiado ✓";
+        setTimeout(() => ($("copyCirBtn").textContent = "Copiar conteúdo"), 1600);
+      } catch {}
+    });
+    $("reloadNgBtn").addEventListener("click", async () => {
+      const res = await fetch(TASKS[currentTask].ngCir);
+      $("ngNetlistInput").value = await res.text();
+    });
+    $("runSpiceBtn").addEventListener("click", runNgspice);
+
+    // Sincronizar módulo de cor com o portal
+    const THEME_KEY = "epami_tp16_theme";
+    const THEME_ORDER = ["dark", "light", "contrast"];
+    let curTheme = "dark";
+    try { curTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch {}
+    function applyTheme(t) {
+      curTheme = THEME_ORDER.includes(t) ? t : "dark";
+      document.documentElement.classList.remove("theme-light", "theme-contrast");
+      if (curTheme === "light") document.documentElement.classList.add("theme-light");
+      if (curTheme === "contrast") document.documentElement.classList.add("theme-contrast");
+      $("themeCycleBtn").textContent =
+        curTheme === "light" ? "☀️ Claro" : curTheme === "contrast" ? "◑ Contraste" : "🌙 Escuro";
+      try { localStorage.setItem(THEME_KEY, curTheme); } catch {}
+    }
+    applyTheme(curTheme);
+    $("themeCycleBtn").addEventListener("click", () => {
+      applyTheme(THEME_ORDER[(THEME_ORDER.indexOf(curTheme) + 1) % THEME_ORDER.length]);
+    });
+
+    // Init from query param
+    const params = new URLSearchParams(location.search);
+    loadTask(params.get("task") || "01");
+  </script>
+</body>
+</html>

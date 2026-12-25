@@ -1,0 +1,55 @@
+# ==============================================================================
+# SCRIPT DE ATUALIZACAO COMPLETA DE BIBLIOTECAS NO FUSION 360 PCB / EAGLE
+# Atualiza os componentes na placa/esquematico com as novas bibliotecas (.lbr)
+# Inclui ESP32 e Display OLED 0.96" com Barra Dupla SMD e pads +10% no comprimento
+# ==============================================================================
+
+# 1. Ativa o uso de todas as bibliotecas locais
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/74HC259D.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/74HC4051D.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/ULN2803.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/TLP280.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/B0505S-1W.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/BAW56.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/BORNE_KRE.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/BORNE_KRE_8V.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/BORNE_KRE_16V.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/CAP_SMD_100nF_0805.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/CAP_SMD_100uF_35V_8x10.5.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/ESP32_DEVKIT_V1.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/HD06-T.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/LM1117MP-3.3.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/OLED_0.96_SSD1306_I2C.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/PTC_1206_200mA_24V.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/SLF7032T-330MR75-2PF.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/SLF12575T-330M3R2-PF.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/SS34.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/SS34_SMA.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/JUMPER_0R_1206.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/JUMPER_CORRENTE_4P_SMD.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/LED_SMD_0805.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/LED_SMD_1206_AMARELO.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/LED_SMD_1206_VERDE.lbr';
+USE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/Tubescreamer.lbr';
+
+# 2. Executa a atualizacao (UPDATE) dos componentes inseridos no projeto
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/ESP32_DEVKIT_V1.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/OLED_0.96_SSD1306_I2C.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/BORNE_KRE.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/74HC259D.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/74HC4051D.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/ULN2803.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/TLP280.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/BORNE_KRE_8V.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/BORNE_KRE_16V.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/JUMPER_0R_1206.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/JUMPER_CORRENTE_4P_SMD.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/Tubescreamer.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/LED_SMD_0805.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/LED_SMD_1206_AMARELO.lbr';
+UPDATE 'C:/Users/epahk/Documents/Antigravity IA/LIB - FUSION 360 PCB/LED_SMD_1206_VERDE.lbr';
+UPDATE;
+
+# 3. Recalcula a conexao e ajusta a tela
+RATSNEST;
+WINDOW FIT;

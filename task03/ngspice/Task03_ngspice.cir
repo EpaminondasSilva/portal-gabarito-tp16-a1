@@ -1,0 +1,53 @@
+* ============================================================================
+* Versao ADAPTADA para ngspice-wasm (SPICE Online no navegador)
+* O arquivo OFICIAL do gabarito permanece INTACTO em: ../ltspice/Task03.cir
+* Task 03 - Modulador PWM Astavel com CI 555 CMOS a 3.3V (alpha = 0.60)
+* ============================================================================
+
+.param VCC_DIG = 3.3
+.param R1_VAL  = 1k
+.param RPOT    = 10k
+.param ALPHA   = 0.60
+
+V_CC VCC_DIG 0 3.3
+
+* Rede externa exata do gabarito: R1 = 1k, D1/D2 = 1N4148, Rpot = 10k (alpha=0.60)
+R1 VCC_DIG DISCH 1k
+D1 DISCH N_CHG D1N4148
+D2 N_DSC DISCH D1N4148
+Rpot_A N_CHG V_CAP 6k
+Rpot_B V_CAP N_DSC 4k
+C1 V_CAP 0 100n IC=1.1
+Cctrl CONT 0 10n
+
+.model D1N4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
+
+* Macromodelo comportamental aberto do 555 CMOS (limiares 1/3 e 2/3 de VCC)
+* Pinos: 1=GND 2=TRIG 3=OUT 4=RST 5=CONT 6=THRS 7=DISCH 8=VCC
+.subckt CMOS555_NG GND TRIG OUT RST CONT THRS DISCH VCC
+* Comparadores: S=1 quando TRIG < V(CONT)/2; R=1 quando THRS > V(CONT)
+B_SET S 0 V = 0.5*(1 + tanh(50*(0.5*V(CONT) - V(TRIG))))
+B_RST R 0 V = 0.5*(1 + tanh(50*(V(THRS) - V(CONT))))
+* Divisor interno 3x 100k para definir CONT = 2/3 VCC
+R_DIV1 VCC CONT 100k
+R_DIV2 CONT N_MID 100k
+R_DIV3 N_MID GND 100k
+* Biestavel SR analogico com memoria em C_Q
+B_QDRV Q_NODE 0 I = (V(S)*(1-V(Q_NODE)) - V(R)*V(Q_NODE))*1m
+C_Q Q_NODE 0 100p IC=1
+R_Q Q_NODE 0 10Meg
+* Saida rail-to-rail 0..VCC e transistor de descarga no pino 7
+B_OUT OUT GND V = V(VCC) * 0.5*(1 + tanh(20*(V(Q_NODE)-0.5)))
+R_OUT OUT GND 100k
+B_DIS DISCH GND I = V(DISCH) * 0.1 * (0.5*(1 - tanh(20*(V(Q_NODE)-0.5))))
+.ends CMOS555_NG
+
+X_555 0 V_CAP PWM_OUT VCC_DIG CONT V_CAP DISCH VCC_DIG CMOS555_NG
+
+* Limiares de referencia CMOS (2.20V e 1.10V)
+B_VTH V_THRES 0 V = 2.20
+B_VTL V_TRIG  0 V = 1.10
+
+.tran 2u 5m uic
+.save v(pwm_out) v(v_cap) v(disch) v(v_thres) v(v_trig)
+.end

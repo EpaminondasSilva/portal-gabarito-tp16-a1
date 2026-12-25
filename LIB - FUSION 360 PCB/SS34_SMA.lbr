@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE eagle SYSTEM "eagle.dtd">
+<eagle version="9.6.2">
+<drawing>
+<settings>
+<setting alwaysvectorfont="no"/>
+<setting verticaltext="up"/>
+</settings>
+<grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.01" altunitdist="inch" altunit="inch"/>
+<layers>
+<layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="2" name="Route2" color="16" fill="1" visible="no" active="no"/>
+<layer number="15" name="Route15" color="23" fill="1" visible="no" active="no"/>
+<layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="17" name="Pads" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="18" name="Vias" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="19" name="Unrouted" color="6" fill="1" visible="yes" active="yes"/>
+<layer number="20" name="Dimension" color="24" fill="1" visible="yes" active="yes"/>
+<layer number="21" name="tPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="22" name="bPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="23" name="tOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="24" name="bOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="25" name="tNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="26" name="bNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="27" name="tValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="28" name="bValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="29" name="tStop" color="7" fill="3" visible="no" active="yes"/>
+<layer number="30" name="bStop" color="7" fill="6" visible="no" active="yes"/>
+<layer number="31" name="tCream" color="7" fill="4" visible="no" active="yes"/>
+<layer number="32" name="bCream" color="7" fill="5" visible="no" active="yes"/>
+<layer number="39" name="tKeepout" color="4" fill="11" visible="yes" active="yes"/>
+<layer number="40" name="bKeepout" color="1" fill="11" visible="yes" active="yes"/>
+<layer number="41" name="tRestrict" color="4" fill="10" visible="yes" active="yes"/>
+<layer number="42" name="bRestrict" color="1" fill="10" visible="yes" active="yes"/>
+<layer number="43" name="vRestrict" color="2" fill="10" visible="yes" active="yes"/>
+<layer number="44" name="Drills" color="7" fill="1" visible="no" active="yes"/>
+<layer number="45" name="Holes" color="7" fill="1" visible="no" active="yes"/>
+<layer number="46" name="Milling" color="3" fill="1" visible="no" active="yes"/>
+<layer number="47" name="Measures" color="7" fill="1" visible="no" active="yes"/>
+<layer number="48" name="Document" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="49" name="Reference" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="51" name="tDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="52" name="bDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="88" name="SimResults" color="9" fill="1" visible="yes" active="yes"/>
+<layer number="89" name="SimProbes" color="9" fill="1" visible="yes" active="yes"/>
+<layer number="90" name="Modules" color="5" fill="1" visible="yes" active="yes"/>
+<layer number="91" name="Nets" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="92" name="Busses" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="93" name="Pins" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="94" name="Symbols" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="95" name="Names" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="96" name="Values" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="97" name="Info" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="98" name="Guide" color="6" fill="1" visible="yes" active="yes"/>
+</layers>
+<library>
+<description>&lt;b&gt;SS34 - Schottky Barrier Rectifier Diode (3.0A, 40V, SMA / DO-214AC +30% Pads)&lt;/b&gt;&lt;br&gt;
+Surface Mount Schottky Rectifier — IF(AV): 3.0A, VRRM: 40V, VF: 0.50V&lt;br&gt;
+Encapsulamento SMA (DO-214AC: 4.30 x 2.60 x 2.15 mm) com Pads SMD estendidos +30% para fora (2.08 x 1.80 mm).</description>
+<packages>
+<package name="SMA_DO214AC_SS34">
+<description>&lt;b&gt;SMA (DO-214AC) - Componente Compacto + Ilhas de Cobre Estendidas +30% para Fora&lt;/b&gt;&lt;br&gt;
+Corpo: 4.30 x 2.60 x 2.15 mm | Span Terminais: 5.10 mm | Pads Estendidos +30% (dx = 2.08 x 1.80 mm, Centro X = +-2.14 mm)</description>
+<!-- SMD Copper Islands Extended +30% Outward: 1 = Cathode (K), 2 = Anode (A) -->
+<!-- Borda interna fixa em +-1.10 mm (vao central livre de 2.20 mm), borda externa em +-3.18 mm -->
+<smd name="1" x="-2.14" y="0" dx="2.08" dy="1.80" layer="1"/>
+<smd name="2" x="2.14"  y="0" dx="2.08" dy="1.80" layer="1"/>
+
+<!-- Top Silkscreen (tPlace - Layer 21): Contorno do corpo SMA sem invadir os pads -->
+<wire x1="-2.15" y1="1.35"  x2="2.15"  y2="1.35"  width="0.15" layer="21"/>
+<wire x1="2.15"  y1="1.35"  x2="2.15"  y2="1.10"  width="0.15" layer="21"/>
+<wire x1="2.15"  y1="-1.10" x2="2.15"  y2="-1.35" width="0.15" layer="21"/>
+<wire x1="2.15"  y1="-1.35" x2="-2.15" y2="-1.35" width="0.15" layer="21"/>
+<wire x1="-2.15" y1="-1.35" x2="-2.15" y2="-1.10" width="0.15" layer="21"/>
+<wire x1="-2.15" y1="1.10"  x2="-2.15" y2="1.35"  width="0.15" layer="21"/>
+
+<!-- Faixa de Catodo (Pino 1 - Esquerda) fora dos pads e Ponto Indicador -->
+<rectangle x1="-1.05" y1="-1.35" x2="-0.65" y2="1.35" layer="21"/>
+<circle x="-3.55" y="0" radius="0.22" width="0.20" layer="21"/>
+
+<!-- Numeros dos Terminais na Serigrafia (1 = Catodo, 2 = Anodo) -->
+<text x="-2.14" y="1.45" size="0.70" layer="21" rot="R0" align="bottom-center">1</text>
+<text x="2.14"  y="1.45" size="0.70" layer="21" rot="R0" align="bottom-center">2</text>
+
+<!-- Camada de Documentacao (tDocu - Layer 51): Corpo real 4.30 x 2.60 mm e Terminais J-Lead 5.10 mm -->
+<wire x1="-2.15" y1="1.30"  x2="2.15"  y2="1.30"  width="0.10" layer="51"/>
+<wire x1="2.15"  y1="1.30"  x2="2.15"  y2="-1.30" width="0.10" layer="51"/>
+<wire x1="2.15"  y1="-1.30" x2="-2.15" y2="-1.30" width="0.10" layer="51"/>
+<wire x1="-2.15" y1="-1.30" x2="-2.15" y2="1.30"  width="0.10" layer="51"/>
+<rectangle x1="-2.55" y1="-0.725" x2="-2.15" y2="0.725" layer="51"/>
+<rectangle x1="2.15"  y1="-0.725" x2="2.55"  y2="0.725" layer="51"/>
+
+<!-- Courtyard (tKeepout - Layer 39) -->
+<wire x1="-3.45" y1="1.65"  x2="3.45"  y2="1.65"  width="0.05" layer="39"/>
+<wire x1="3.45"  y1="1.65"  x2="3.45"  y2="-1.65" width="0.05" layer="39"/>
+<wire x1="3.45"  y1="-1.65" x2="-3.45" y2="-1.65" width="0.05" layer="39"/>
+<wire x1="-3.45" y1="-1.65" x2="-3.45" y2="1.65"  width="0.05" layer="39"/>
+
+<!-- Labels -->
+<text x="-3.20" y="2.30"  size="1.016" layer="25" rot="R0">&gt;NAME</text>
+<text x="-3.20" y="-2.90" size="1.016" layer="27" rot="R0">&gt;VALUE</text>
+</package>
+</packages>
+
+<symbols>
+<symbol name="SCHOTTKY_SS34">
+<description>Schottky Barrier Rectifier Diode Symbol (Pin 1 = K, Pin 2 = A)</description>
+<polygon width="0.254" layer="94">
+<vertex x="-1.27" y="1.524"/>
+<vertex x="-1.27" y="-1.524"/>
+<vertex x="1.27" y="0"/>
+</polygon>
+
+<wire x1="-2.54" y1="0" x2="2.54" y2="0" width="0.2032" layer="94"/>
+
+<wire x1="1.27" y1="-1.524" x2="1.27" y2="1.524" width="0.254" layer="94"/>
+<wire x1="1.27" y1="1.524" x2="0.762" y2="1.524" width="0.254" layer="94"/>
+<wire x1="0.762" y1="1.524" x2="0.762" y2="1.143" width="0.254" layer="94"/>
+<wire x1="1.27" y1="-1.524" x2="1.778" y2="-1.524" width="0.254" layer="94"/>
+<wire x1="1.778" y1="-1.524" x2="1.778" y2="-1.143" width="0.254" layer="94"/>
+
+<text x="-3.81" y="0.508" size="1.524" layer="94" rot="R0" align="bottom-center">2</text>
+<text x="3.81" y="0.508" size="1.524" layer="94" rot="R0" align="bottom-center">1</text>
+<text x="-2.032" y="-2.286" size="1.016" layer="94" rot="R0" align="center">A</text>
+<text x="2.032" y="-2.286" size="1.016" layer="94" rot="R0" align="center">K</text>
+
+<pin name="A" x="-5.08" y="0" visible="off" length="short" direction="pas" rot="R0"/>
+<pin name="K" x="5.08" y="0" visible="off" length="short" direction="pas" rot="R180"/>
+
+<text x="-2.54" y="2.286" size="1.778" layer="95" rot="R0">&gt;NAME</text>
+<text x="-2.54" y="-4.318" size="1.778" layer="96" rot="R0">&gt;VALUE</text>
+</symbol>
+</symbols>
+
+<devicesets>
+<deviceset name="SS34" prefix="D" uservalue="yes">
+<description>&lt;b&gt;SS34 - Diodo Schottky SMD 3A 40V (SMA / DO-214AC com Pads +30%)&lt;/b&gt;&lt;br&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Package:&lt;/b&gt; SMA (DO-214AC: 4.30 x 2.60 x 2.15 mm)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pads SMD (+30%):&lt;/b&gt; 2.08 x 1.80 mm (Estendidos +30% para fora, Centro X = +-2.14 mm)&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Average Forward Current (IF):&lt;/b&gt; 3.0 A&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Peak Reverse Voltage (VRRM):&lt;/b&gt; 40 V&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pinout:&lt;/b&gt; Pin 1 = Cathode (K - Faixa), Pin 2 = Anode (A)&lt;/li&gt;
+&lt;/ul&gt;</description>
+<gates>
+<gate name="G$1" symbol="SCHOTTKY_SS34" x="0" y="0"/>
+</gates>
+<devices>
+<device name="" package="SMA_DO214AC_SS34">
+<connects>
+<connect gate="G$1" pin="A" pad="2"/>
+<connect gate="G$1" pin="K" pad="1"/>
+</connects>
+<technologies>
+<technology name="">
+<attribute name="IF" value="3.0A" constant="no"/>
+<attribute name="MANUFACTURER" value="Vishay / ON Semiconductor" constant="no"/>
+<attribute name="MPN" value="SS34-SMA" constant="no"/>
+<attribute name="PACKAGE" value="SMA (DO-214AC +30%)" constant="no"/>
+<attribute name="VF" value="0.50V" constant="no"/>
+<attribute name="VRRM" value="40V" constant="no"/>
+</technology>
+</technologies>
+</device>
+</devices>
+</deviceset>
+</devicesets>
+</library>
+</drawing>
+</eagle>

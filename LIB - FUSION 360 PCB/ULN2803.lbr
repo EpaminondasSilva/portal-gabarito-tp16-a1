@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE eagle SYSTEM "eagle.dtd">
+<eagle version="9.6.2">
+<drawing>
+<settings>
+<setting alwaysvectorfont="no"/>
+<setting verticaltext="up"/>
+</settings>
+<grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.01" altunitdist="inch" altunit="inch"/>
+<layers>
+<layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="2" name="Route2" color="16" fill="1" visible="no" active="no"/>
+<layer number="15" name="Route15" color="23" fill="1" visible="no" active="no"/>
+<layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="17" name="Pads" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="18" name="Vias" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="19" name="Unrouted" color="6" fill="1" visible="yes" active="yes"/>
+<layer number="20" name="Dimension" color="24" fill="1" visible="yes" active="yes"/>
+<layer number="21" name="tPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="22" name="bPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="23" name="tOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="24" name="bOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="25" name="tNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="26" name="bNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="27" name="tValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="28" name="bValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="29" name="tStop" color="7" fill="3" visible="no" active="yes"/>
+<layer number="30" name="bStop" color="7" fill="6" visible="no" active="yes"/>
+<layer number="31" name="tCream" color="7" fill="4" visible="no" active="yes"/>
+<layer number="32" name="bCream" color="7" fill="5" visible="no" active="yes"/>
+<layer number="39" name="tKeepout" color="4" fill="11" visible="yes" active="yes"/>
+<layer number="40" name="bKeepout" color="1" fill="11" visible="yes" active="yes"/>
+<layer number="41" name="tRestrict" color="4" fill="10" visible="yes" active="yes"/>
+<layer number="42" name="bRestrict" color="1" fill="10" visible="yes" active="yes"/>
+<layer number="43" name="vRestrict" color="2" fill="10" visible="yes" active="yes"/>
+<layer number="44" name="Drills" color="7" fill="1" visible="no" active="yes"/>
+<layer number="45" name="Holes" color="7" fill="1" visible="no" active="yes"/>
+<layer number="46" name="Milling" color="3" fill="1" visible="no" active="yes"/>
+<layer number="47" name="Measures" color="7" fill="1" visible="no" active="yes"/>
+<layer number="48" name="Document" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="49" name="Reference" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="51" name="tDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="52" name="bDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="88" name="SimResults" color="9" fill="1" visible="yes" active="yes"/>
+<layer number="89" name="SimProbes" color="9" fill="1" visible="yes" active="yes"/>
+<layer number="90" name="Modules" color="5" fill="1" visible="yes" active="yes"/>
+<layer number="91" name="Nets" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="92" name="Busses" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="93" name="Pins" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="94" name="Symbols" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="95" name="Names" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="96" name="Values" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="97" name="Info" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="98" name="Guide" color="6" fill="1" visible="yes" active="yes"/>
+</layers>
+<library>
+<description>&lt;b&gt;ULN2803A - Texas Instruments / STMicroelectronics / Toshiba&lt;/b&gt;&lt;br&gt;
+8-Channel NPN Darlington Transistor Array (SOIC-18 / SO18 300 mil SMD)&lt;br&gt;
+Footprint compatível com padrão JEDEC MS-013 / IPC-7351, construído exatamente no padrão da biblioteca 74HC259D.&lt;br&gt;
+Desenvolvido para Autodesk Fusion 360 Electronics / Autodesk EAGLE.</description>
+<packages>
+<package name="SO18_300MIL">
+<description>&lt;b&gt;SOIC-18 (300 mil / Wide Body)&lt;/b&gt;&lt;br&gt;
+Dimensões do corpo: 11.55 x 7.50 mm | Pitch: 1.27 mm | Span total: 10.30 mm&lt;br&gt;
+Padrão JEDEC MS-013-AB (Mesmo estilo de pads e serigrafia do 74HC259D)</description>
+<!-- SMD Pads (Row Pitch: 9.55 mm, Pad size: 1.60 x 0.60 mm) -->
+<!-- Pinos 1 a 9 (Lado Esquerdo, de cima para baixo) -->
+<smd name="1" x="-4.775" y="5.08" dx="1.6" dy="0.6" layer="1"/>
+<smd name="2" x="-4.775" y="3.81" dx="1.6" dy="0.6" layer="1"/>
+<smd name="3" x="-4.775" y="2.54" dx="1.6" dy="0.6" layer="1"/>
+<smd name="4" x="-4.775" y="1.27" dx="1.6" dy="0.6" layer="1"/>
+<smd name="5" x="-4.775" y="0" dx="1.6" dy="0.6" layer="1"/>
+<smd name="6" x="-4.775" y="-1.27" dx="1.6" dy="0.6" layer="1"/>
+<smd name="7" x="-4.775" y="-2.54" dx="1.6" dy="0.6" layer="1"/>
+<smd name="8" x="-4.775" y="-3.81" dx="1.6" dy="0.6" layer="1"/>
+<smd name="9" x="-4.775" y="-5.08" dx="1.6" dy="0.6" layer="1"/>
+
+<!-- Pinos 10 a 18 (Lado Direito, de baixo para cima) -->
+<smd name="10" x="4.775" y="-5.08" dx="1.6" dy="0.6" layer="1"/>
+<smd name="11" x="4.775" y="-3.81" dx="1.6" dy="0.6" layer="1"/>
+<smd name="12" x="4.775" y="-2.54" dx="1.6" dy="0.6" layer="1"/>
+<smd name="13" x="4.775" y="-1.27" dx="1.6" dy="0.6" layer="1"/>
+<smd name="14" x="4.775" y="0" dx="1.6" dy="0.6" layer="1"/>
+<smd name="15" x="4.775" y="1.27" dx="1.6" dy="0.6" layer="1"/>
+<smd name="16" x="4.775" y="2.54" dx="1.6" dy="0.6" layer="1"/>
+<smd name="17" x="4.775" y="3.81" dx="1.6" dy="0.6" layer="1"/>
+<smd name="18" x="4.775" y="5.08" dx="1.6" dy="0.6" layer="1"/>
+
+<!-- Silkscreen (tPlace - Layer 21): Contorno do encapsulamento sem sobrepor pads -->
+<wire x1="-3.6" y1="5.75" x2="3.6" y2="5.75" width="0.1524" layer="21"/>
+<wire x1="-3.6" y1="-5.75" x2="3.6" y2="-5.75" width="0.1524" layer="21"/>
+<wire x1="-3.6" y1="5.75" x2="-3.6" y2="5.65" width="0.1524" layer="21"/>
+<wire x1="3.6" y1="5.75" x2="3.6" y2="5.65" width="0.1524" layer="21"/>
+<wire x1="-3.6" y1="-5.75" x2="-3.6" y2="-5.65" width="0.1524" layer="21"/>
+<wire x1="3.6" y1="-5.75" x2="3.6" y2="-5.65" width="0.1524" layer="21"/>
+
+<!-- Indicador de Pino 1 (Silkscreen) -->
+<circle x="-5.85" y="5.08" radius="0.3" width="0.2" layer="21"/>
+<wire x1="-0.6" y1="5.75" x2="0.6" y2="5.75" width="0.1524" layer="21" curve="180"/>
+
+<!-- Camada de Documentação (tDocu - Layer 51): Corpo real e terminais -->
+<wire x1="-3.75" y1="5.775" x2="3.75" y2="5.775" width="0.127" layer="51"/>
+<wire x1="3.75" y1="5.775" x2="3.75" y2="-5.775" width="0.127" layer="51"/>
+<wire x1="3.75" y1="-5.775" x2="-3.75" y2="-5.775" width="0.127" layer="51"/>
+<wire x1="-3.75" y1="-5.775" x2="-3.75" y2="5.775" width="0.127" layer="51"/>
+<circle x="-2.8" y="4.8" radius="0.35" width="0.1" layer="51"/>
+
+<!-- Courtyard / Restrição (tKeepout - Layer 39) -->
+<wire x1="-5.85" y1="6.05" x2="5.85" y2="6.05" width="0.05" layer="39"/>
+<wire x1="5.85" y1="6.05" x2="5.85" y2="-6.05" width="0.05" layer="39"/>
+<wire x1="5.85" y1="-6.05" x2="-5.85" y2="-6.05" width="0.05" layer="39"/>
+<wire x1="-5.85" y1="-6.05" x2="-5.85" y2="6.05" width="0.05" layer="39"/>
+
+<!-- Labels de Nome e Valor -->
+<text x="-5.5" y="6.3" size="1.016" layer="25">&gt;NAME</text>
+<text x="-5.5" y="-7.3" size="1.016" layer="27">&gt;VALUE</text>
+</package>
+</packages>
+
+<symbols>
+<!-- Símbolo Lógico Funcional Organizado por Função (Idêntico ao 74HC259) -->
+<symbol name="ULN2803">
+<description>ULN2803A 8-Channel NPN Darlington Transistor Array (Símbolo Lógico)</description>
+<!-- Caixa do CI -->
+<wire x1="-10.16" y1="12.7" x2="10.16" y2="12.7" width="0.254" layer="94"/>
+<wire x1="10.16" y1="12.7" x2="10.16" y2="-12.7" width="0.254" layer="94"/>
+<wire x1="10.16" y1="-12.7" x2="-10.16" y2="-12.7" width="0.254" layer="94"/>
+<wire x1="-10.16" y1="-12.7" x2="-10.16" y2="12.7" width="0.254" layer="94"/>
+
+<!-- Identificação Central -->
+<text x="0" y="10.16" size="1.524" layer="94" align="center">ULN2803</text>
+<text x="0" y="8.128" size="0.889" layer="94" align="center">8-CH DARLINGTON</text>
+
+<!-- Pinos de Entrada 1B..8B (Lado Esquerdo) -->
+<pin name="1B" x="-15.24" y="8.89" length="middle" direction="in"/>
+<pin name="2B" x="-15.24" y="6.35" length="middle" direction="in"/>
+<pin name="3B" x="-15.24" y="3.81" length="middle" direction="in"/>
+<pin name="4B" x="-15.24" y="1.27" length="middle" direction="in"/>
+<pin name="5B" x="-15.24" y="-1.27" length="middle" direction="in"/>
+<pin name="6B" x="-15.24" y="-3.81" length="middle" direction="in"/>
+<pin name="7B" x="-15.24" y="-6.35" length="middle" direction="in"/>
+<pin name="8B" x="-15.24" y="-8.89" length="middle" direction="in"/>
+
+<!-- Pinos de Alimentação / Diodo Comum -->
+<pin name="COM" x="0" y="17.78" length="middle" direction="pwr" rot="R270"/>
+<pin name="GND" x="0" y="-17.78" length="middle" direction="pwr" rot="R90"/>
+
+<!-- Pinos de Saída 1C..8C (Lado Direito) -->
+<pin name="1C" x="15.24" y="8.89" length="middle" direction="oc" rot="R180"/>
+<pin name="2C" x="15.24" y="6.35" length="middle" direction="oc" rot="R180"/>
+<pin name="3C" x="15.24" y="3.81" length="middle" direction="oc" rot="R180"/>
+<pin name="4C" x="15.24" y="1.27" length="middle" direction="oc" rot="R180"/>
+<pin name="5C" x="15.24" y="-1.27" length="middle" direction="oc" rot="R180"/>
+<pin name="6C" x="15.24" y="-3.81" length="middle" direction="oc" rot="R180"/>
+<pin name="7C" x="15.24" y="-6.35" length="middle" direction="oc" rot="R180"/>
+<pin name="8C" x="15.24" y="-8.89" length="middle" direction="oc" rot="R180"/>
+
+<!-- Textos do Símbolo -->
+<text x="-10.16" y="13.462" size="1.778" layer="95">&gt;NAME</text>
+<text x="-10.16" y="-15.24" size="1.778" layer="96">&gt;VALUE</text>
+</symbol>
+
+<!-- Símbolo no Formato Pinout Físico (1 a 9 na Esquerda, 10 a 18 na Direita) -->
+<symbol name="ULN2803_PINOUT">
+<description>ULN2803 com disposição idêntica ao encapsulamento físico SOIC-18</description>
+<wire x1="-10.16" y1="13.97" x2="10.16" y2="13.97" width="0.254" layer="94"/>
+<wire x1="10.16" y1="13.97" x2="10.16" y2="-13.97" width="0.254" layer="94"/>
+<wire x1="10.16" y1="-13.97" x2="-10.16" y2="-13.97" width="0.254" layer="94"/>
+<wire x1="-10.16" y1="-13.97" x2="-10.16" y2="13.97" width="0.254" layer="94"/>
+
+<text x="0" y="0" size="1.524" layer="94" rot="R90" align="center">ULN2803A</text>
+
+<!-- Lado Esquerdo: Pinos 1 a 9 -->
+<pin name="1B" x="-15.24" y="10.16" length="middle" direction="in"/>
+<pin name="2B" x="-15.24" y="7.62" length="middle" direction="in"/>
+<pin name="3B" x="-15.24" y="5.08" length="middle" direction="in"/>
+<pin name="4B" x="-15.24" y="2.54" length="middle" direction="in"/>
+<pin name="5B" x="-15.24" y="0" length="middle" direction="in"/>
+<pin name="6B" x="-15.24" y="-2.54" length="middle" direction="in"/>
+<pin name="7B" x="-15.24" y="-5.08" length="middle" direction="in"/>
+<pin name="8B" x="-15.24" y="-7.62" length="middle" direction="in"/>
+<pin name="GND" x="-15.24" y="-10.16" length="middle" direction="pwr"/>
+
+<!-- Lado Direito: Pinos 18 a 10 (de cima para baixo) -->
+<pin name="1C" x="15.24" y="10.16" length="middle" direction="oc" rot="R180"/>
+<pin name="2C" x="15.24" y="7.62" length="middle" direction="oc" rot="R180"/>
+<pin name="3C" x="15.24" y="5.08" length="middle" direction="oc" rot="R180"/>
+<pin name="4C" x="15.24" y="2.54" length="middle" direction="oc" rot="R180"/>
+<pin name="5C" x="15.24" y="0" length="middle" direction="oc" rot="R180"/>
+<pin name="6C" x="15.24" y="-2.54" length="middle" direction="oc" rot="R180"/>
+<pin name="7C" x="15.24" y="-5.08" length="middle" direction="oc" rot="R180"/>
+<pin name="8C" x="15.24" y="-7.62" length="middle" direction="oc" rot="R180"/>
+<pin name="COM" x="15.24" y="-10.16" length="middle" direction="pwr" rot="R180"/>
+
+<text x="-10.16" y="14.732" size="1.778" layer="95">&gt;NAME</text>
+<text x="-10.16" y="-16.51" size="1.778" layer="96">&gt;VALUE</text>
+</symbol>
+</symbols>
+
+<devicesets>
+<!-- Dispositivo Padrão com Símbolo Lógico -->
+<deviceset name="ULN2803" prefix="U" uservalue="yes">
+<description>&lt;b&gt;ULN2803A - 8-Channel NPN Darlington Transistor Array&lt;/b&gt;&lt;br&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Fabricante:&lt;/b&gt; Texas Instruments / STMicroelectronics / Toshiba&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Encapsulamento:&lt;/b&gt; SOIC-18 / SO18 300 mil SMD&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pitch dos pinos:&lt;/b&gt; 1.27 mm&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Saída:&lt;/b&gt; 50 V / 500 mA por canal&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Pinout:&lt;/b&gt;&lt;br&gt;
+1..8: 1B..8B | 9: GND&lt;br&gt;
+10: COM | 11..18: 8C..1C
+&lt;/li&gt;
+&lt;/ul&gt;</description>
+<gates>
+<gate name="G$1" symbol="ULN2803" x="0" y="0"/>
+</gates>
+<devices>
+<device name="" package="SO18_300MIL">
+<connects>
+<connect gate="G$1" pin="1B" pad="1"/>
+<connect gate="G$1" pin="2B" pad="2"/>
+<connect gate="G$1" pin="3B" pad="3"/>
+<connect gate="G$1" pin="4B" pad="4"/>
+<connect gate="G$1" pin="5B" pad="5"/>
+<connect gate="G$1" pin="6B" pad="6"/>
+<connect gate="G$1" pin="7B" pad="7"/>
+<connect gate="G$1" pin="8B" pad="8"/>
+<connect gate="G$1" pin="GND" pad="9"/>
+<connect gate="G$1" pin="COM" pad="10"/>
+<connect gate="G$1" pin="8C" pad="11"/>
+<connect gate="G$1" pin="7C" pad="12"/>
+<connect gate="G$1" pin="6C" pad="13"/>
+<connect gate="G$1" pin="5C" pad="14"/>
+<connect gate="G$1" pin="4C" pad="15"/>
+<connect gate="G$1" pin="3C" pad="16"/>
+<connect gate="G$1" pin="2C" pad="17"/>
+<connect gate="G$1" pin="1C" pad="18"/>
+</connects>
+<technologies>
+<technology name="">
+<attribute name="DESCRIPTION" value="8-channel NPN Darlington transistor array 50V 500mA" constant="no"/>
+<attribute name="MANUFACTURER" value="Texas Instruments / STMicroelectronics" constant="no"/>
+<attribute name="MPN" value="ULN2803ADWR" constant="no"/>
+<attribute name="PACKAGE" value="SOIC-18 (300 mil)" constant="no"/>
+<attribute name="SUPPLY_VOLTAGE" value="50V Max" constant="no"/>
+</technology>
+</technologies>
+</device>
+</devices>
+</deviceset>
+
+<!-- Dispositivo com Símbolo Físico -->
+<deviceset name="ULN2803_PINOUT" prefix="U" uservalue="yes">
+<description>&lt;b&gt;ULN2803A (Disposição de Pinos Idêntica ao Encapsulamento Físico)&lt;/b&gt;</description>
+<gates>
+<gate name="G$1" symbol="ULN2803_PINOUT" x="0" y="0"/>
+</gates>
+<devices>
+<device name="" package="SO18_300MIL">
+<connects>
+<connect gate="G$1" pin="1B" pad="1"/>
+<connect gate="G$1" pin="2B" pad="2"/>
+<connect gate="G$1" pin="3B" pad="3"/>
+<connect gate="G$1" pin="4B" pad="4"/>
+<connect gate="G$1" pin="5B" pad="5"/>
+<connect gate="G$1" pin="6B" pad="6"/>
+<connect gate="G$1" pin="7B" pad="7"/>
+<connect gate="G$1" pin="8B" pad="8"/>
+<connect gate="G$1" pin="GND" pad="9"/>
+<connect gate="G$1" pin="COM" pad="10"/>
+<connect gate="G$1" pin="8C" pad="11"/>
+<connect gate="G$1" pin="7C" pad="12"/>
+<connect gate="G$1" pin="6C" pad="13"/>
+<connect gate="G$1" pin="5C" pad="14"/>
+<connect gate="G$1" pin="4C" pad="15"/>
+<connect gate="G$1" pin="3C" pad="16"/>
+<connect gate="G$1" pin="2C" pad="17"/>
+<connect gate="G$1" pin="1C" pad="18"/>
+</connects>
+<technologies>
+<technology name="">
+<attribute name="DESCRIPTION" value="8-channel NPN Darlington transistor array 50V 500mA" constant="no"/>
+<attribute name="MANUFACTURER" value="Texas Instruments / STMicroelectronics" constant="no"/>
+<attribute name="MPN" value="ULN2803ADWR" constant="no"/>
+<attribute name="PACKAGE" value="SOIC-18 (300 mil)" constant="no"/>
+<attribute name="SUPPLY_VOLTAGE" value="50V Max" constant="no"/>
+</technology>
+</technologies>
+</device>
+</devices>
+</deviceset>
+</devicesets>
+</library>
+</drawing>
+</eagle>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE eagle SYSTEM "eagle.dtd">
+<eagle version="9.6.2">
+<drawing>
+<settings>
+<setting alwaysvectorfont="no"/>
+<setting verticaltext="up"/>
+</settings>
+<grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.01" altunitdist="inch" altunit="inch"/>
+<layers>
+<layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="2" name="Route2" color="16" fill="1" visible="no" active="no"/>
+<layer number="15" name="Route15" color="23" fill="1" visible="no" active="no"/>
+<layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="17" name="Pads" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="18" name="Vias" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="19" name="Unrouted" color="6" fill="1" visible="yes" active="yes"/>
+<layer number="20" name="Dimension" color="24" fill="1" visible="yes" active="yes"/>
+<layer number="21" name="tPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="22" name="bPlace" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="23" name="tOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="24" name="bOrigins" color="15" fill="1" visible="yes" active="yes"/>
+<layer number="25" name="tNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="26" name="bNames" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="27" name="tValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="28" name="bValues" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="29" name="tStop" color="7" fill="3" visible="no" active="yes"/>
+<layer number="30" name="bStop" color="7" fill="6" visible="no" active="yes"/>
+<layer number="31" name="tCream" color="7" fill="4" visible="no" active="yes"/>
+<layer number="32" name="bCream" color="7" fill="5" visible="no" active="yes"/>
+<layer number="39" name="tKeepout" color="4" fill="11" visible="yes" active="yes"/>
+<layer number="40" name="bKeepout" color="1" fill="11" visible="yes" active="yes"/>
+<layer number="41" name="tRestrict" color="4" fill="10" visible="yes" active="yes"/>
+<layer number="42" name="bRestrict" color="1" fill="10" visible="yes" active="yes"/>
+<layer number="43" name="vRestrict" color="2" fill="10" visible="yes" active="yes"/>
+<layer number="44" name="Drills" color="7" fill="1" visible="no" active="yes"/>
+<layer number="45" name="Holes" color="7" fill="1" visible="no" active="yes"/>
+<layer number="46" name="Milling" color="3" fill="1" visible="no" active="yes"/>
+<layer number="47" name="Measures" color="7" fill="1" visible="no" active="yes"/>
+<layer number="48" name="Document" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="49" name="Reference" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="51" name="tDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="52" name="bDocu" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="88" name="SimResults" color="9" fill="1" visible="yes" active="yes"/>
+<layer number="89" name="SimProbes" color="9" fill="1" visible="yes" active="yes"/>
+<layer number="90" name="Modules" color="5" fill="1" visible="yes" active="yes"/>
+<layer number="91" name="Nets" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="92" name="Busses" color="1" fill="1" visible="yes" active="yes"/>
+<layer number="93" name="Pins" color="2" fill="1" visible="yes" active="yes"/>
+<layer number="94" name="Symbols" color="4" fill="1" visible="yes" active="yes"/>
+<layer number="95" name="Names" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="96" name="Values" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="97" name="Info" color="7" fill="1" visible="yes" active="yes"/>
+<layer number="98" name="Guide" color="6" fill="1" visible="yes" active="yes"/>
+</layers>
+<library>
+<description>&lt;b&gt;LED SMD 0805 (CHIPLED_0805) — Pads Aumentados em +20% no Comprimento (1.20 x 1.44 mm)&lt;/b&gt;&lt;br&gt;
+Compativel 100% com L1 a L24 do projeto (DeviceSet LED, Package CHIPLED_0805, Pinos A e C).</description>
+<packages>
+<package name="CHIPLED_0805">
+<description>&lt;b&gt;CHIPLED 0805 (2012 Metric) — Pads SMD +20% no Comprimento (1.20 x 1.44 mm)&lt;/b&gt;&lt;br&gt;
+Pad Original: 1.20 x 1.20 mm (Y = +-1.05 mm) | Novo Pad (+20%): 1.20 x 1.44 mm (Y = +-1.17 mm, Vao livre central 0.90 mm)</description>
+<!-- SMD Pads (+20% no comprimento: dy = 1.44 mm, dx = 1.20 mm, Centro Y = +-1.17 mm) -->
+<!-- A = Anodo (Base, Y = -1.17 mm) | C = Catodo (Topo, Y = +1.17 mm) -->
+<smd name="A" x="0" y="-1.17" dx="1.2" dy="1.44" layer="1"/>
+<smd name="C" x="0" y="1.17"  dx="1.2" dy="1.44" layer="1"/>
+
+<!-- Silkscreen (tPlace - Layer 21): Linhas laterais fora dos pads e indicador de Catodo (C) -->
+<wire x1="-0.75" y1="-0.35" x2="-0.75" y2="0.35" width="0.15" layer="21"/>
+<wire x1="0.75"  y1="-0.35" x2="0.75"  y2="0.35" width="0.15" layer="21"/>
+<circle x="-0.95" y="1.17" radius="0.18" width="0.18" layer="21"/>
+
+<!-- Documentacao (tDocu - Layer 51): Corpo 0805 (1.25 x 2.00 mm) -->
+<circle x="-0.45" y="0.85" radius="0.103" width="0.1016" layer="51"/>
+<wire x1="-0.625" y1="1.0"  x2="0.625"  y2="1.0"  width="0.1016" layer="51"/>
+<wire x1="0.625"  y1="1.0"  x2="0.625"  y2="-1.0" width="0.1016" layer="51"/>
+<wire x1="0.625"  y1="-1.0" x2="-0.625" y2="-1.0" width="0.1016" layer="51"/>
+<wire x1="-0.625" y1="-1.0" x2="-0.625" y2="1.0"  width="0.1016" layer="51"/>
+<rectangle x1="-0.625" y1="0.55"  x2="0.625" y2="1.0"  layer="51"/>
+<rectangle x1="-0.625" y1="-1.0"  x2="0.625" y2="-0.55" layer="51"/>
+
+<!-- Courtyard (tKeepout - Layer 39) -->
+<wire x1="-0.85" y1="2.05"  x2="0.85"  y2="2.05"  width="0.05" layer="39"/>
+<wire x1="0.85"  y1="2.05"  x2="0.85"  y2="-2.05" width="0.05" layer="39"/>
+<wire x1="0.85"  y1="-2.05" x2="-0.85" y2="-2.05" width="0.05" layer="39"/>
+<wire x1="-0.85" y1="-2.05" x2="-0.85" y2="2.05"  width="0.05" layer="39"/>
+
+<!-- Labels -->
+<text x="-1.27" y="-1.27" size="1.016" layer="25" rot="R90">&gt;NAME</text>
+<text x="2.20"  y="-1.27" size="1.016" layer="27" rot="R90">&gt;VALUE</text>
+</package>
+</packages>
+
+<symbols>
+<symbol name="LED">
+<wire x1="1.27" y1="0" x2="0" y2="-2.54" width="0.254" layer="94"/>
+<wire x1="0" y1="-2.54" x2="-1.27" y2="0" width="0.254" layer="94"/>
+<wire x1="1.27" y1="-2.54" x2="0" y2="-2.54" width="0.254" layer="94"/>
+<wire x1="0" y1="-2.54" x2="-1.27" y2="-2.54" width="0.254" layer="94"/>
+<wire x1="1.27" y1="0" x2="-1.27" y2="0" width="0.254" layer="94"/>
+<wire x1="-2.032" y1="-0.762" x2="-3.429" y2="-2.159" width="0.1524" layer="94"/>
+<wire x1="-1.905" y1="-1.905" x2="-3.302" y2="-3.302" width="0.1524" layer="94"/>
+<pin name="A" x="0" y="2.54" visible="off" length="short" direction="pas" rot="R270"/>
+<pin name="C" x="0" y="-5.08" visible="off" length="short" direction="pas" rot="R90"/>
+<text x="3.556" y="-4.572" size="1.778" layer="95" rot="R90">&gt;NAME</text>
+<text x="5.715" y="-4.572" size="1.778" layer="96" rot="R90">&gt;VALUE</text>
+</symbol>
+</symbols>
+
+<devicesets>
+<deviceset name="LED" prefix="L" uservalue="yes">
+<description>&lt;b&gt;LED SMD 0805 (CHIPLED_0805) — Pads +20% no Comprimento (1.20 x 1.44 mm)&lt;/b&gt;</description>
+<gates>
+<gate name="G$1" symbol="LED" x="0" y="0"/>
+</gates>
+<devices>
+<device name="CHIPLED_0805" package="CHIPLED_0805">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="C"/>
+</connects>
+<technologies><technology name=""/></technologies>
+</device>
+<device name="" package="CHIPLED_0805">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="C"/>
+</connects>
+<technologies><technology name=""/></technologies>
+</device>
+</devices>
+</deviceset>
+</devicesets>
+</library>
+</drawing>
+</eagle>
